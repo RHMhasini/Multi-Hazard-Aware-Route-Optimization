@@ -446,22 +446,22 @@ class Component2RequestHandler(BaseHTTPRequestHandler):
 
     def do_OPTIONS(self) -> None:
         self._send({})
-
+#Endpoints 
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
         try:
-            if parsed.path == "/api/health":
+            if parsed.path == "/api/health":   #check server is running or not(return {"status": "ok"})
                 self._send({"status": "ok", "service": "component2-api"})
-            elif parsed.path == "/api/summary":
+            elif parsed.path == "/api/summary":     #nodes/edges count, 40 candidates, repairs(Data for UI 4 stat summary card)
                 self._send(self.data.summary())
-            elif parsed.path == "/api/candidates":
+            elif parsed.path == "/api/candidates":   #40 gap candidate locations(use to identify candidate locations in the map)
                 self._send(self.data.candidates(Component2Data._selected_names(parse_qs(parsed.query, keep_blank_values=True))))
-            elif parsed.path == "/api/reviews":
+            elif parsed.path == "/api/reviews":    #return the review dataset for the candidate repairs(approve/reject)
                 self._send(self.data.reviews())
-            elif parsed.path == "/api/metrics":
+            elif parsed.path == "/api/metrics":      #district-level graph statistics(return District-level graph statistics)
                 selected = Component2Data._selected_names(parse_qs(parsed.query, keep_blank_values=True))
                 self._send(self.data.metrics(selected))
-            elif parsed.path == "/api/pipeline-status":
+            elif parsed.path == "/api/pipeline-status":      #return state regarding to every pipeline steps(extraction, cleaning, normalization, topology detection, repair)
                 self._send({"stages": self.data.project_audit()["pipeline"]})
             elif parsed.path == "/api/graph-comparison":
                 self._send(self.data.project_audit()["graph_comparison"])
@@ -469,7 +469,7 @@ class Component2RequestHandler(BaseHTTPRequestHandler):
                 self._send(self.data.project_audit()["semantic_audit"])
             elif parsed.path == "/api/repaired-links":
                 self._send(self.data.project_audit()["repaired_links"])
-            elif parsed.path == "/api/exports":
+            elif parsed.path == "/api/exports":      #return links to download GraphML & GeoJSON export files
                 self._send(self.data.project_audit()["exports"])
             elif parsed.path.startswith("/api/exports/"):
                 artifact_id = parsed.path.removeprefix("/api/exports/")
@@ -481,9 +481,9 @@ class Component2RequestHandler(BaseHTTPRequestHandler):
                 path, item = exported
                 media_type = "application/geo+json" if item["format"] == "GeoJSON" else "application/graphml+xml"
                 self._send_artifact(path, path.name, media_type)
-            elif parsed.path == "/api/boundaries":
+            elif parsed.path == "/api/boundaries":        #province + district GeoJSON (represent white & blue dashed line)
                 self._send(self.data.boundaries())
-            elif parsed.path == "/api/roads":
+            elif parsed.path == "/api/roads":        #road segments within a bounding box, optionally filtered by district(return road segments)
                 query = parse_qs(parsed.query, keep_blank_values=True)
                 self._send(self.data.roads(self._parse_bbox(query), Component2Data._selected_names(query)))
             else:
@@ -514,7 +514,7 @@ class Component2RequestHandler(BaseHTTPRequestHandler):
         return
 
 
-def create_server(host: str = "127.0.0.1", port: int = 8000) -> ThreadingHTTPServer:
+def create_server(host: str = "127.0.0.1", port: int = 8000) -> ThreadingHTTPServer:    #API is received data to the UI(ThreadingHTTPServer — port 8000)
     return ThreadingHTTPServer((host, port), Component2RequestHandler)
 
 
