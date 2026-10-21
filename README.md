@@ -204,3 +204,7 @@ conversion to repair approvals, and no graph mutation. A `likely_gap` label is
 not a confirmed defect or authorization to repair. The current dataset contains
 no independent review decisions; researchers must add them based on recorded
 evidence before using it as a ground-truth evaluation set.
+
+
+### Open downloaded dataset(This is GraphMl file- based on XML)
+show 20 lines in the dataset run this command in the terminal --> head -20 "data/raw/c2_sabaragamuwa_raw_drive_network.graphml"
