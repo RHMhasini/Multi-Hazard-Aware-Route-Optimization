@@ -26,6 +26,7 @@ must provide string-valued `layer`, `bridge`, `tunnel`, `oneway_normalized`, and
 road names, and physical geometry are not invented. Candidate evidence and the
 exact candidate-report file SHA-256 are retained in repair provenance. Unknown,
 duplicate, malformed, rejected, or unapproved manifest entries are never applied.
+
 7. **Validation & Evaluation** — Quantifying network graph metrics and structural correctness.
 8. **Graph Export** — Exporting routing-ready artifacts in GraphML and GeoJSON formats.
 
@@ -40,7 +41,7 @@ road_network_graph/
 ├── tests/                  # Unit and integration tests
 ├── data/
 │   ├── raw/                # Raw geospatial data
-│   ├── intermediate/       # Filtered / transformed data
+│   ├── intermediate/       # Filtered / transformed data(preprocess data)
 │   └── processed/          # Cleaned graph data
 ├── outputs/
 │   ├── graphs/             # GraphML exports
@@ -208,3 +209,20 @@ evidence before using it as a ground-truth evaluation set.
 
 ### Open downloaded dataset(This is GraphMl file- based on XML)
 show 20 lines in the dataset run this command in the terminal --> head -20 "data/raw/c2_sabaragamuwa_raw_drive_network.graphml"
+
+### about raws and columns
+node columns(297,581 rows) :
+id - OSM node ID
+x - longitude
+Y - latitude
+
+Edges (599,077 rows) : 
+highway - primary, residential
+name - Colombo Road
+oneway - yes, no, -1
+oneway_normalized - forward, bidirectional
+maxspeed - 50
+bridge - yes
+tunnel - yes
+access - private, no
+length - 245.3 (metres)

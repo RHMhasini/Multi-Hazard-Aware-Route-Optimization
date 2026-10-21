@@ -116,7 +116,7 @@ def validate_and_clean(
     cleaned_graph_path: Path = CLEAN_GRAPH,
 ) -> dict[str, Any]:
     graph = nx.read_graphml(raw_graph_path, force_multigraph=True, node_type=int)
-    node_invalid = [int(node) for node, data in graph.nodes(data=True) if not _finite_coordinate(data)]     #Validate every node — coordinates finite & valid/checks -180≤lon≤180, -90≤lat≤90 
+    node_invalid = [int(node) for node, data in graph.nodes(data=True) if not _finite_coordinate(data)]     #Validate every node — coordinates finite & valid/checks  
     invalid_edges = []
     length_counts = Counter()
     missing_highway = 0
