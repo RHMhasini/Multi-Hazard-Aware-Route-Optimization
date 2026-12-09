@@ -1,0 +1,171 @@
+{
+  "run": "step_15_final_seed42",
+  "seed": 42,
+  "models": {
+    "flood": {
+      "estimator": "LGBMClassifier",
+      "model": "models/original_research/flood/step_13_15_2_seed42/flood_model.joblib",
+      "model_sha256": "b8fa7dd3c7762b6e388dc4e3120deec47a77477beef22ec94d16e10417a316a2",
+      "reproducibility_record": "models/original_research/flood/step_13_15_2_seed42/reproducibility.json",
+      "reproducibility_record_sha256": "19688e814294fa2e22650f4544e426fb3dd54357fba46cc02ed02b997fec4d74",
+      "predictors_in_training_order": [
+        "Elevation",
+        "Slope",
+        "Aspect",
+        "TRI",
+        "Profile Curvature",
+        "Tangential Curvature",
+        "Flow Accumulation",
+        "TWI",
+        "Distance to Streams",
+        "Drainage Density",
+        "HAND_m"
+      ],
+      "positive_class": 1
+    },
+    "landslide": {
+      "estimator": "RandomForestClassifier",
+      "model": "models/original_research/landslide/step_14_2_seed42/landslide_model.joblib",
+      "model_sha256": "4d63ab8e197d4a9006d1ea815cd344caffd61e15b39d5df3520880dd8524ff7d",
+      "reproducibility_record": "models/original_research/landslide/step_14_2_seed42/reproducibility.json",
+      "reproducibility_record_sha256": "97dd1c7d0df31c3fe8a502452212bff7a0e851e8b1eb95625eb392f826fae26d",
+      "predictors_in_training_order": [
+        "Elevation",
+        "Slope",
+        "Aspect",
+        "TRI",
+        "Profile Curvature",
+        "Tangential Curvature",
+        "Flow Accumulation",
+        "TWI",
+        "Distance to Streams",
+        "Drainage Density",
+        "HAND_m"
+      ],
+      "positive_class": 1
+    }
+  },
+  "software": {
+    "Python": "3.13.7",
+    "GDAL": "3.12.2",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "rasterio": "1.5.2",
+    "geopandas": "1.2.0",
+    "pyogrio": "0.13.0",
+    "shapely": "2.2.0",
+    "joblib": "1.6.0",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "ipykernel": "7.4.0"
+  },
+  "grid": {
+    "crs": "EPSG:32644",
+    "width": 2978,
+    "height": 4311,
+    "resolution_m": [
+      30,
+      30
+    ],
+    "affine": [
+      30.0,
+      0.0,
+      405444.9323,
+      0.0,
+      -30.0,
+      817720.658
+    ],
+    "bounds_west_south_east_north": [
+      405444.9323,
+      688390.658,
+      494784.9323,
+      817720.658
+    ],
+    "reference_dem": "c:\\GIS_Work\\ratnapura_kegalle_DEM_filled.tif",
+    "reference_dem_sha256": "370598a23f7d308dcf926312b4d49a660757727223acaf24f023b8fab88b1f2f"
+  },
+  "validity": {
+    "valid_cells": 5417434,
+    "common_mask_sha256": "d8447a1cfb13e4183247a458794f69e305d0a4257360096d6de96bd54e5bf994",
+    "mask_encoding": "C row-major boolean mask packed in big bit order",
+    "continuous_nodata": -9999.0,
+    "classified_unknown": 0
+  },
+  "classification": {
+    "method": "Approximate Jenks Natural Breaks",
+    "histogram_bins": 1024,
+    "class_labels": {
+      "0": "NoData / Unknown",
+      "1": "Very Low",
+      "2": "Low",
+      "3": "Moderate",
+      "4": "High",
+      "5": "Very High"
+    },
+    "internal_boundaries": {
+      "flood": [
+        0.2119140625,
+        0.3779296875,
+        0.564453125,
+        0.763671875
+      ],
+      "landslide": [
+        0.2119140625,
+        0.3515625,
+        0.5,
+        0.66015625
+      ],
+      "multi_hazard": [
+        0.28515625,
+        0.4462890625,
+        0.609375,
+        0.7802734375
+      ]
+    },
+    "boundary_rule": "Internal boundary values enter the higher class. Score 1 is included."
+  },
+  "fusion": "Cell-wise maximum of continuous flood and landslide scores on the common mask.",
+  "compression": "Lossless DEFLATE with 256 x 256 tiles",
+  "limitations": [
+    "Scores and classes express relative susceptibility, with no occurrence-probability calibration.",
+    "The maximum compares model scores, with no established equivalence in physical severity.",
+    "Unknown cells have no susceptibility estimate. Outputs provide no guarantee of road safety.",
+    "Approximate Jenks breaks depend on the mapped score distribution and histogram resolution."
+  ],
+  "notebook_08_primary_inputs": [
+    "flood_continuous.tif",
+    "landslide_continuous.tif"
+  ],
+  "outputs": [
+    {
+      "filename": "flood_continuous.tif",
+      "size_bytes": 18245981,
+      "sha256": "984df22448ad74e9b94467ae1e8cb0572e767ea0f4611c29326566a9e3e0a158"
+    },
+    {
+      "filename": "flood_classified.tif",
+      "size_bytes": 1739920,
+      "sha256": "e89f009bf33deacd5bc0fbd3c13397fa303409eadd23032f2778d6feda30c9d3"
+    },
+    {
+      "filename": "landslide_continuous.tif",
+      "size_bytes": 17799123,
+      "sha256": "3267a574db4184b09cbaf964dab6e956d6eb6812b4ff218d070ae50ef17186ad"
+    },
+    {
+      "filename": "landslide_classified.tif",
+      "size_bytes": 1393299,
+      "sha256": "49c4a5571754345a80fdc89ba9c33ad64d6f7501a73653a788832dd7eb0773f2"
+    },
+    {
+      "filename": "multi_hazard_continuous.tif",
+      "size_bytes": 17880991,
+      "sha256": "35eabc8ce613122347b4faa5913f041a6eae051ba5c20f3e06fe41246f916855"
+    },
+    {
+      "filename": "multi_hazard_classified.tif",
+      "size_bytes": 1712340,
+      "sha256": "d379e7a43e0d4a05fa6f25f6fcd6448f9e21694f8db2d96ec047d7414cb90bc8"
+    }
+  ]
+}
