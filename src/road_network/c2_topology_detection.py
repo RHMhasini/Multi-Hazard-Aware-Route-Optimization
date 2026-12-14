@@ -132,6 +132,12 @@ def _heading_deviation(first: float, second: float) -> float:
     return abs(180.0 - difference)
 
 
+def metric_heading(start, end):
+    """Counterclockwise from grid east, pointing into the existing road."""
+    dx, dy = end[0] - start[0], end[1] - start[1]
+    return math.degrees(math.atan2(dy, dx)) % 360 if dx or dy else None
+
+
 def _candidate_id(first: Any, second: Any) -> str:
     ordered = sorted((_node_key(first), _node_key(second)))
     token = f"{ordered[0]}:{ordered[1]}"
@@ -187,6 +193,7 @@ def detect_candidates(
     graph: nx.MultiDiGraph,
     search_distance_m: float = DEFAULT_SEARCH_DISTANCE_M,    
     max_heading_deviation_degrees: float = DEFAULT_MAX_HEADING_DEVIATION_DEGREES,     
+    *, projected_xy=None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:      # Returns candidates
     """Detect possible endpoint connections without mutating ``graph``."""
     if not isinstance(graph, nx.MultiDiGraph):
@@ -231,8 +238,16 @@ def detect_candidates(
             if already_connected:
                 redundant_pair_count += 1
                 continue
-            first_heading = _endpoint_heading(graph, first, neighbors)
-            second_heading = _endpoint_heading(graph, second, neighbors)
+            # Part A supplies validated metric coordinates. Keep the historical
+            # degree-based path reproducible for callers without this option.
+            if projected_xy is None:
+                first_heading = _endpoint_heading(graph, first, neighbors)
+                second_heading = _endpoint_heading(graph, second, neighbors)
+            else:
+                first_heading, second_heading = (
+                    metric_heading(projected_xy[n], projected_xy[next(iter(neighbors[n]))])
+                    for n in (first, second)
+                )
             heading_deviation = (
                 _heading_deviation(first_heading, second_heading)
                 if first_heading is not None and second_heading is not None
@@ -308,6 +323,7 @@ def detect_candidates(
             "max_heading_deviation_degrees": max_heading_deviation_degrees,
             "source_crs": SOURCE_CRS,
             "metric_crs": METRIC_CRS,
+            "heading_crs": METRIC_CRS if projected_xy is not None else SOURCE_CRS,
             "geojson_crs": GEOJSON_CRS,
             "coordinate_validation": {
                 "status": "validated",
