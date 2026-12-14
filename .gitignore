@@ -32,6 +32,11 @@ cache/
 frontend/public/roads.geojson
 
 # Large geospatial datasets / raw artifacts (allow metadata/config to be tracked)
+data/shared/v1/
+data/shared/.v1-*/
+data/qgis/v1/**/*.gpkg*
+data/qgis/.stage-*/
+outputs/component2_evaluation/.stage-*/
 data/raw/*
 !data/raw/.gitkeep
 !data/raw/c2_sabaragamuwa_osm_metadata.json

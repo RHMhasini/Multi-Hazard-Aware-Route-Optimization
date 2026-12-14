@@ -1,0 +1,742 @@
+{
+  "stage": "Part A",
+  "source_sha256": {
+    "data/shared/v1/c2_dataset_metadata_v1.json": "8e3ce67ce85440f3cefeccdc5ef69c144e0ce30e69a8e3c6da2fbe535c90f84f",
+    "data/shared/v1/c2_sabaragamuwa_road_network_v1.graphml": "8ce8f0de95cac35cd58ef86bfd703297792f639b93741a6a5d408f4ac6da8cde",
+    "data/shared/v1/c2_segment_road_mapping_v1.csv": "7c18010155d102ed4dd87de2db52d003311a721aee56932f7d887594d0515b46",
+    "data/shared/v1/c2_sabaragamuwa_physical_segments_v1.geojson": "a115229f5f9837176a5c056daebcc9e163e09de59d26a111c86091e17509100b",
+    "data/shared/v1/c2_sabaragamuwa_road_ids_v1.csv": "0f0bdd0dc8e3264e6bf7bae8419d434a45270c0e6039af77b8ecde11ebe0ca80",
+    "data/shared/v1/c2_sabaragamuwa_roads_v1.geojson": "30f316b182d570a38d64b70bd7735ae3b4ad240bb3c9ae5da0fca0861af6af9a",
+    "data/raw/c2_sabaragamuwa_boundary.geojson": "92977e2cefea610247ad857fd71801acab4023b764b90f5bc4d7559246b3dafc",
+    "data/raw/c2_sabaragamuwa_district_boundaries.geojson": "6d65b2bcfb7093c6cfc7396c4666640cbb48647d295482bd48aeb7ebc270bd25",
+    "data/raw/c2_sabaragamuwa_raw_drive_network.graphml": "0d9e1ad30fa6fb8b247add31b7773b54e7d329aa555db40d6f6fad20d3b85e0a",
+    "data/intermediate/c2_sabaragamuwa_cleaned_graph.graphml": "0d9e1ad30fa6fb8b247add31b7773b54e7d329aa555db40d6f6fad20d3b85e0a",
+    "data/intermediate/c2_sabaragamuwa_direction_normalized_graph.graphml": "d20538e1b51a2e2cb867265187026e37902f08d276a3786baf6d46c8102fc562",
+    "data/intermediate/c2_sabaragamuwa_topology_repaired_graph.graphml": "d20538e1b51a2e2cb867265187026e37902f08d276a3786baf6d46c8102fc562",
+    "outputs/component2_evaluation/c2_topology_candidates.json": "e0e178caf8a31af10bd830955299de1e7555a4d431a0a637168257870e67cdf3",
+    "outputs/component2_evaluation/c2_topology_candidate_reviews.json": "a988ec7ee719cfb9d9122ff3529c6fda8786a8a9ef3c4b2a98a028ee8bba1304"
+  },
+  "input_statistics": {
+    "nodes": 297581,
+    "directed_edges": 599077,
+    "weak_components": 196,
+    "strong_components": 222,
+    "graph_type": "MultiDiGraph",
+    "crs": "EPSG:4326",
+    "unique_road_ids": 599077,
+    "unique_segment_ids": 300027,
+    "bidirectional_segments": 299050,
+    "one_way_segments": 977,
+    "ambiguous_pairings": 0,
+    "duplicate_road_ids": 0,
+    "missing_road_ids": 0,
+    "boundary_nodes": 227,
+    "synthetic_nodes": 218,
+    "boundary_endpoints": 222,
+    "synthetic_endpoints": 218,
+    "disconnected_segments": 4351
+  },
+  "configuration": {
+    "search_distance_m": 20.0,
+    "max_heading_deviation_degrees": 45.0,
+    "source_crs": "EPSG:4326",
+    "metric_crs": "EPSG:5235",
+    "heading_crs": "EPSG:5235",
+    "geojson_crs": "EPSG:4326",
+    "coordinate_validation": {
+      "status": "validated",
+      "unprocessable_node_count": 0
+    },
+    "threshold_status": "exploratory; not empirically calibrated",
+    "degree_definition": "An endpoint is a node with exactly one unique undirected neighbor after collapsing directed and parallel edge records.",
+    "projection": {
+      "name": "SLD99 / Sri Lanka Grid 1999",
+      "metric_crs": "EPSG:5235",
+      "source_crs": "EPSG:4326",
+      "units": "metres",
+      "always_xy": true,
+      "bounds": [
+        79.64,
+        5.86,
+        81.95,
+        9.88
+      ],
+      "max_roundtrip_deg": 1.791777037851716e-08,
+      "geodesic_samples": 200,
+      "max_relative_error": 9.13417782987258e-05,
+      "transform": "Inverse of SLD99 to WGS 84 (1) + Sri Lanka Grid 1999 (with axis order normalized for visualization)"
+    },
+    "boundary_tolerance_m": 1.0
+  },
+  "detection": {
+    "endpoint_count": 8106,
+    "nearby_endpoint_pair_count": 47,
+    "candidate_pair_count": 40,
+    "redundant_pair_count": 7,
+    "eligible_count": 0,
+    "rejected_count": 34,
+    "needs_review_count": 6
+  },
+  "missing_attributes": {
+    "access": 38,
+    "bridge": 39,
+    "layer": 39,
+    "motor_vehicle": 36,
+    "service": 38,
+    "tunnel": 40,
+    "vehicle": 40,
+    "junction": 40
+  },
+  "conflicts": {},
+  "tiles": [
+    {
+      "tile_id": "tile_01",
+      "tile_name": "Ratnapura",
+      "district": "Ratnapura",
+      "proposed_terrain": "urban",
+      "centre_lon": 80.4022975,
+      "centre_lat": 6.6803691,
+      "centre_x_m": 458933.81608764606,
+      "centre_y_m": 464582.1478018193,
+      "width_m": 2000.0,
+      "height_m": 2000.0,
+      "area_km2": 4.0,
+      "proposed_role": "calibration",
+      "selection_status": "proposed_pending_manual_confirmation",
+      "context_m": 100.0,
+      "selection_method": "Fixed OSM place node before detection",
+      "coordinate_source": "https://www.openstreetmap.org/node/637897018",
+      "node_count": 1452,
+      "segment_count": 1535,
+      "directed_edge_count": 2907,
+      "dangling_count": 74,
+      "candidate_count": 0,
+      "disconnected_component_count": 0,
+      "branching_nodes": 187,
+      "road_length_km": 39.65948720100488,
+      "road_density": 9.91487180025122
+    },
+    {
+      "tile_id": "tile_02",
+      "tile_name": "Kegalle",
+      "district": "Kegalle",
+      "proposed_terrain": "mixed urban/rural",
+      "centre_lon": 80.3454132,
+      "centre_lat": 7.2532006,
+      "centre_x_m": 452702.43160383904,
+      "centre_y_m": 527933.0203739662,
+      "width_m": 2000.0,
+      "height_m": 2000.0,
+      "area_km2": 4.0,
+      "proposed_role": "calibration",
+      "selection_status": "proposed_pending_manual_confirmation",
+      "context_m": 100.0,
+      "selection_method": "Fixed OSM place node before detection",
+      "coordinate_source": "https://www.openstreetmap.org/node/49374844",
+      "node_count": 1554,
+      "segment_count": 1636,
+      "directed_edge_count": 3194,
+      "dangling_count": 67,
+      "candidate_count": 0,
+      "disconnected_component_count": 0,
+      "branching_nodes": 173,
+      "road_length_km": 39.84931525341626,
+      "road_density": 9.962328813354064
+    },
+    {
+      "tile_id": "tile_03",
+      "tile_name": "Balangoda",
+      "district": "Ratnapura",
+      "proposed_terrain": "rural/mountainous",
+      "centre_lon": 80.6985655,
+      "centre_lat": 6.6501434,
+      "centre_x_m": 491688.5437125324,
+      "centre_y_m": 461224.7647265993,
+      "width_m": 2000.0,
+      "height_m": 2000.0,
+      "area_km2": 4.0,
+      "proposed_role": "independent_test",
+      "selection_status": "proposed_pending_manual_confirmation",
+      "context_m": 100.0,
+      "selection_method": "Fixed OSM place node before detection",
+      "coordinate_source": "https://www.openstreetmap.org/node/13738457427",
+      "node_count": 1074,
+      "segment_count": 1127,
+      "directed_edge_count": 2060,
+      "dangling_count": 51,
+      "candidate_count": 0,
+      "disconnected_component_count": 0,
+      "branching_nodes": 126,
+      "road_length_km": 30.94339224062765,
+      "road_density": 7.735848060156912
+    }
+  ],
+  "tile_coverage": {
+    "tile_01": {
+      "original_roads": {
+        "fully_inside": 1489,
+        "in_tile": 1535,
+        "context_only": 267,
+        "boundary_intersecting": 46,
+        "boundary_clipped": 0
+      },
+      "original_nodes": {
+        "fully_inside": 1452,
+        "in_tile": 1452,
+        "context_only": 260,
+        "boundary_intersecting": 0,
+        "boundary_clipped": 0
+      },
+      "dangling_endpoints": {
+        "fully_inside": 74,
+        "in_tile": 74,
+        "context_only": 13,
+        "boundary_intersecting": 0,
+        "boundary_clipped": 0
+      },
+      "topology_candidates": {
+        "fully_inside": 0,
+        "in_tile": 0,
+        "context_only": 0,
+        "boundary_intersecting": 0,
+        "boundary_clipped": 0
+      },
+      "candidate_endpoints": {
+        "fully_inside": 0,
+        "in_tile": 0,
+        "context_only": 0,
+        "boundary_intersecting": 0,
+        "boundary_clipped": 0
+      },
+      "disconnected_components": {
+        "fully_inside": 0,
+        "in_tile": 0,
+        "context_only": 0,
+        "boundary_intersecting": 0,
+        "boundary_clipped": 0
+      }
+    },
+    "tile_02": {
+      "original_roads": {
+        "fully_inside": 1595,
+        "in_tile": 1636,
+        "context_only": 203,
+        "boundary_intersecting": 41,
+        "boundary_clipped": 0
+      },
+      "original_nodes": {
+        "fully_inside": 1554,
+        "in_tile": 1554,
+        "context_only": 201,
+        "boundary_intersecting": 0,
+        "boundary_clipped": 0
+      },
+      "dangling_endpoints": {
+        "fully_inside": 67,
+        "in_tile": 67,
+        "context_only": 9,
+        "boundary_intersecting": 0,
+        "boundary_clipped": 0
+      },
+      "topology_candidates": {
+        "fully_inside": 0,
+        "in_tile": 0,
+        "context_only": 0,
+        "boundary_intersecting": 0,
+        "boundary_clipped": 0
+      },
+      "candidate_endpoints": {
+        "fully_inside": 0,
+        "in_tile": 0,
+        "context_only": 0,
+        "boundary_intersecting": 0,
+        "boundary_clipped": 0
+      },
+      "disconnected_components": {
+        "fully_inside": 0,
+        "in_tile": 0,
+        "context_only": 0,
+        "boundary_intersecting": 0,
+        "boundary_clipped": 0
+      }
+    },
+    "tile_03": {
+      "original_roads": {
+        "fully_inside": 1099,
+        "in_tile": 1127,
+        "context_only": 145,
+        "boundary_intersecting": 28,
+        "boundary_clipped": 0
+      },
+      "original_nodes": {
+        "fully_inside": 1074,
+        "in_tile": 1074,
+        "context_only": 141,
+        "boundary_intersecting": 0,
+        "boundary_clipped": 0
+      },
+      "dangling_endpoints": {
+        "fully_inside": 51,
+        "in_tile": 51,
+        "context_only": 4,
+        "boundary_intersecting": 0,
+        "boundary_clipped": 0
+      },
+      "topology_candidates": {
+        "fully_inside": 0,
+        "in_tile": 0,
+        "context_only": 0,
+        "boundary_intersecting": 0,
+        "boundary_clipped": 0
+      },
+      "candidate_endpoints": {
+        "fully_inside": 0,
+        "in_tile": 0,
+        "context_only": 0,
+        "boundary_intersecting": 0,
+        "boundary_clipped": 0
+      },
+      "disconnected_components": {
+        "fully_inside": 0,
+        "in_tile": 0,
+        "context_only": 0,
+        "boundary_intersecting": 0,
+        "boundary_clipped": 0
+      }
+    }
+  },
+  "layers": [
+    {
+      "file": "tile_01_ratnapura.gpkg",
+      "layer": "context_boundary",
+      "geometry_type": "Polygon",
+      "features": 1,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "tile_01_ratnapura.gpkg",
+      "layer": "original_roads",
+      "geometry_type": "LineString",
+      "features": 1802,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "tile_01_ratnapura.gpkg",
+      "layer": "original_nodes",
+      "geometry_type": "Point",
+      "features": 1712,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "tile_01_ratnapura.gpkg",
+      "layer": "dangling_endpoints",
+      "geometry_type": "Point",
+      "features": 87,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "tile_01_ratnapura.gpkg",
+      "layer": "topology_candidates",
+      "geometry_type": "LineString",
+      "features": 0,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "tile_01_ratnapura.gpkg",
+      "layer": "candidate_endpoints",
+      "geometry_type": "Point",
+      "features": 0,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "tile_01_ratnapura.gpkg",
+      "layer": "disconnected_components",
+      "geometry_type": "LineString",
+      "features": 0,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "tile_01_ratnapura.gpkg",
+      "layer": "tile_boundary",
+      "geometry_type": "Polygon",
+      "features": 1,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "tile_02_kegalle.gpkg",
+      "layer": "context_boundary",
+      "geometry_type": "Polygon",
+      "features": 1,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "tile_02_kegalle.gpkg",
+      "layer": "original_roads",
+      "geometry_type": "LineString",
+      "features": 1839,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "tile_02_kegalle.gpkg",
+      "layer": "original_nodes",
+      "geometry_type": "Point",
+      "features": 1755,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "tile_02_kegalle.gpkg",
+      "layer": "dangling_endpoints",
+      "geometry_type": "Point",
+      "features": 76,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "tile_02_kegalle.gpkg",
+      "layer": "topology_candidates",
+      "geometry_type": "LineString",
+      "features": 0,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "tile_02_kegalle.gpkg",
+      "layer": "candidate_endpoints",
+      "geometry_type": "Point",
+      "features": 0,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "tile_02_kegalle.gpkg",
+      "layer": "disconnected_components",
+      "geometry_type": "LineString",
+      "features": 0,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "tile_02_kegalle.gpkg",
+      "layer": "tile_boundary",
+      "geometry_type": "Polygon",
+      "features": 1,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "tile_03_balangoda.gpkg",
+      "layer": "context_boundary",
+      "geometry_type": "Polygon",
+      "features": 1,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "tile_03_balangoda.gpkg",
+      "layer": "original_roads",
+      "geometry_type": "LineString",
+      "features": 1272,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "tile_03_balangoda.gpkg",
+      "layer": "original_nodes",
+      "geometry_type": "Point",
+      "features": 1215,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "tile_03_balangoda.gpkg",
+      "layer": "dangling_endpoints",
+      "geometry_type": "Point",
+      "features": 55,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "tile_03_balangoda.gpkg",
+      "layer": "topology_candidates",
+      "geometry_type": "LineString",
+      "features": 0,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "tile_03_balangoda.gpkg",
+      "layer": "candidate_endpoints",
+      "geometry_type": "Point",
+      "features": 0,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "tile_03_balangoda.gpkg",
+      "layer": "disconnected_components",
+      "geometry_type": "LineString",
+      "features": 0,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "tile_03_balangoda.gpkg",
+      "layer": "tile_boundary",
+      "geometry_type": "Polygon",
+      "features": 1,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "c2_topology_analysis_v1.gpkg",
+      "layer": "province_boundary",
+      "geometry_type": "Polygon",
+      "features": 1,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "c2_topology_analysis_v1.gpkg",
+      "layer": "district_boundaries",
+      "geometry_type": "Polygon",
+      "features": 2,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "c2_topology_analysis_v1.gpkg",
+      "layer": "road_network",
+      "geometry_type": "LineString",
+      "features": 300027,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "c2_topology_analysis_v1.gpkg",
+      "layer": "disconnected_components",
+      "geometry_type": "LineString",
+      "features": 4351,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "c2_topology_analysis_v1.gpkg",
+      "layer": "road_nodes",
+      "geometry_type": "Point",
+      "features": 297581,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "c2_topology_analysis_v1.gpkg",
+      "layer": "dangling_endpoints",
+      "geometry_type": "Point",
+      "features": 8106,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "c2_topology_analysis_v1.gpkg",
+      "layer": "topology_candidates",
+      "geometry_type": "LineString",
+      "features": 40,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "c2_topology_analysis_v1.gpkg",
+      "layer": "candidate_endpoints",
+      "geometry_type": "Point",
+      "features": 80,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "c2_topology_analysis_v1.gpkg",
+      "layer": "sample_tiles",
+      "geometry_type": "Polygon",
+      "features": 3,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "c2_ground_truth_v1.gpkg",
+      "layer": "verified_reference_roads",
+      "geometry_type": "LineString",
+      "features": 4298,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "c2_ground_truth_v1.gpkg",
+      "layer": "ground_truth_defects",
+      "geometry_type": "Point",
+      "features": 0,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "c2_ground_truth_v1.gpkg",
+      "layer": "ground_truth_connections",
+      "geometry_type": "LineString",
+      "features": 0,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "c2_ground_truth_v1.gpkg",
+      "layer": "candidate_reviews",
+      "geometry_type": "LineString",
+      "features": 40,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    },
+    {
+      "file": "c2_ground_truth_v1.gpkg",
+      "layer": "verification_tiles",
+      "geometry_type": "Polygon",
+      "features": 3,
+      "crs": "EPSG:5235",
+      "valid": true,
+      "spatial_index": true,
+      "integrity": "ok"
+    }
+  ],
+  "bytes": {
+    "c2_ground_truth_v1.gpkg": 2224128,
+    "c2_topology_analysis_v1.gpkg": 281063424,
+    "tile_01_ratnapura.gpkg": 1937408,
+    "tile_02_kegalle.gpkg": 1994752,
+    "tile_03_balangoda.gpkg": 1433600,
+    "candidate_endpoints.qml": 1336,
+    "dangling_endpoints.qml": 667,
+    "disconnected_components.qml": 608,
+    "ground_truth_connections.qml": 608,
+    "ground_truth_defects.qml": 6441,
+    "road_network.qml": 608,
+    "road_nodes.qml": 729,
+    "sample_tiles.qml": 773,
+    "topology_candidates.qml": 1740,
+    "verified_reference_roads.qml": 1728
+  },
+  "validation": {
+    "PASS": [
+      "Source and historical checksums before and after, V1 manifest and graph statistics",
+      "CRS, metre units, area bounds, round trip and WGS84 geodesic comparison",
+      "Graph fingerprint unchanged, V1 node, road, physical mapping and component membership",
+      "Unique candidate IDs and pairs, endpoint references and metric line distances",
+      "Tile centres, district containment, dimensions, separation, core and context selection",
+      "Restored layer schemas, identifiers and geometry hashes, finite valid geometries",
+      "SQLite integrity and RTree index counts for all listed layers",
+      "QML XML syntax",
+      "New independent reference copies unverified, reviews blank, defect and connection layers empty"
+    ],
+    "FAIL": [],
+    "WARNING": [
+      "Endpoint lines are reconstructions. Missing tags and boundary proximity are inconclusive.",
+      "Automated candidates are diagnostic only. No manual verification or healing performed.",
+      "Proposed terrain and tile suitability require confirmation. One test tile cannot establish generality.",
+      "Manual tasks include confirming tile coverage and independently verifying roads before viewing suggestions.",
+      "The generator checks XML syntax only. Inspect styling in QGIS.",
+      "All proposed cores contain zero predictions. Retain them for missed-defect review. These cores alone cannot estimate precision at the initial thresholds."
+    ]
+  },
+  "dependencies": {
+    "geopandas": "1.2.0",
+    "networkx": "3.7",
+    "pandas": "3.0.6",
+    "numpy": "2.5.3",
+    "pyproj": "3.8.0",
+    "shapely": "2.1.2",
+    "pyogrio": "0.13.0",
+    "python": "3.13.15",
+    "GDAL": "3.12.4"
+  },
+  "ground_truth": "initialized",
+  "seconds": 924.96
+}

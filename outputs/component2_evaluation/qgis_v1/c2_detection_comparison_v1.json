@@ -1,0 +1,438 @@
+{
+  "previous": {
+    "input": "D:\\SLIIT\\4th year 1st semester\\Research\\PP1\\road_network_graph\\data\\intermediate\\c2_sabaragamuwa_direction_normalized_graph.graphml",
+    "candidate_pair_count": 40,
+    "eligible_count": 0,
+    "endpoint_count": 8106,
+    "nearby_endpoint_pair_count": 47,
+    "needs_review_count": 6,
+    "redundant_pair_count": 7,
+    "rejected_count": 34,
+    "metric_crs": "EPSG:32644",
+    "search_distance_m": 20.0,
+    "max_heading_deviation_degrees": 45.0,
+    "heading_crs": "EPSG:4326"
+  },
+  "current": {
+    "input": "data/shared/v1/c2_sabaragamuwa_road_network_v1.graphml",
+    "endpoint_count": 8106,
+    "nearby_endpoint_pair_count": 47,
+    "candidate_pair_count": 40,
+    "redundant_pair_count": 7,
+    "eligible_count": 0,
+    "rejected_count": 34,
+    "needs_review_count": 6,
+    "metric_crs": "EPSG:5235",
+    "search_distance_m": 20.0,
+    "max_heading_deviation_degrees": 45.0,
+    "heading_crs": "EPSG:5235"
+  },
+  "retained": [
+    "candidate-0f70100b8e0714d3",
+    "candidate-1074caa167fa8fc1",
+    "candidate-18a0c27d46f3cabd",
+    "candidate-1d14efe6a5c28d64",
+    "candidate-24c41e0363ee2e9b",
+    "candidate-26118467dead2980",
+    "candidate-304d37da74e6710c",
+    "candidate-387721c7724fb553",
+    "candidate-4088aa20ed75d188",
+    "candidate-42211c0bdb44e4fd",
+    "candidate-44b58c53b9775589",
+    "candidate-4574c5d87f3a9dae",
+    "candidate-490a9fa4c46b6838",
+    "candidate-4ba327be27970d7b",
+    "candidate-50b35f904a6c5c7e",
+    "candidate-53ee47d9b6e6b8e6",
+    "candidate-5e547e00d5a1e3ad",
+    "candidate-678977a7c88a7b2b",
+    "candidate-69729ef945ef029b",
+    "candidate-6c6e233ae24da57a",
+    "candidate-74d4f652cf38ec98",
+    "candidate-7c9f674524090dd6",
+    "candidate-7d97bf36d9b91ad0",
+    "candidate-7f53bfcc1ffb6020",
+    "candidate-845ae7eb617a8722",
+    "candidate-86857aafd01774a0",
+    "candidate-8f33660321875be2",
+    "candidate-99f1184259d6cb87",
+    "candidate-9c95b85a49179601",
+    "candidate-9e29d69b6bad5283",
+    "candidate-a196d02daee34f7d",
+    "candidate-a7b4083a52d4a012",
+    "candidate-aa0097db3a370d9f",
+    "candidate-b16ebc0b46fde81e",
+    "candidate-ca70a9675ece166b",
+    "candidate-d04a8de730415b92",
+    "candidate-d8d49f0fbae385b6",
+    "candidate-e3771c35e8764d33",
+    "candidate-ec9afd28afba9f64",
+    "candidate-fb32c3156d1da78b"
+  ],
+  "added": [],
+  "removed": [],
+  "status_changes": [],
+  "changes": [
+    {
+      "candidate_id": "candidate-0f70100b8e0714d3",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.004464,
+      "heading_u_degrees_delta": -0.05173,
+      "heading_v_degrees_delta": -0.056271,
+      "heading_deviation_degrees_delta": -0.00454
+    },
+    {
+      "candidate_id": "candidate-1074caa167fa8fc1",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.005132,
+      "heading_u_degrees_delta": -0.05353,
+      "heading_v_degrees_delta": -0.045791,
+      "heading_deviation_degrees_delta": -0.007739
+    },
+    {
+      "candidate_id": "candidate-18a0c27d46f3cabd",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.002172,
+      "heading_u_degrees_delta": -0.085771,
+      "heading_v_degrees_delta": -0.088177,
+      "heading_deviation_degrees_delta": 0.002406
+    },
+    {
+      "candidate_id": "candidate-1d14efe6a5c28d64",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.004355,
+      "heading_u_degrees_delta": -0.000253,
+      "heading_v_degrees_delta": -0.000301,
+      "heading_deviation_degrees_delta": 4.8e-05
+    },
+    {
+      "candidate_id": "candidate-24c41e0363ee2e9b",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.004107,
+      "heading_u_degrees_delta": -0.040552,
+      "heading_v_degrees_delta": 359.95389,
+      "heading_deviation_degrees_delta": -0.005558
+    },
+    {
+      "candidate_id": "candidate-26118467dead2980",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.005033,
+      "heading_u_degrees_delta": -0.054719,
+      "heading_v_degrees_delta": -0.054688,
+      "heading_deviation_degrees_delta": -3e-05
+    },
+    {
+      "candidate_id": "candidate-304d37da74e6710c",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.004634,
+      "heading_u_degrees_delta": -0.064551,
+      "heading_v_degrees_delta": -0.063425,
+      "heading_deviation_degrees_delta": 0.001126
+    },
+    {
+      "candidate_id": "candidate-387721c7724fb553",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.003346,
+      "heading_u_degrees_delta": -0.086523,
+      "heading_v_degrees_delta": -0.068674,
+      "heading_deviation_degrees_delta": 0.017849
+    },
+    {
+      "candidate_id": "candidate-4088aa20ed75d188",
+      "previous": "needs_review",
+      "current": "needs_review",
+      "distance_m_delta": 0.00245,
+      "heading_u_degrees_delta": -0.047028,
+      "heading_v_degrees_delta": -0.051916,
+      "heading_deviation_degrees_delta": -0.004888
+    },
+    {
+      "candidate_id": "candidate-42211c0bdb44e4fd",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.003819,
+      "heading_u_degrees_delta": -0.068163,
+      "heading_v_degrees_delta": -0.075051,
+      "heading_deviation_degrees_delta": -0.006888
+    },
+    {
+      "candidate_id": "candidate-44b58c53b9775589",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.005034,
+      "heading_u_degrees_delta": -0.047486,
+      "heading_v_degrees_delta": -0.047087,
+      "heading_deviation_degrees_delta": 0.000398
+    },
+    {
+      "candidate_id": "candidate-4574c5d87f3a9dae",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.005291,
+      "heading_u_degrees_delta": -0.002483,
+      "heading_v_degrees_delta": -0.002338,
+      "heading_deviation_degrees_delta": 0.000146
+    },
+    {
+      "candidate_id": "candidate-490a9fa4c46b6838",
+      "previous": "needs_review",
+      "current": "needs_review",
+      "distance_m_delta": 0.001032,
+      "heading_u_degrees_delta": -0.011939,
+      "heading_v_degrees_delta": -0.0119,
+      "heading_deviation_degrees_delta": -3.9e-05
+    },
+    {
+      "candidate_id": "candidate-4ba327be27970d7b",
+      "previous": "needs_review",
+      "current": "needs_review",
+      "distance_m_delta": 0.001912,
+      "heading_u_degrees_delta": 0.018124,
+      "heading_v_degrees_delta": 0.021049,
+      "heading_deviation_degrees_delta": -0.002923
+    },
+    {
+      "candidate_id": "candidate-50b35f904a6c5c7e",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.00525,
+      "heading_u_degrees_delta": -0.049612,
+      "heading_v_degrees_delta": -0.044003,
+      "heading_deviation_degrees_delta": 0.005611
+    },
+    {
+      "candidate_id": "candidate-53ee47d9b6e6b8e6",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.004049,
+      "heading_u_degrees_delta": -0.06324,
+      "heading_v_degrees_delta": -0.052043,
+      "heading_deviation_degrees_delta": -0.011197
+    },
+    {
+      "candidate_id": "candidate-5e547e00d5a1e3ad",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.002618,
+      "heading_u_degrees_delta": -0.042385,
+      "heading_v_degrees_delta": -0.039122,
+      "heading_deviation_degrees_delta": 0.003264
+    },
+    {
+      "candidate_id": "candidate-678977a7c88a7b2b",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.005167,
+      "heading_u_degrees_delta": -0.007445,
+      "heading_v_degrees_delta": 0.004658,
+      "heading_deviation_degrees_delta": -0.012104
+    },
+    {
+      "candidate_id": "candidate-69729ef945ef029b",
+      "previous": "needs_review",
+      "current": "needs_review",
+      "distance_m_delta": 0.003328,
+      "heading_u_degrees_delta": -0.050823,
+      "heading_v_degrees_delta": -0.0454,
+      "heading_deviation_degrees_delta": -0.005423
+    },
+    {
+      "candidate_id": "candidate-6c6e233ae24da57a",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.004255,
+      "heading_u_degrees_delta": -0.047382,
+      "heading_v_degrees_delta": -0.046124,
+      "heading_deviation_degrees_delta": 0.001259
+    },
+    {
+      "candidate_id": "candidate-74d4f652cf38ec98",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.003382,
+      "heading_u_degrees_delta": -0.04437,
+      "heading_v_degrees_delta": -0.053941,
+      "heading_deviation_degrees_delta": 0.009571
+    },
+    {
+      "candidate_id": "candidate-7c9f674524090dd6",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.003542,
+      "heading_u_degrees_delta": -0.031609,
+      "heading_v_degrees_delta": -0.030993,
+      "heading_deviation_degrees_delta": 0.000616
+    },
+    {
+      "candidate_id": "candidate-7d97bf36d9b91ad0",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.004718,
+      "heading_u_degrees_delta": -0.060461,
+      "heading_v_degrees_delta": -0.063219,
+      "heading_deviation_degrees_delta": 0.002758
+    },
+    {
+      "candidate_id": "candidate-7f53bfcc1ffb6020",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.002407,
+      "heading_u_degrees_delta": -0.073185,
+      "heading_v_degrees_delta": -0.071402,
+      "heading_deviation_degrees_delta": -0.001783
+    },
+    {
+      "candidate_id": "candidate-845ae7eb617a8722",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.003924,
+      "heading_u_degrees_delta": -0.043833,
+      "heading_v_degrees_delta": -0.044617,
+      "heading_deviation_degrees_delta": -0.000784
+    },
+    {
+      "candidate_id": "candidate-86857aafd01774a0",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.00382,
+      "heading_u_degrees_delta": -0.032958,
+      "heading_v_degrees_delta": 0.004502,
+      "heading_deviation_degrees_delta": 0.03746
+    },
+    {
+      "candidate_id": "candidate-8f33660321875be2",
+      "previous": "needs_review",
+      "current": "needs_review",
+      "distance_m_delta": 0.004908,
+      "heading_u_degrees_delta": -0.003827,
+      "heading_v_degrees_delta": -0.004278,
+      "heading_deviation_degrees_delta": -0.000451
+    },
+    {
+      "candidate_id": "candidate-99f1184259d6cb87",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.004484,
+      "heading_u_degrees_delta": -0.047051,
+      "heading_v_degrees_delta": -0.04581,
+      "heading_deviation_degrees_delta": -0.00124
+    },
+    {
+      "candidate_id": "candidate-9c95b85a49179601",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.002015,
+      "heading_u_degrees_delta": -0.043375,
+      "heading_v_degrees_delta": -0.043853,
+      "heading_deviation_degrees_delta": -0.000478
+    },
+    {
+      "candidate_id": "candidate-9e29d69b6bad5283",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.004941,
+      "heading_u_degrees_delta": -0.044337,
+      "heading_v_degrees_delta": -0.054354,
+      "heading_deviation_degrees_delta": 0.010016
+    },
+    {
+      "candidate_id": "candidate-a196d02daee34f7d",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.004418,
+      "heading_u_degrees_delta": -0.047212,
+      "heading_v_degrees_delta": -0.044003,
+      "heading_deviation_degrees_delta": 0.00321
+    },
+    {
+      "candidate_id": "candidate-a7b4083a52d4a012",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.005251,
+      "heading_u_degrees_delta": -0.04158,
+      "heading_v_degrees_delta": -0.042291,
+      "heading_deviation_degrees_delta": -0.000709
+    },
+    {
+      "candidate_id": "candidate-aa0097db3a370d9f",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.004367,
+      "heading_u_degrees_delta": -0.055918,
+      "heading_v_degrees_delta": -0.047996,
+      "heading_deviation_degrees_delta": -0.00792
+    },
+    {
+      "candidate_id": "candidate-b16ebc0b46fde81e",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.003537,
+      "heading_u_degrees_delta": -0.05158,
+      "heading_v_degrees_delta": -0.050582,
+      "heading_deviation_degrees_delta": -0.000999
+    },
+    {
+      "candidate_id": "candidate-ca70a9675ece166b",
+      "previous": "needs_review",
+      "current": "needs_review",
+      "distance_m_delta": 0.004668,
+      "heading_u_degrees_delta": -0.040648,
+      "heading_v_degrees_delta": -0.040105,
+      "heading_deviation_degrees_delta": 0.000542
+    },
+    {
+      "candidate_id": "candidate-d04a8de730415b92",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.005186,
+      "heading_u_degrees_delta": -0.042561,
+      "heading_v_degrees_delta": -0.054141,
+      "heading_deviation_degrees_delta": -0.01158
+    },
+    {
+      "candidate_id": "candidate-d8d49f0fbae385b6",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.001855,
+      "heading_u_degrees_delta": -0.042242,
+      "heading_v_degrees_delta": -0.028553,
+      "heading_deviation_degrees_delta": 0.01369
+    },
+    {
+      "candidate_id": "candidate-e3771c35e8764d33",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.004223,
+      "heading_u_degrees_delta": -0.054863,
+      "heading_v_degrees_delta": -0.051275,
+      "heading_deviation_degrees_delta": 0.003588
+    },
+    {
+      "candidate_id": "candidate-ec9afd28afba9f64",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.003318,
+      "heading_u_degrees_delta": -0.065463,
+      "heading_v_degrees_delta": -0.068887,
+      "heading_deviation_degrees_delta": -0.003424
+    },
+    {
+      "candidate_id": "candidate-fb32c3156d1da78b",
+      "previous": "rejected",
+      "current": "rejected",
+      "distance_m_delta": 0.00269,
+      "heading_u_degrees_delta": -0.02169,
+      "heading_v_degrees_delta": -0.072052,
+      "heading_deviation_degrees_delta": 0.050362
+    }
+  ],
+  "explanation": "Commit 89b85a8 changed the distance grid from EPSG:32644 to EPSG:5235 without refreshing the historical report. V1 carries the same normalized topology with permanent IDs. Distances now use the national grid. Headings now use projected vectors instead of raw degree differences. Deltas below are current minus previous, before wrapping. Different threshold arguments can also alter membership and status. No human decisions transferred."
+}

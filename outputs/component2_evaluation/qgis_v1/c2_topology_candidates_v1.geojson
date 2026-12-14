@@ -1,0 +1,1925 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-0f70100b8e0714d3",
+        "distance_m": 16.594685,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "8015414755",
+        "endpoint_v": "8015414758",
+        "heading_deviation_deg": 108.061976,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_8015414755_8015414756_0\",\"C2_8015414756_8015414755_0\"]",
+        "segment_ids_u": "[\"C2_SEG_665d6eb9e104813146acbf073e8c50fefae38d122f7ae0b795f211935f9f22b5\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 35.22564568347213,
+        "alignment_u_deg": 131.43800727011927,
+        "road_ids_v": "[\"C2_8015414758_8015414759_0\",\"C2_8015414759_8015414758_0\"]",
+        "segment_ids_v": "[\"C2_SEG_f93807e57a19532fd897acb6f18692924f7082037eefb8b41ddb557515b15cf0\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 323.28762121991144,
+        "alignment_v_deg": 120.50001719344141
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.30922171762077,
+            6.630476796583212
+          ],
+          [
+            80.30923781762073,
+            6.630625996583035
+          ]
+        ]
+      },
+      "id": "candidate-0f70100b8e0714d3"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-1074caa167fa8fc1",
+        "distance_m": 18.892026,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "8039062789",
+        "endpoint_v": "8039062793",
+        "heading_deviation_deg": 99.324524,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_8039062789_8039062790_0\",\"C2_8039062790_8039062789_0\"]",
+        "segment_ids_u": "[\"C2_SEG_38c4dcc3008de3b7d977f5e0e3f1b604e23e8021778999d0352d574b0f51d4f1\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 320.28120096915035,
+        "alignment_u_deg": 133.29308064697784,
+        "road_ids_v": "[\"C2_8039062793_8039062794_0\",\"C2_8039062794_8039062793_0\"]",
+        "segment_ids_v": "[\"C2_SEG_728ecbe7ced034179732a0ecb851a7c5a83af6a3113021579899b9a72b0be680\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 40.95667651484656,
+        "alignment_v_deg": 127.38239489871842
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.34817811753437,
+            6.656569996545802
+          ],
+          [
+            80.34818891753436,
+            6.656399496546
+          ]
+        ]
+      },
+      "id": "candidate-1074caa167fa8fc1"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-18a0c27d46f3cabd",
+        "distance_m": 8.292605,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "-638426248475453360",
+        "endpoint_v": "-759021275313922970",
+        "heading_deviation_deg": 163.609237,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"unclassified\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"unclassified\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": false,
+        "is_repaired": false,
+        "boundary_related": true,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_-638426248475453360_7199652060_0\",\"C2_7199652060_-638426248475453360_0\"]",
+        "segment_ids_u": "[\"C2_SEG_892f976e686410726c566d96e902ba8e21460687dc2830114688dbf82e88c9ba\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 300.26879429886765,
+        "alignment_u_deg": 78.8899756446391,
+        "road_ids_v": "[\"C2_-759021275313922970_8151559614_0\",\"C2_8151559614_-759021275313922970_0\"]",
+        "segment_ids_v": "[\"C2_SEG_685659adae026bc7d0a77f7ec84bb70deecb93c887d4416bd9fa68b8d36d9432\"]",
+        "component_v": "WCC_-759021275313922970",
+        "heading_v_deg": 316.6595571692919,
+        "alignment_v_deg": 84.71926148493671
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.20403331591223,
+            6.912883870150071
+          ],
+          [
+            80.20408956198376,
+            6.912933507480503
+          ]
+        ]
+      },
+      "id": "candidate-18a0c27d46f3cabd"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-1d14efe6a5c28d64",
+        "distance_m": 13.920925,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "-1048104764529008573",
+        "endpoint_v": "-399702484952533220",
+        "heading_deviation_deg": 179.757027,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"yes\"]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"motorway\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"1\"]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"designated\"]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"forward\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"yes\"]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"motorway\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"1\"]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"designated\"]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"forward\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"heading_incompatible\",\"missing_semantic_attributes\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": false,
+        "is_repaired": false,
+        "boundary_related": true,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_-1048104764529008573_5108816880_0\"]",
+        "segment_ids_u": "[\"C2_SEG_bcd626ad44005ece976bd03b56a276dc5fcf89ca885c9c3545d8ad761abbeef7\"]",
+        "component_u": "WCC_-1013159928735172584",
+        "heading_u_deg": 216.3553178703857,
+        "alignment_u_deg": 63.39335327942277,
+        "road_ids_v": "[\"C2_5108821331_-399702484952533220_0\"]",
+        "segment_ids_v": "[\"C2_SEG_209d6b20e7826a98da854539a7f10decb4dbb4ef5e29937be54f25e153f30fb2\"]",
+        "component_v": "WCC_-115570700812601165",
+        "heading_v_deg": 216.59829070894548,
+        "alignment_v_deg": 116.84961955913695
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.9474938965916,
+            6.246048940105592
+          ],
+          [
+            80.94747263433547,
+            6.246173021666103
+          ]
+        ]
+      },
+      "id": "candidate-1d14efe6a5c28d64"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-24c41e0363ee2e9b",
+        "distance_m": 14.985847,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "5263528570",
+        "endpoint_v": "5372323444",
+        "heading_deviation_deg": 155.776562,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"service\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_5263528569_5263528570_0\",\"C2_5263528570_5263528569_0\"]",
+        "segment_ids_u": "[\"C2_SEG_3e6071d5393e5108559ec652df5f0edae9613586c651797f5185419492771010\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 24.177328000014878,
+        "alignment_u_deg": 77.48154030934631,
+        "road_ids_v": "[\"C2_5372323443_5372323444_0\",\"C2_5372323444_5372323443_0\"]",
+        "segment_ids_v": "[\"C2_SEG_3479cfb99b98958d0f758dcd50b4e65ba841d78b4a4d2ef3d296029ff3699122\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 359.95389007299633,
+        "alignment_v_deg": 78.29502176363513
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.38232031745514,
+            6.715409996471011
+          ],
+          [
+            80.3823478174551,
+            6.715277296471162
+          ]
+        ]
+      },
+      "id": "candidate-24c41e0363ee2e9b"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-26118467dead2980",
+        "distance_m": 18.394588,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "5404558645",
+        "endpoint_v": "5404558648",
+        "heading_deviation_deg": 179.317353,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"service\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"service\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_5404558645_5404558647_0\",\"C2_5404558647_5404558645_0\"]",
+        "segment_ids_u": "[\"C2_SEG_3a210be755b46f55706283a2350dac51c7c5fab6aaf24d71d1a8c3effc7930dd\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 316.7608961074725,
+        "alignment_u_deg": 138.66832681084406,
+        "road_ids_v": "[\"C2_5404558648_5404558650_0\",\"C2_5404558650_5404558648_0\"]",
+        "segment_ids_v": "[\"C2_SEG_31e3a37e7dffaa319f0255674103dbef2fe537985ca13b5c86f0e2f26e8e78d5\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 317.4435427964638,
+        "alignment_v_deg": 40.64902650016461
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.37392731747275,
+            6.719010496468251
+          ],
+          [
+            80.37409361747241,
+            6.719005096468228
+          ]
+        ]
+      },
+      "id": "candidate-26118467dead2980"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-304d37da74e6710c",
+        "distance_m": 17.475056,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "7732768312",
+        "endpoint_v": "7732777973",
+        "heading_deviation_deg": 164.459717,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_7732768312_7732768313_0\",\"C2_7732768313_7732768312_0\"]",
+        "segment_ids_u": "[\"C2_SEG_ecf87e7273e721d47afa761097682bd131bbcc0215c1500f525c7b7a43368e46\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 126.51436881374663,
+        "alignment_u_deg": 68.08719732598823,
+        "road_ids_v": "[\"C2_7732777973_7732777974_0\",\"C2_7732777974_7732777973_0\"]",
+        "segment_ids_v": "[\"C2_SEG_85a496aeecad9df2b398d735f6e7e045957f4e0d8de7dc2a28ef7c8c552e438a\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 110.97408596260969,
+        "alignment_v_deg": 96.37251982287484
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.25161861774227,
+            6.655333796564217
+          ],
+          [
+            80.25177151774191,
+            6.655373796564142
+          ]
+        ]
+      },
+      "id": "candidate-304d37da74e6710c"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-387721c7724fb553",
+        "distance_m": 12.586636,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "5540641224",
+        "endpoint_v": "5540641233",
+        "heading_deviation_deg": 155.086518,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"service\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"service\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_5540641224_5540641225_0\",\"C2_5540641225_5540641224_0\"]",
+        "segment_ids_u": "[\"C2_SEG_51311053704c2187c7c0e0f9316a40b4d86e6309cc5e8f915388c8d44cc59bb1\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 120.78138939114794,
+        "alignment_u_deg": 112.10196079271373,
+        "road_ids_v": "[\"C2_5540641231_5540641233_0\",\"C2_5540641233_5540641231_0\"]",
+        "segment_ids_v": "[\"C2_SEG_7e957ef92ceb36dcf9d7d545145abe54098cfa5bf5bc0743bf1802fa9261cede\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 95.86790733766857,
+        "alignment_v_deg": 92.81152126076562
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.25989221768728,
+            7.027510696128009
+          ],
+          [
+            80.25977961768753,
+            7.027493396128046
+          ]
+        ]
+      },
+      "id": "candidate-387721c7724fb553"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-4088aa20ed75d188",
+        "distance_m": 9.019781,
+        "automated_status": "needs_review",
+        "review_status": "unreviewed",
+        "endpoint_u": "7688238651",
+        "endpoint_v": "7688238652",
+        "heading_deviation_deg": 23.717707,
+        "heading_compatible": true,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[]",
+        "same_component": false,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_7688238651_7690527968_0\",\"C2_7690527968_7688238651_0\"]",
+        "segment_ids_u": "[\"C2_SEG_c7a10705a6c48a5a2b534dc601cc940cf1468d11f327fac0ff4f310c2b0f0e67\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 253.93184044571382,
+        "alignment_u_deg": 76.65106679119441,
+        "road_ids_v": "[\"C2_7688238652_7829180963_0\",\"C2_7829180963_7688238652_0\"]",
+        "segment_ids_v": "[\"C2_SEG_88996c774d2a4b52702f8d5e19a05c6551f584d770be7a7921ee55ae0874d701\"]",
+        "component_v": "WCC_7688238652",
+        "heading_v_deg": 97.64954792240756,
+        "alignment_v_deg": 52.93335931450065
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.34541481753647,
+            6.693721796502783
+          ],
+          [
+            80.34534371753661,
+            6.69376179650275
+          ]
+        ]
+      },
+      "id": "candidate-4088aa20ed75d188"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-42211c0bdb44e4fd",
+        "distance_m": 14.566119,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "11011865926",
+        "endpoint_v": "11011865932",
+        "heading_deviation_deg": 52.195639,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"unclassified\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"unclassified\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_11011865926_11011865927_0\",\"C2_11011865927_11011865926_0\"]",
+        "segment_ids_u": "[\"C2_SEG_e8099ae8ae1690b93425c95603cf035068358222a9f097412c14ff66014dc285\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 274.35596620903243,
+        "alignment_u_deg": 80.78682914865618,
+        "road_ids_v": "[\"C2_11011865932_11011865933_0\",\"C2_11011865933_11011865932_0\"]",
+        "segment_ids_v": "[\"C2_SEG_b9e480b5c568a5e246008b77265b0edba52d2f586995918761b4c5bee3f81f86\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 146.55160542227227,
+        "alignment_v_deg": 28.591189935416338
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.20777311782795,
+            6.741473296470968
+          ],
+          [
+            80.20764181782826,
+            6.741484296470977
+          ]
+        ]
+      },
+      "id": "candidate-42211c0bdb44e4fd"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-44b58c53b9775589",
+        "distance_m": 18.269536,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "7725207215",
+        "endpoint_v": "7725207217",
+        "heading_deviation_deg": 170.268897,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_7725207215_7725207216_0\",\"C2_7725207216_7725207215_0\"]",
+        "segment_ids_u": "[\"C2_SEG_d93543e5e7c5b2bb179ca68524c62fbe9f5b9cb6fb3cc73df93d154147a2b065\"]",
+        "component_u": "WCC_7725207215",
+        "heading_u_deg": 131.83038442642234,
+        "alignment_u_deg": 54.528495096193154,
+        "road_ids_v": "[\"C2_7725207217_7725207219_0\",\"C2_7725207219_7725207217_0\"]",
+        "segment_ids_v": "[\"C2_SEG_b02634f713c43b60a861d25d59b24bfbb26f8faff332ff1742798859e171811c\"]",
+        "component_v": "WCC_7725207215",
+        "heading_v_deg": 122.09928138727163,
+        "alignment_v_deg": 135.20260794295757
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.404074017414,
+            6.662452296529187
+          ],
+          [
+            80.40403781741409,
+            6.662291096529382
+          ]
+        ]
+      },
+      "id": "candidate-44b58c53b9775589"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-4574c5d87f3a9dae",
+        "distance_m": 16.962326,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "-200563434504244562",
+        "endpoint_v": "-52623867482470155",
+        "heading_deviation_deg": 179.11473,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"motorway\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"designated\"]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"forward\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"motorway\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"designated\"]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"forward\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": false,
+        "is_repaired": false,
+        "boundary_related": true,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_-200563434504244562_6822794738_0\"]",
+        "segment_ids_u": "[\"C2_SEG_6d172b4ac18b73bdbbcb4903da6d1d4e4f79f46d77baf10370738ff82ef5c66b\"]",
+        "component_u": "WCC_-115570700812601165",
+        "heading_u_deg": 38.603129764882084,
+        "alignment_u_deg": 60.533263816285825,
+        "road_ids_v": "[\"C2_6822794737_-52623867482470155_0\"]",
+        "segment_ids_v": "[\"C2_SEG_df66430d8215226d570f9a6505366b5d1ba8d4dcaaa5096f0f3c7dda421121fb\"]",
+        "component_v": "WCC_-1013159928735172584",
+        "heading_v_deg": 37.717859324202585,
+        "alignment_v_deg": 118.58146574303464
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.93403029840678,
+            6.236144385325386
+          ],
+          [
+            80.93405459346043,
+            6.235992926875918
+          ]
+        ]
+      },
+      "id": "candidate-4574c5d87f3a9dae"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-490a9fa4c46b6838",
+        "distance_m": 3.390347,
+        "automated_status": "needs_review",
+        "review_status": "unreviewed",
+        "endpoint_u": "10129826025",
+        "endpoint_v": "10129826026",
+        "heading_deviation_deg": 0.388058,
+        "heading_compatible": true,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"living_street\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"living_street\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_10129826024_10129826025_0\",\"C2_10129826025_10129826024_0\"]",
+        "segment_ids_u": "[\"C2_SEG_447f208ba43a3de5666d84b7694800b6ded7df9e1c21e37a6a49745e5cbf1f4c\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 38.67429257976137,
+        "alignment_u_deg": 4.995233263293983,
+        "road_ids_v": "[\"C2_10129826026_10129826027_0\",\"C2_10129826027_10129826026_0\"]",
+        "segment_ids_v": "[\"C2_SEG_b94faaeb3132681683250929776772f3e748e720fc37bc1b54df438b07b55aba\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 218.28623499055163,
+        "alignment_v_deg": 4.60717567408426
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.82653641656037,
+            6.278355796906413
+          ],
+          [
+            80.82651091656044,
+            6.278338796906437
+          ]
+        ]
+      },
+      "id": "candidate-490a9fa4c46b6838"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-4ba327be27970d7b",
+        "distance_m": 6.256737,
+        "automated_status": "needs_review",
+        "review_status": "unreviewed",
+        "endpoint_u": "6435334418",
+        "endpoint_v": "7596105117",
+        "heading_deviation_deg": 8.027929,
+        "heading_compatible": true,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[]",
+        "same_component": false,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_6435334418_7596105058_0\",\"C2_7596105058_6435334418_0\"]",
+        "segment_ids_u": "[\"C2_SEG_5cfcc2708b6a00aadc5cce0b2b7cfdde43317f827f70b59ca99b465ead224fde\"]",
+        "component_u": "WCC_6435334418",
+        "heading_u_deg": 339.0590304782979,
+        "alignment_u_deg": 84.64433481042482,
+        "road_ids_v": "[\"C2_7596105117_7596105118_0\",\"C2_7596105118_7596105117_0\"]",
+        "segment_ids_v": "[\"C2_SEG_649c9c883b805219221026b2636bbada2f255a31081076653fb2fb654aef497d\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 151.03110195564759,
+        "alignment_v_deg": 76.61640628777445
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.84084431652809,
+            6.300313096878219
+          ],
+          [
+            80.84085951652803,
+            6.30036759687815
+          ]
+        ]
+      },
+      "id": "candidate-4ba327be27970d7b"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-50b35f904a6c5c7e",
+        "distance_m": 19.158829,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "8008555994",
+        "endpoint_v": "8008556001",
+        "heading_deviation_deg": 136.292931,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"service\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"driveway\"]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"living_street\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_8008555994_8008555997_0\",\"C2_8008555997_8008555994_0\"]",
+        "segment_ids_u": "[\"C2_SEG_a17de91244f3c59d4383d0567a1ae062d7c60c7fd394f79a9ece9c97bdad18ba\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 120.94071654757843,
+        "alignment_u_deg": 162.97310450722085,
+        "road_ids_v": "[\"C2_8008555998_8008556001_0\",\"C2_8008556001_8008555998_0\"]",
+        "segment_ids_v": "[\"C2_SEG_9601d9d3dc031f69215cce0d5b2b79ae27e12b618ca044496ee9d0b510020c81\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 77.23364747279666,
+        "alignment_v_deg": 60.733964567560946
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.38171651746185,
+            6.66250429653301
+          ],
+          [
+            80.38158771746211,
+            6.662620196532897
+          ]
+        ]
+      },
+      "id": "candidate-50b35f904a6c5c7e"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-53ee47d9b6e6b8e6",
+        "distance_m": 15.141324,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "8015533680",
+        "endpoint_v": "8015533681",
+        "heading_deviation_deg": 84.504559,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_8015533680_8015533683_0\",\"C2_8015533683_8015533680_0\"]",
+        "segment_ids_u": "[\"C2_SEG_a65d859f25f1c34390f75ef7ddc904bc33a5f130103e55a590828ec30942921b\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 326.4391442468018,
+        "alignment_u_deg": 90.24870386962326,
+        "road_ids_v": "[\"C2_8015533681_8015533682_0\",\"C2_8015533682_8015533681_0\"]",
+        "segment_ids_v": "[\"C2_SEG_8e899d0f933ea37ba5df1c04e454279e0496f804da09a01b74d746962d7d018b\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 61.93458527890069,
+        "alignment_v_deg": 174.75326283752435
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.28506581766567,
+            6.698434896507806
+          ],
+          [
+            80.28499071766585,
+            6.698320396507953
+          ]
+        ]
+      },
+      "id": "candidate-53ee47d9b6e6b8e6"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-5e547e00d5a1e3ad",
+        "distance_m": 9.413367,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "5167524593",
+        "endpoint_v": "5167524594",
+        "heading_deviation_deg": 143.224169,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"service\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"driveway\"]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_5167524592_5167524593_0\",\"C2_5167524593_5167524592_0\"]",
+        "segment_ids_u": "[\"C2_SEG_06ebbc4b42bb33dd68de416fe871dc6478624089d34f96c36add024734f2fbf2\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 129.20837451170377,
+        "alignment_u_deg": 78.09261712116762,
+        "road_ids_v": "[\"C2_5167524592_5167524594_0\",\"C2_5167524594_5167524592_0\"]",
+        "segment_ids_v": "[\"C2_SEG_416cc4f31c4ccb37a3687d510a170e186371d538e5df589189492d2384a08449\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 92.43254314338722,
+        "alignment_v_deg": 138.68321424714892
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.44177051733455,
+            6.651976396534916
+          ],
+          [
+            80.44171711733466,
+            6.651910096535007
+          ]
+        ]
+      },
+      "id": "candidate-5e547e00d5a1e3ad"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-678977a7c88a7b2b",
+        "distance_m": 16.890476,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "10129599872",
+        "endpoint_v": "10129599878",
+        "heading_deviation_deg": 124.1696,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"living_street\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"living_street\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": false,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_10129599872_10135744706_0\",\"C2_10135744706_10129599872_0\"]",
+        "segment_ids_u": "[\"C2_SEG_1b955ad3c38649c9d4ae0dad293c25c4377c25290abb1a2a23666e35542b424a\"]",
+        "component_u": "WCC_10129599872",
+        "heading_u_deg": 209.38198172865955,
+        "alignment_u_deg": 130.05805678550678,
+        "road_ids_v": "[\"C2_10129599877_10129599878_0\",\"C2_10129599878_10129599877_0\"]",
+        "segment_ids_v": "[\"C2_SEG_cd55f17b1f14cc8c6bdd4234349e70d15c591500c70f6a77d211465db9f02e02\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 265.2123818150353,
+        "alignment_v_deg": 5.888456871882511
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.84637431651844,
+            6.282251896898455
+          ],
+          [
+            80.84634601651852,
+            6.282101796898633
+          ]
+        ]
+      },
+      "id": "candidate-678977a7c88a7b2b"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-69729ef945ef029b",
+        "distance_m": 12.204218,
+        "automated_status": "needs_review",
+        "review_status": "unreviewed",
+        "endpoint_u": "8038884529",
+        "endpoint_v": "8038884530",
+        "heading_deviation_deg": 26.23092,
+        "heading_compatible": true,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_8038884529_8038884544_0\",\"C2_8038884544_8038884529_0\"]",
+        "segment_ids_u": "[\"C2_SEG_0baa3382a122d236e970fb26876b857fd0ae285403b236299afd3e0ec3d6f73f\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 102.08600102233768,
+        "alignment_u_deg": 172.27487559528595,
+        "road_ids_v": "[\"C2_8038884530_8038884531_0\",\"C2_8038884531_8038884530_0\"]",
+        "segment_ids_v": "[\"C2_SEG_80f36b9e9a280127e8c66e94058daf24fac234ea10f65d714f2430a4ca461ae1\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 255.85508070343974,
+        "alignment_v_deg": 146.04395527638803
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.36235091750012,
+            6.693938296499585
+          ],
+          [
+            80.36231341750019,
+            6.694042096499468
+          ]
+        ]
+      },
+      "id": "candidate-69729ef945ef029b"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-6c6e233ae24da57a",
+        "distance_m": 15.585514,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "8034935808",
+        "endpoint_v": "8034935812",
+        "heading_deviation_deg": 170.472167,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"service\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"driveway\"]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"service\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"driveway\"]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_8034935808_8034935810_0\",\"C2_8034935810_8034935808_0\"]",
+        "segment_ids_u": "[\"C2_SEG_78116c09655e621303db8995eb3ed63ed7bfcf296ba125e3c6bad0940956a0bc\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 88.05050471755605,
+        "alignment_u_deg": 121.962681006074,
+        "road_ids_v": "[\"C2_8034935812_8034935814_0\",\"C2_8034935814_8034935812_0\"]",
+        "segment_ids_v": "[\"C2_SEG_03cefd8f1f38aed74f8d45793e29467dad2d6b3453c1517a45b093884d23c5a3\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 78.52267129941335,
+        "alignment_v_deg": 48.50948557578329
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.36568091749696,
+            6.655371096544151
+          ],
+          [
+            80.3658029174967,
+            6.655441696544051
+          ]
+        ]
+      },
+      "id": "candidate-6c6e233ae24da57a"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-74d4f652cf38ec98",
+        "distance_m": 12.395244,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "8038884406",
+        "endpoint_v": "8038884408",
+        "heading_deviation_deg": 126.592388,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_8038884406_8038884407_0\",\"C2_8038884407_8038884406_0\"]",
+        "segment_ids_u": "[\"C2_SEG_e39c44a04b5e3639ef9f011ece9728edeb8845bd74a072b32feb0bf93a3dbf4a\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 71.52068081939146,
+        "alignment_u_deg": 112.72894827976532,
+        "road_ids_v": "[\"C2_8038884408_8038884409_0\",\"C2_8038884409_8038884408_0\"]",
+        "segment_ids_v": "[\"C2_SEG_19595de43bb6ac5d44c32588fa04bd5bc7a72d23e6fcf0ba23ac68f1cf8b25bb\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 124.9282928944479,
+        "alignment_v_deg": 120.67866379529113
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.36409661749623,
+            6.695289796497701
+          ],
+          [
+            80.364208417496,
+            6.695298196497669
+          ]
+        ]
+      },
+      "id": "candidate-74d4f652cf38ec98"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-7c9f674524090dd6",
+        "distance_m": 12.549992,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "10262625207",
+        "endpoint_v": "10262645918",
+        "heading_deviation_deg": 129.690512,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"service\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"service\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_10262625206_10262625207_0\",\"C2_10262625207_10262625206_0\"]",
+        "segment_ids_u": "[\"C2_SEG_a9066356a80a4abfe5887fd49d4de26e7d089f8ea7c960105727d3d242a65eef\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 265.062323920529,
+        "alignment_u_deg": 51.975998906865186,
+        "road_ids_v": "[\"C2_10262645917_10262645918_0\",\"C2_10262645918_10262645917_0\"]",
+        "segment_ids_v": "[\"C2_SEG_98df4b633bc9d4e4dbb37c2b61c310eacba8b90dee6612f18d5278cb0f33af2b\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 214.75283625795797,
+        "alignment_v_deg": 77.71451343056378
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.50069661721392,
+            6.603765396581148
+          ],
+          [
+            80.50061351721409,
+            6.603842696581074
+          ]
+        ]
+      },
+      "id": "candidate-7c9f674524090dd6"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-7d97bf36d9b91ad0",
+        "distance_m": 17.846235,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "7731734556",
+        "endpoint_v": "7731734565",
+        "heading_deviation_deg": 96.113319,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_7731734556_7731734559_0\",\"C2_7731734559_7731734556_0\"]",
+        "segment_ids_u": "[\"C2_SEG_db25892d28452e4bd3fe26f9a4be2d863155f15c52d9fd8d83a451ee093b2eb7\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 191.16931476249724,
+        "alignment_u_deg": 2.643250621859096,
+        "road_ids_v": "[\"C2_7731734565_7731734566_0\",\"C2_7731734566_7731734565_0\"]",
+        "segment_ids_v": "[\"C2_SEG_5765a39cbe20036a5adc16d7f24c3af87efc4b50ec0da12b45e8d6049ed225ae\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 275.05599588187715,
+        "alignment_v_deg": 93.47006825876099
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.24025951776474,
+            6.674567096543664
+          ],
+          [
+            80.2404191177644,
+            6.67459119654361
+          ]
+        ]
+      },
+      "id": "candidate-7d97bf36d9b91ad0"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-7f53bfcc1ffb6020",
+        "distance_m": 9.22571,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "-243580291660896138",
+        "endpoint_v": "-729266923081614321",
+        "heading_deviation_deg": 96.007787,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"unclassified\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"unclassified\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": false,
+        "is_repaired": false,
+        "boundary_related": true,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_-243580291660896138_8150743597_0\",\"C2_8150743597_-243580291660896138_0\"]",
+        "segment_ids_u": "[\"C2_SEG_79ab3c3793b7d2f8e9dfabec7e02cf9f94d4c7331ef8282268d9e4dd888c83fe\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 274.3414760092487,
+        "alignment_u_deg": 37.229920757562525,
+        "road_ids_v": "[\"C2_-729266923081614321_8150743593_0\",\"C2_8150743593_-729266923081614321_0\"]",
+        "segment_ids_v": "[\"C2_SEG_7cca8a5296a307aa4bb73a8212f8267f4f861a10cc8dd6ece90badd970432bf2\"]",
+        "component_v": "WCC_-425392861889137027",
+        "heading_v_deg": 358.3336887540742,
+        "alignment_v_deg": 58.77786649761197
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.18986339813438,
+            6.892233369613871
+          ],
+          [
+            80.18990864122804,
+            6.89230348030315
+          ]
+        ]
+      },
+      "id": "candidate-7f53bfcc1ffb6020"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-845ae7eb617a8722",
+        "distance_m": 14.316628,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "7697829446",
+        "endpoint_v": "7697829450",
+        "heading_deviation_deg": 165.585203,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_7697829446_7697829448_0\",\"C2_7697829448_7697829446_0\"]",
+        "segment_ids_u": "[\"C2_SEG_e81a9380a01741d58d8898c58de8a411e8650aeba3c5ebbe1bf2f08f1ea31d09\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 25.376206355390806,
+        "alignment_u_deg": 88.95701794333473,
+        "road_ids_v": "[\"C2_7697829450_7697829452_0\",\"C2_7697829452_7697829450_0\"]",
+        "segment_ids_v": "[\"C2_SEG_d2fb94a6c8fa57bbdcb0d782b1e2f501e5f1eb77688bf462adf31c0102b51470\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 10.961409009909937,
+        "alignment_v_deg": 105.45777940214617
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.38355251746201,
+            6.622992796578955
+          ],
+          [
+            80.38349481746212,
+            6.623108696578834
+          ]
+        ]
+      },
+      "id": "candidate-845ae7eb617a8722"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-86857aafd01774a0",
+        "distance_m": 13.387617,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "-495535541177654567",
+        "endpoint_v": "-864164900325871242",
+        "heading_deviation_deg": 57.260095,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"bridge\",\"layer\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"yes\"]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"primary\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"yes\"]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"yes\"]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"primary\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"yes\"]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": false,
+        "is_repaired": false,
+        "boundary_related": true,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_-495535541177654567_9430053640_0\",\"C2_9430053640_-495535541177654567_0\"]",
+        "segment_ids_u": "[\"C2_SEG_24e91a8988eee7e82d71a4b8ca6c973ea437dedf2b0e38a900b5e7c2114cb66e\"]",
+        "component_u": "WCC_-165041006618137260",
+        "heading_u_deg": 176.7610734198853,
+        "alignment_u_deg": 26.52924894838327,
+        "road_ids_v": "[\"C2_-864164900325871242_9430053638_0\",\"C2_9430053638_-864164900325871242_0\"]",
+        "segment_ids_v": "[\"C2_SEG_6e7582029f01340b971ff56d437a11f3159071b9623919618b3e2d2f6f54d64d\"]",
+        "component_v": "WCC_-1031168863725002615",
+        "heading_v_deg": 54.02116827387838,
+        "alignment_v_deg": 30.73084590560984
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.54382565991027,
+            7.166518917243351
+          ],
+          [
+            80.54393697202471,
+            7.166566841357736
+          ]
+        ]
+      },
+      "id": "candidate-86857aafd01774a0"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-8f33660321875be2",
+        "distance_m": 16.242146,
+        "automated_status": "needs_review",
+        "review_status": "unreviewed",
+        "endpoint_u": "2384956413",
+        "endpoint_v": "2384957838",
+        "heading_deviation_deg": 2.748948,
+        "heading_compatible": true,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"service\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"service\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_2384956391_2384956413_0\",\"C2_2384956413_2384956391_0\"]",
+        "segment_ids_u": "[\"C2_SEG_4d3b1bd30aebe799978a3876a92c90e87c6ade68d1e2c505c86d1cc5dcff87d7\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 113.67957947484126,
+        "alignment_u_deg": 86.75811610065853,
+        "road_ids_v": "[\"C2_2384957838_2384957849_0\",\"C2_2384957849_2384957838_0\"]",
+        "segment_ids_v": "[\"C2_SEG_6e95033fb60caea621408f4e18a81e4fef639e2e1850350d5039346671cfa6b1\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 296.42852724902394,
+        "alignment_v_deg": 89.50706387484126
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.79059231659099,
+            6.714980096402652
+          ],
+          [
+            80.79046131659129,
+            6.714913596402747
+          ]
+        ]
+      },
+      "id": "candidate-8f33660321875be2"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-99f1184259d6cb87",
+        "distance_m": 16.265916,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "7692447628",
+        "endpoint_v": "7692447632",
+        "heading_deviation_deg": 162.172751,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"unclassified\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"unclassified\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_7692447628_7692447629_0\",\"C2_7692447629_7692447628_0\"]",
+        "segment_ids_u": "[\"C2_SEG_b89784e7d5366a7fc31f27aa0d42cae1ea92334a9426ef57bcbe9074c4b19954\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 141.61425121529277,
+        "alignment_u_deg": 121.49539228861096,
+        "road_ids_v": "[\"C2_7692447632_7692447633_0\",\"C2_7692447633_7692447632_0\"]",
+        "segment_ids_v": "[\"C2_SEG_d8c61b5726740e5bb64e0f20dd0d074ad0a87f1a41f436fbc30bb112154e585a\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 159.4414997619954,
+        "alignment_v_deg": 40.67735916468641
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.40435431741392,
+            6.657509096534923
+          ],
+          [
+            80.40421621741422,
+            6.657458396535008
+          ]
+        ]
+      },
+      "id": "candidate-99f1184259d6cb87"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-9c95b85a49179601",
+        "distance_m": 7.388037,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "7984268489",
+        "endpoint_v": "7984268497",
+        "heading_deviation_deg": 175.42572,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"living_street\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"living_street\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_7984268489_7984268493_0\",\"C2_7984268493_7984268489_0\"]",
+        "segment_ids_u": "[\"C2_SEG_f1edd0aa55befa3942904bb6a24e99e8d07cbc13a1c14cdfbb9502238709ced9\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 210.52806809006515,
+        "alignment_u_deg": 125.12532359788611,
+        "road_ids_v": "[\"C2_7984268497_7984268499_0\",\"C2_7984268499_7984268497_0\"]",
+        "segment_ids_v": "[\"C2_SEG_d770bb0ea89bc996657478b3f09036c72211e233e46f2b36db8b1a6e7583d82c\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 205.95378777132336,
+        "alignment_v_deg": 59.44895672085572
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.36307511749978,
+            6.682270096513113
+          ],
+          [
+            80.36306981749979,
+            6.682203496513195
+          ]
+        ]
+      },
+      "id": "candidate-9c95b85a49179601"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-9e29d69b6bad5283",
+        "distance_m": 18.104838,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "8038884399",
+        "endpoint_v": "8038884401",
+        "heading_deviation_deg": 112.408156,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_8038884399_8038884400_0\",\"C2_8038884400_8038884399_0\"]",
+        "segment_ids_u": "[\"C2_SEG_a9e3142a0000955edeac5abfa8ca2d8a34d1a7fc82f50a68f41c4d21ca26ff10\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 251.28739863465626,
+        "alignment_u_deg": 99.1368144406556,
+        "road_ids_v": "[\"C2_8038884401_8038884404_0\",\"C2_8038884404_8038884401_0\"]",
+        "segment_ids_v": "[\"C2_SEG_80223ede8a6fc99e3b873744c1148d37da3d8de4edbc2e57d317abe2e12a1432\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 318.87924224553535,
+        "alignment_v_deg": 148.4550291702235
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.36386771749665,
+            6.696080896496814
+          ],
+          [
+            80.36370621749698,
+            6.696107996496811
+          ]
+        ]
+      },
+      "id": "candidate-9e29d69b6bad5283"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-a196d02daee34f7d",
+        "distance_m": 16.123702,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "8008555999",
+        "endpoint_v": "8008556001",
+        "heading_deviation_deg": 86.644311,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"service\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"driveway\"]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"living_street\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_8008555999_8008556000_0\",\"C2_8008556000_8008555999_0\"]",
+        "segment_ids_u": "[\"C2_SEG_1dcd5a7dbc202b0bf82b685aa67cceb171457df433ced62efee49df84e0e3d53\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 170.58933665745505,
+        "alignment_u_deg": 128.82769872887474,
+        "road_ids_v": "[\"C2_8008555998_8008556001_0\",\"C2_8008556001_8008555998_0\"]",
+        "segment_ids_v": "[\"C2_SEG_9601d9d3dc031f69215cce0d5b2b79ae27e12b618ca044496ee9d0b510020c81\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 77.23364747279666,
+        "alignment_v_deg": 144.52799045578368
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.38169641746187,
+            6.662717396532759
+          ],
+          [
+            80.38158771746211,
+            6.662620196532897
+          ]
+        ]
+      },
+      "id": "candidate-a196d02daee34f7d"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-a7b4083a52d4a012",
+        "distance_m": 19.185237,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "7828755910",
+        "endpoint_v": "7984606605",
+        "heading_deviation_deg": 171.848118,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"living_street\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"living_street\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_7828755910_7828755913_0\",\"C2_7828755913_7828755910_0\"]",
+        "segment_ids_u": "[\"C2_SEG_f2f272496cd31f1a827fa9d9c251d0fb6371d3315b9845b27e8d2862b58e3b66\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 34.72227057104832,
+        "alignment_u_deg": 57.11374162679746,
+        "road_ids_v": "[\"C2_7984606605_7984606606_0\",\"C2_7984606606_7984606605_0\"]",
+        "segment_ids_v": "[\"C2_SEG_247fae4c73fd5d3648b6709a64a68b9c952de17fdf985761c501397240746d94\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 26.570388484853492,
+        "alignment_v_deg": 114.73437628700776
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.37764221746909,
+            6.6769260965168415
+          ],
+          [
+            80.3776479174691,
+            6.676752696517037
+          ]
+        ]
+      },
+      "id": "candidate-a7b4083a52d4a012"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-aa0097db3a370d9f",
+        "distance_m": 16.243659,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "7684697483",
+        "endpoint_v": "7816487662",
+        "heading_deviation_deg": 144.959248,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"living_street\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"living_street\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_7684697483_7684724285_0\",\"C2_7684724285_7684697483_0\"]",
+        "segment_ids_u": "[\"C2_SEG_f34047907577a12a88394a293ec3a4b6a43713fdf6fe3fa8122c91b28fd8fa61\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 356.88736222735866,
+        "alignment_u_deg": 75.36023607706065,
+        "road_ids_v": "[\"C2_7816487662_7816487663_0\",\"C2_7816487663_7816487662_0\"]",
+        "segment_ids_v": "[\"C2_SEG_c85e06f1acea530e57ecfb046280e707341dab0cc22fe7aa09a32eb6fb892ab5\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 31.928114576018647,
+        "alignment_v_deg": 69.59901157427933
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.30609161761792,
+            6.722960796475416
+          ],
+          [
+            80.30606211761797,
+            6.723104696475255
+          ]
+        ]
+      },
+      "id": "candidate-aa0097db3a370d9f"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-b16ebc0b46fde81e",
+        "distance_m": 12.96364,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "8034935799",
+        "endpoint_v": "8034935800",
+        "heading_deviation_deg": 160.486032,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"service\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"driveway\"]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"service\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"driveway\"]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_7839426738_8034935799_0\",\"C2_8034935799_7839426738_0\"]",
+        "segment_ids_u": "[\"C2_SEG_e3ebe2f74b46c08fd412001d6a699f8663b20a573c87345cf14df3501edc7ea0\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 316.59439682812837,
+        "alignment_u_deg": 91.84564264484635,
+        "road_ids_v": "[\"C2_8034935800_8034935801_0\",\"C2_8034935801_8034935800_0\"]",
+        "segment_ids_v": "[\"C2_SEG_a43d4aabc8d0791dba71624cd77e7e5e3a96deaf244c0d6be02855abe381ab16\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 336.1083646335414,
+        "alignment_v_deg": 68.6403895497406
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.3646925174991,
+            6.655149996544581
+          ],
+          [
+            80.3647757174989,
+            6.655232596544471
+          ]
+        ]
+      },
+      "id": "candidate-b16ebc0b46fde81e"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-ca70a9675ece166b",
+        "distance_m": 16.997231,
+        "automated_status": "needs_review",
+        "review_status": "unreviewed",
+        "endpoint_u": "5155424291",
+        "endpoint_v": "7822452099",
+        "heading_deviation_deg": 18.382088,
+        "heading_compatible": true,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"service\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_5155424289_5155424291_0\",\"C2_5155424291_5155424289_0\"]",
+        "segment_ids_u": "[\"C2_SEG_eddb0dac398d7680b6123eb3cf5c8841c1db560f473d97155501eaac4c964b48\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 30.299982256919662,
+        "alignment_u_deg": 25.36995795028102,
+        "road_ids_v": "[\"C2_7822452098_7822452099_0\",\"C2_7822452099_7822452098_0\"]",
+        "segment_ids_v": "[\"C2_SEG_fa7dbfb5de8ee955f72fce908c9e02ff54b9869c090d56f7b73a4451c3fca259\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 228.6820699123453,
+        "alignment_v_deg": 6.987870294855384
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.39026951744253,
+            6.672415096519922
+          ],
+          [
+            80.39018291744271,
+            6.672288096520088
+          ]
+        ]
+      },
+      "id": "candidate-ca70a9675ece166b"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-d04a8de730415b92",
+        "distance_m": 19.015164,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "8038884532",
+        "endpoint_v": "8038884535",
+        "heading_deviation_deg": 87.161456,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_8038884532_8038884534_0\",\"C2_8038884534_8038884532_0\"]",
+        "segment_ids_u": "[\"C2_SEG_60aec02b1612c21239af6b36ac401230cfc2f968f5015249992e95eb8099f492\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 236.0815480472897,
+        "alignment_u_deg": 151.13310972009117,
+        "road_ids_v": "[\"C2_8038884535_8038884536_0\",\"C2_8038884536_8038884535_0\"]",
+        "segment_ids_v": "[\"C2_SEG_bdee3a6cd3708af8ba0a11051f772085108f95bc2162d9fed86f22df4367d26b\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 143.2430036695615,
+        "alignment_v_deg": 121.70543465763701
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.36277201749921,
+            6.694140696499274
+          ],
+          [
+            80.36275701749925,
+            6.693969396499476
+          ]
+        ]
+      },
+      "id": "candidate-d04a8de730415b92"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-d8d49f0fbae385b6",
+        "distance_m": 6.612729,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "7539851914",
+        "endpoint_v": "7827693508",
+        "heading_deviation_deg": 84.459344,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"unclassified\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"unclassified\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": false,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_7539851912_7539851914_0\",\"C2_7539851914_7539851912_0\"]",
+        "segment_ids_u": "[\"C2_SEG_89a51ed0a06fe86c186c7eb0696a129038888f20656fff7e5c89790b2b64fbfb\"]",
+        "component_u": "WCC_10036592017",
+        "heading_u_deg": 313.09535580821773,
+        "alignment_u_deg": 87.19699391416412,
+        "road_ids_v": "[\"C2_7827693508_7827693509_0\",\"C2_7827693509_7827693508_0\"]",
+        "segment_ids_v": "[\"C2_SEG_5411c3039c89f47ed3cd7da45760bc6b06168365164f65ca9554a3fc60d11e11\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 217.55470011791152,
+        "alignment_v_deg": 2.7376496044703345
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.47462281725878,
+            6.70823269646352
+          ],
+          [
+            80.47457721725887,
+            6.708193996463572
+          ]
+        ]
+      },
+      "id": "candidate-d8d49f0fbae385b6"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-e3771c35e8764d33",
+        "distance_m": 15.664516,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "7517690473",
+        "endpoint_v": "7517690475",
+        "heading_deviation_deg": 71.267252,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"yes\"]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"1\"]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"bridge_context_requires_review\",\"heading_incompatible\",\"layer\",\"layer_context_requires_review\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": true,
+        "is_repaired": false,
+        "boundary_related": false,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_7517690460_7517690473_0\",\"C2_7517690473_7517690460_0\"]",
+        "segment_ids_u": "[\"C2_SEG_c778c1732668864cf462274174a17292ecc4e269db13990e04440e9cd073dffe\"]",
+        "component_u": "WCC_-1065082784864142034",
+        "heading_u_deg": 142.71508245270056,
+        "alignment_u_deg": 67.781097430794,
+        "road_ids_v": "[\"C2_7517690475_7517690476_0\",\"C2_7517690476_7517690475_0\"]",
+        "segment_ids_v": "[\"C2_SEG_baac1038f791963c38f53e56bdd3fa0eccd302b7957ea44d71d4d5561fd729ec\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 33.98233420442101,
+        "alignment_v_deg": 3.4861543209264596
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.3167440176055,
+            6.621875096591976
+          ],
+          [
+            80.31686601760524,
+            6.621947096591872
+          ]
+        ]
+      },
+      "id": "candidate-e3771c35e8764d33"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-ec9afd28afba9f64",
+        "distance_m": 12.656911,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "-653902654968259224",
+        "endpoint_v": "-937851896392589107",
+        "heading_deviation_deg": 165.852081,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"access\",\"bridge\",\"layer\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"residential\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"access\",\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"motor_vehicle\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": false,
+        "is_repaired": false,
+        "boundary_related": true,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_-653902654968259224_7822024980_0\",\"C2_7822024980_-653902654968259224_0\"]",
+        "segment_ids_u": "[\"C2_SEG_8cde93aba650afbc89496677094700a2f544f8a8c9f22995822045d0be4caab0\"]",
+        "component_u": "WCC_-653902654968259224",
+        "heading_u_deg": 3.288217079215739,
+        "alignment_u_deg": 110.35614933584975,
+        "road_ids_v": "[\"C2_-937851896392589107_10981024346_0\",\"C2_10981024346_-937851896392589107_0\"]",
+        "segment_ids_v": "[\"C2_SEG_52d684c2066e892c7a754a944cda5da53643c9a2c2b9474ea8ad1c45dad9c75e\"]",
+        "component_v": "WCC_-732329161435202024",
+        "heading_v_deg": 349.1402977204964,
+        "alignment_v_deg": 55.49593130543093
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.20926966458241,
+            6.709712049704342
+          ],
+          [
+            80.20931570018456,
+            6.709607256553936
+          ]
+        ]
+      },
+      "id": "candidate-ec9afd28afba9f64"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "candidate_id": "candidate-fb32c3156d1da78b",
+        "distance_m": 9.897742,
+        "automated_status": "rejected",
+        "review_status": "unreviewed",
+        "endpoint_u": "-467414038942128076",
+        "endpoint_v": "-591932740699791753",
+        "heading_deviation_deg": 78.661686,
+        "heading_compatible": false,
+        "semantic_status": "needs_review",
+        "semantic_conflicts": "[]",
+        "missing_attributes": "[\"bridge\",\"layer\",\"service\",\"tunnel\",\"vehicle\",\"junction\"]",
+        "endpoint_semantics": "{\"u\":{\"access\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"yes\"]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"primary\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"yes\"]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}},\"v\":{\"access\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"yes\"]},\"bridge\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"highway\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"primary\"]},\"junction\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"layer\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"motor_vehicle\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"yes\"]},\"oneway_normalized\":{\"ambiguous\":false,\"missing\":false,\"values\":[\"bidirectional\"]},\"service\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"tunnel\":{\"ambiguous\":false,\"missing\":true,\"values\":[]},\"vehicle\":{\"ambiguous\":false,\"missing\":true,\"values\":[]}}}",
+        "rejection_reasons": "[\"bridge\",\"heading_incompatible\",\"layer\",\"missing_semantic_attributes\",\"service\",\"tunnel\",\"vehicle\"]",
+        "same_component": false,
+        "is_repaired": false,
+        "boundary_related": true,
+        "threshold_distance_m": 20.0,
+        "threshold_angle_deg": 45.0,
+        "dataset_version": "v1",
+        "road_ids_u": "[\"C2_-467414038942128076_3167905871_0\",\"C2_3167905871_-467414038942128076_0\"]",
+        "segment_ids_u": "[\"C2_SEG_d0668abda1b9edb9f092033ef7ca5f47c595c86fa31eef52923e7d6690a2cdc6\"]",
+        "component_u": "WCC_-467414038942128076",
+        "heading_u_deg": 248.6515754914481,
+        "alignment_u_deg": 26.70719976595697,
+        "road_ids_v": "[\"C2_-591932740699791753_3167905785_0\",\"C2_3167905785_-591932740699791753_0\"]",
+        "segment_ids_v": "[\"C2_SEG_b338e378a25c4ab303a69557c3b5dfb3171eb489223c64a0edc945a320ace3da\"]",
+        "component_v": "WCC_-1065082784864142034",
+        "heading_v_deg": 349.9898893893343,
+        "alignment_v_deg": 51.95448633615686
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.34683236663135,
+            7.387574414630934
+          ],
+          [
+            80.34689899588611,
+            7.387634303371614
+          ]
+        ]
+      },
+      "id": "candidate-fb32c3156d1da78b"
+    }
+  ]
+}

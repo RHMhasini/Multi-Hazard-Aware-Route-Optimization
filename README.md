@@ -207,6 +207,50 @@ no independent review decisions; researchers must add them based on recorded
 evidence before using it as a ground-truth evaluation set.
 
 
+### Shared V1 direction-normalized development baseline
+
+From the repository root, with the normalized GraphML available, run
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe scripts\c2_generate_shared_dataset.py
+```
+
+The generator preserves all directed edges, including disconnected and restricted
+roads. It reloads staged outputs and compares topology, attributes, identifiers,
+geometry and cross-file mappings before publishing `data/shared/v1/`. Run it
+again to verify the same release without replacing it. Review the JSON and
+Markdown reports at `outputs/component2_evaluation/c2_road_id_validation_report.*`.
+PASS covers structural integrity. Topology healing and independent routing
+validation remain separate research steps.
+
+Component 3 uses the GraphML and stored `C2_{original_source}_{original_target}_{original_edge_key}`
+road IDs. Component 1 uses physical GeoJSON and the segment-to-road CSV.
+Segment IDs hash ordered original endpoints, OSM way, direction-independent
+shape and an ambiguity discriminator with SHA-256. Only an unambiguous
+opposite pair with matching evidence and bidirectional semantics shares an ID.
+Unresolved edges keep separate IDs for review. Preserve IDs across later edits
+within this lineage. Fresh extractions may produce different IDs.
+See the [V1 integration guide](docs/component2-shared-dataset-v1.md) for
+the schema, risk join and migration policy.
+
+### Part A · QGIS preparation
+
+With the immutable V1 release present, initialize the independent, unverified
+editor workspace and generate the EPSG:5235 diagnostics from the project root.
+
+```powershell
+.\.venv\Scripts\python.exe scripts\c2_prepare_qgis_dataset.py --init-ground-truth
+```
+
+Omit `--init-ground-truth` for analysis refreshes. Existing editor data is
+preserved in either mode. See `data/qgis/v1/` for the main analysis package,
+three proposed tile workspaces, styles and separate ground truth file.
+Check `outputs/component2_evaluation/qgis_v1/` for validation and historical
+comparisons. Keep algorithm suggestions hidden during independent verification.
+See the [Part A guide](docs/component2-qgis-dataset-preparation.md) for
+sampling, thresholds, evidence requirements and workspace protection.
+
 ### Open downloaded dataset(This is GraphMl file- based on XML)
 show 20 lines in the dataset run this command in the terminal --> head -20 "data/raw/c2_sabaragamuwa_raw_drive_network.graphml"
 
