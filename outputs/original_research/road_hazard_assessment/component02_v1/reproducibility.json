@@ -1,0 +1,96 @@
+{
+  "dataset_version": "v1",
+  "directed_edges": 599077,
+  "input_sha256": {
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\data\\component2\\c2_sabaragamuwa_roads_v1.geojson": "30f316b182d570a38d64b70bd7735ae3b4ad240bb3c9ae5da0fca0861af6af9a",
+    "C:\\GIS_Work\\dataset\\ratnapura_kegalle_boundary_utm.gpkg": "5817d6b89fad0e405f7c1b49f4deba7e43585713d1d98c629740281073cbb794",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\outputs\\original_research\\susceptibility\\step_15_final_seed42\\reproducibility.json": "b4d6d3ce696ab0a7b882aa23eb427d7618271320d814b57fc0a762fa3602472d",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\outputs\\original_research\\susceptibility\\step_15_final_seed42\\flood_continuous.tif": "984df22448ad74e9b94467ae1e8cb0572e767ea0f4611c29326566a9e3e0a158",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\outputs\\original_research\\susceptibility\\step_15_final_seed42\\landslide_continuous.tif": "3267a574db4184b09cbaf964dab6e956d6eb6812b4ff218d070ae50ef17186ad",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\outputs\\original_research\\susceptibility\\step_15_final_seed42\\multi_hazard_continuous.tif": "35eabc8ce613122347b4faa5913f041a6eae051ba5c20f3e06fe41246f916855"
+  },
+  "grid": {
+    "crs": "EPSG:32644",
+    "width": 2978,
+    "height": 4311,
+    "resolution_m": [
+      30,
+      30
+    ],
+    "affine": [
+      30.0,
+      0.0,
+      405444.9323,
+      0.0,
+      -30.0,
+      817720.658
+    ],
+    "bounds_west_south_east_north": [
+      405444.9323,
+      688390.658,
+      494784.9323,
+      817720.658
+    ],
+    "reference_dem": "c:\\GIS_Work\\ratnapura_kegalle_DEM_filled.tif",
+    "reference_dem_sha256": "370598a23f7d308dcf926312b4d49a660757727223acaf24f023b8fab88b1f2f"
+  },
+  "common_mask_sha256": "d8447a1cfb13e4183247a458794f69e305d0a4257360096d6de96bd54e5bf994",
+  "scoring_crs": "EPSG:32644",
+  "geometry_crs": "EPSG:4326",
+  "geopackage_layer": "road_hazard_v1",
+  "integration_fields": [
+    "road_id",
+    "segment_id",
+    "source",
+    "target",
+    "edge_key",
+    "dataset_version",
+    "length_geodesic_m",
+    "length_projected_m",
+    "valid_in_study_m",
+    "unknown_in_study_m",
+    "outside_study_m",
+    "valid_length_fraction",
+    "coverage_status",
+    "flood_score",
+    "landslide_score",
+    "combined_score"
+  ],
+  "length_units": "metres",
+  "absolute_length_tolerance_m": 1e-06,
+  "relative_length_tolerance": 1e-10,
+  "preview_seed": 42,
+  "corner_parameter_tolerance_epsilons": 8,
+  "coverage_counts": {
+    "full": 594559,
+    "partial": 484,
+    "unknown": 4034
+  },
+  "method": "Clip to study polygon and traverse all positive-length cell intersections.",
+  "boundary_ownership": "East and south cells own shared grid boundaries.",
+  "aggregation": "Maximum on valid in-study intersections per hazard, then maximum across hazards.",
+  "unknown_scores": "Null in GeoPackage and empty in CSV when valid length is zero.",
+  "valid_length_fraction_denominator": "Total projected road length.",
+  "interpretation": "Relative susceptibility on the valid portion of the V1 edge.",
+  "software": {
+    "geopandas": "1.2.0",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "pyogrio": "0.13.0",
+    "pyproj": "3.8.0",
+    "rasterio": "1.5.2",
+    "shapely": "2.2.0"
+  },
+  "outputs": [
+    {
+      "filename": "road_susceptibility_v1.gpkg",
+      "size_bytes": 357044224,
+      "sha256": "114c4c989a332850776b7136e7f45d420bbca55e8a536450d161f3e65ebaa32e"
+    },
+    {
+      "filename": "component03_road_susceptibility_v1.csv",
+      "size_bytes": 154603571,
+      "sha256": "8fc87e5d1cf815f4d07d7ae7032a0ba30584f88e836ade5458fde976b91780c0"
+    }
+  ]
+}
