@@ -38,3 +38,48 @@ outputs/road_hazard*.csv
 
 # Component 3 generated handoff - keep local
 outputs/component3_road_hazard_handoff.csv
+
+# Local research inputs and generated datasets
+/data/component2/c2_sabaragamuwa_roads_v1.geojson
+/data/processed/DMC_*.gpkg
+/data/processed/Rainfall_2020_2024_*_30m.tif
+/data/original_research/raw/asf_hand/2021_v1/*.tif
+/data/original_research/raw/esa_worldcover/2021_v200/*.tif
+/data/original_research/processed/asf_hand/2021_v1/step_13_13_3/*.tif
+/data/original_research/processed/esa_worldcover/2021_v200/step_13_11_3/*.tif
+/data/original_research/presence/step_11_8_seed42/*.gpkg
+/data/original_research/modelling/step_12_3_seed42/*_modelling.csv
+/data/original_research/modelling/step_12_3_seed42/*_sample_metadata.csv
+
+# Published model and road payloads (manifests stay eligible)
+/models/original_research/flood/step_13_15_2_seed42/*.joblib
+/models/original_research/landslide/step_14_2_seed42/*.joblib
+/outputs/original_research/road_hazard_assessment/component02_v1/road_susceptibility_v1.gpkg
+/outputs/original_research/road_hazard_assessment/component02_v1/component03_road_susceptibility_v1.csv
+
+# Local publication recovery and staging directories
+/data/original_research/presence/presence_validation_*/
+/data/original_research/modelling/dataset_preparation_*/
+/models/original_research/flood/.flood-previous-*/
+/models/original_research/flood/.flood-stage-*/
+/models/original_research/landslide/.landslide-previous-*/
+/models/original_research/landslide/.landslide-stage-*/
+/outputs/original_research/susceptibility/.susceptibility-previous-*/
+/outputs/original_research/susceptibility/.susceptibility-stage-*/
+/outputs/original_research/road_hazard_assessment/.road-v1-stage-*/
+/notebooks/component_1/.ipynb_checkpoints/
+
+# Local environment and credential files
+.env
+.env.*
+!.env.example
+!.env.*.example
+credentials.json
+
+# Temporary files and local backups
+*.tmp
+*.bak
+/backups/
+
+# Local raw research inputs
+/data/raw/
