@@ -1,0 +1,46 @@
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phase 5 | Screening</title><style>body{font:16px/1.6 system-ui;color:#19384a;margin:4% auto;padding:0 5%;max-width:900px}h1,h2{line-height:1.25}h2{margin-top:2em}table{width:100%;border-collapse:collapse;font-size:93%}th,td{padding:7px;border-bottom:1px solid #cedcdf;text-align:right}td:first-child,th:first-child{text-align:left}th{background:#17485a;color:white}tr:nth-child(even){background:#eef6f7}p{margin:1em 0}b{color:#00695e}table,section{break-inside:avoid}h2{break-after:avoid}i{display:inline-block;height:12px;margin:0 8px}section{padding:16px;background:#f2f6f8;margin:1em 0}</style>
+<h1>Phase 5 | Road gap screening in Sabaragamuwa</h1>
+<p><b>Recommendation.</b> Use the guarded policy for an experimental review queue only. Keep the shared V1 graph and the production approval process unchanged. The wider search finds more simulated gaps, but also flags more independent road ends.</p>
+<section><b>Original and guarded screening on 144 controlled cases</b>
+<br>True positives out of 72
+<div>Original<i style="background:#677d90;width:27.2%"></i>32</div>
+<div>Guarded<i style="background:#078275;width:51.0%"></i>60</div>
+<br>False positives out of 72
+<div>Original<i style="background:#677d90;width:13.6%"></i>16</div>
+<div>Guarded<i style="background:#bb521d;width:25.5%"></i>30</div>
+</section>
+<h2>1. Three policies on the same graph</h2>
+<table>
+<tr><th> Measure </th><th> Original </th><th> Expanded </th><th> Guarded </th></tr>
+<tr><td> Distance / heading limit </td><td> 20 m / 45° </td><td> 30 m / 60° </td><td> 30 m / 60° </td></tr>
+<tr><td> Province pairs within range after removing existing edges </td><td> 40 </td><td> 111 </td><td> 111 </td></tr>
+<tr><td> Province pairs sent to review </td><td> 6 </td><td> 27 </td><td> 10 </td></tr>
+<tr><td> Eligible province pairs </td><td> 0 </td><td> 0 </td><td> 0 </td></tr>
+<tr><td> Original 100 removed links screened in </td><td> 68 </td><td> 86 </td><td> 85 </td></tr>
+<tr><td> New 200 removed links screened in </td><td> 86 </td><td> 170 </td><td> 169 </td></tr>
+<tr><td> New sample screening recall </td><td> 43% </td><td> 85% </td><td> 84.5% </td></tr>
+</table>
+<p>The guarded policy also limits each turn through the connector to 60°, requires a feasible incoming and outgoing direction, and routes class mismatches or ambiguous tags to review. Conflicts remain blocked. Missing evidence is recorded by field and cannot authorize a repair. The original repair function still requires explicit approval.</p>
+<p>Most of the recall gain came from widening the thresholds. The extra guard reduced the expanded provincial queue by 17 of 27 while losing one screened link on each removal set. Two original unresolved pairs remain in the ten-pair queue. Eight are new to that queue. Excluded candidates have no confirmed physical label.</p>
+<h2>2. Paired removal tests</h2>
+<p>Replayed the original 100 removals with identical original statuses. The additional sample used seed 50317 and 200 bidirectional links of 2–30 m between degree-two nodes, with start nodes at least 100 m apart and separated from the replay starts. Selection was independent of model scores. Both directed edges were removed in memory. These are stored links, without external verification of driveability.</p>
+<p>On the new set, the guarded policy gained 83 links and lost 0 relative to the original. The original 20 m radius excluded 67 links by construction. The result depends on this distance distribution. No negative labels exist in the removal sets, so precision cannot be estimated from them.</p>
+<h2>3. Controlled cases</h2>
+<table>
+<tr><th> Screening measure </th><th> Original </th><th> Expanded </th><th> Guarded </th></tr>
+<tr><td> True positives / 72 </td><td> 32 </td><td> 60 </td><td> 60 </td></tr>
+<tr><td> False positives / 72 </td><td> 16 </td><td> 30 </td><td> 30 </td></tr>
+<tr><td> Precision </td><td> 66.67% </td><td> 66.67% </td><td> 66.67% </td></tr>
+<tr><td> Recall </td><td> 44.44% </td><td> 83.33% </td><td> 83.33% </td></tr>
+<tr><td> F1 </td><td> 53.33% </td><td> 74.07% </td><td> 74.07% </td></tr>
+<tr><td> False positive rate </td><td> 22.22% </td><td> 41.67% </td><td> 41.67% </td></tr>
+<tr><td> Restored with perfect approvals / 72 </td><td> 16 </td><td> 30 </td><td> 30 </td></tr>
+</table>
+<p>The original 144 cases were replayed with exact row checks. Screening counts both eligible and review statuses. Independent dead ends and genuine gaps can have identical geometry and tags. Of 60 eligible guarded pairs, 30 were false positives. No automatic edits occurred. Known positive approvals restored 30 of 72 directed gaps with zero negative links added. This relies on correct approvals. The induced endpoint reduction is 60 of 144, or 41.67%.</p>
+<p><b>Missing access experiment.</b> Revealing the artificially hidden access tag in the controlled fixtures increased approved recovery from 30 to 60 of 72. This is a separate counterfactual with extra evidence. No real missing tag was filled. Treating unknown access as permission could produce invalid routes.</p>
+<p><b>Stress test.</b> An additional 144 designed negatives included lateral offsets, incompatible travel directions, access restrictions, tunnel conflicts and grade separation. Original, expanded and guarded screening flagged 16, 30 and 0 respectively. These deliberately targeted checks are separate from the replay. They do not estimate field accuracy.</p>
+<h2>4. Limitations and next decision</h2>
+<p>The thresholds are exploratory. Neither the six uncertain imagery reviews nor these simulations supply an independent TOPO benchmark. No province-wide improvement in routability or physical road accuracy is established. The guarded policy is unsuitable for automatic deployment on this evidence. Verify the ten flagged pairs independently and sample rejected pairs before adoption.</p>
+<h2>5. Reproduction</h2>
+<p>Run run_all.py with the project virtual-environment Python and road_network_graph directory as the first argument. Keep the Phase 1–4 automated_evaluation directory alongside this folder. The scripts overwrite only their generated results in this folder. Use normal Python with assertions enabled. Source graph and QGIS files are read-only inputs. All six V1 file hashes matched before and after.</p>
+<p>province_summary.csv includes elapsed seconds per detector call, excluding loading. cut_results.csv contains paired removal results. candidate_audit.csv includes connector turns and missing attributes. review_queue.csv lists ten provisional candidates. scores.csv separates screening, eligibility, approval and the extra evidence scenario. stress.csv contains designed negative controls.</p>

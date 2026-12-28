@@ -1,0 +1,7 @@
+candidate_id,distance_m,heading_deviation_deg,review_status,manual_classification,actual_connection,confidence
+candidate-490a9fa4c46b6838,3.390347,0.388058,requires_further_review,uncertain,uncertain,low
+candidate-4ba327be27970d7b,6.256737,8.027929,requires_further_review,uncertain,uncertain,low
+candidate-4088aa20ed75d188,9.019781,23.717707,requires_further_review,uncertain,uncertain,low
+candidate-69729ef945ef029b,12.204218,26.23092,requires_further_review,uncertain,uncertain,low
+candidate-8f33660321875be2,16.242146,2.748948,requires_further_review,uncertain,uncertain,low
+candidate-ca70a9675ece166b,16.997231,18.382088,requires_further_review,uncertain,uncertain,low

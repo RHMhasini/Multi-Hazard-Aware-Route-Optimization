@@ -1,0 +1,43 @@
+{
+  "initial_ends": 432,
+  "broken_ends": 576,
+  "final_ends": 544,
+  "detect_s": 0.060120000038295984,
+  "repair_s": 0.00545069994404912,
+  "approvals": 48,
+  "scores": [
+    {
+      "stage": "screened",
+      "tp": 32,
+      "fn": 40,
+      "fp": 16,
+      "tn": 56,
+      "precision": 0.6666666666666666,
+      "recall": 0.4444444444444444,
+      "f1": 0.5333333333333333,
+      "false_positive_rate": 0.2222222222222222
+    },
+    {
+      "stage": "eligible",
+      "tp": 16,
+      "fn": 56,
+      "fp": 16,
+      "tn": 56,
+      "precision": 0.5,
+      "recall": 0.2222222222222222,
+      "f1": 0.3076923076923077,
+      "false_positive_rate": 0.2222222222222222
+    },
+    {
+      "stage": "repaired",
+      "tp": 16,
+      "fn": 56,
+      "fp": 0,
+      "tn": 72,
+      "precision": 1.0,
+      "recall": 0.2222222222222222,
+      "f1": 0.36363636363636365,
+      "false_positive_rate": 0.0
+    }
+  ]
+}

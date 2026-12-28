@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "needs_review": 68,
+    "rejected": 32
+  },
+  "runtime_s": 2.0666122999973595,
+  "removed_edges": 200,
+  "other_new_pairs": 0
+}

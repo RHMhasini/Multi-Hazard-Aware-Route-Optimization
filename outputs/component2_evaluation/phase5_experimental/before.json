@@ -1,0 +1,8 @@
+{
+  "c2_dataset_metadata_v1.json": "8e3ce67ce85440f3cefeccdc5ef69c144e0ce30e69a8e3c6da2fbe535c90f84f",
+  "c2_sabaragamuwa_physical_segments_v1.geojson": "a115229f5f9837176a5c056daebcc9e163e09de59d26a111c86091e17509100b",
+  "c2_sabaragamuwa_roads_v1.geojson": "30f316b182d570a38d64b70bd7735ae3b4ad240bb3c9ae5da0fca0861af6af9a",
+  "c2_sabaragamuwa_road_ids_v1.csv": "0f0bdd0dc8e3264e6bf7bae8419d434a45270c0e6039af77b8ecde11ebe0ca80",
+  "c2_sabaragamuwa_road_network_v1.graphml": "8ce8f0de95cac35cd58ef86bfd703297792f639b93741a6a5d408f4ac6da8cde",
+  "c2_segment_road_mapping_v1.csv": "7c18010155d102ed4dd87de2db52d003311a721aee56932f7d887594d0515b46"
+}

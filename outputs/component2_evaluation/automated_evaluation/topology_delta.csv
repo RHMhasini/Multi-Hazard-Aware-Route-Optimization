@@ -1,0 +1,5 @@
+stage,added_nodes,lost_nodes,added_edges,lost_edges,duplicate_keys,seconds
+cleaned,0,0,0,0,0,5.409
+direction_normalized,0,0,0,0,0,6.286
+topology_repaired,0,0,0,0,0,6.043
+shared,0,0,0,0,0,8.467

@@ -1,0 +1,7 @@
+graph,weak,strong,largest_weak,largest_strong,dangling,isolated,loops,parallel_excess
+raw,196,222,293043,293031,8106,0,0,0
+cleaned,196,222,293043,293031,8106,0,0,0
+direction_normalized,196,222,293043,293031,8106,0,0,0
+topology_repaired,196,222,293043,293031,8106,0,0,0
+shared,196,222,293043,293031,8106,0,0,0
+OSMnx,196,203,20083,20082,8134,0,60,320

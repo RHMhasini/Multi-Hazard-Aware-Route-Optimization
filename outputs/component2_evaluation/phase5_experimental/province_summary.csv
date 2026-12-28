@@ -1,0 +1,10 @@
+group,policy,n,screened,review,eligible,rejected,missed,seconds
+V1,original,40,6,6,0,34,0,2.3816
+V1,expanded,111,27,27,0,84,0,1.9065
+V1,guarded,111,10,10,0,101,0,2.0252
+replay100,original,100,68,68,0,32,0,1.9844
+replay100,expanded,100,86,86,0,14,0,1.9449
+replay100,guarded,100,85,85,0,15,0,1.91
+new200,original,200,86,86,0,47,67,1.7037
+new200,expanded,200,170,170,0,30,0,2.1532
+new200,guarded,200,169,169,0,31,0,1.9927
