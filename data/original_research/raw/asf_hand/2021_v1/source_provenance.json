@@ -1,0 +1,854 @@
+{
+  "dataset": "Global 30m Height Above Nearest Drainage (HAND)",
+  "provider": "Alaska Satellite Facility",
+  "product_version": "v1",
+  "source_dem": "Copernicus GLO-30 Public DEM, 2021 release",
+  "native_resolution": "1 arc-second (approximately 30 m)",
+  "licence": "CC0 1.0 Universal",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": "Copyright 2022 Alaska Satellite Facility. Produced from Copernicus WorldDEM-30 provided under COPERNICUS by the European Union and ESA.",
+  "citation": "Global 30m Height Above Nearest Drainage (HAND) was accessed on 2026-12-07 from https://registry.opendata.aws/glo-30-hand.",
+  "provider_registry": "https://registry.opendata.aws/glo-30-hand/",
+  "provider_method": "https://glo-30-hand.s3.amazonaws.com/readme.html",
+  "publication": "https://doi.org/10.3390/rs16173244",
+  "publication_method_section": "4.2.1",
+  "published_method": "HydroSAR/PySheds: fill pits and depressions, resolve flats, route ESRI D8, accumulate upstream cells, apply a 100-cell drainage threshold and subtract the relative elevation of the connected drainage cell. The article describes calculating 1-degree tiles using 0.5-degree halos before cropping.",
+  "drainage_threshold_cells": 100,
+  "limitations": [
+    "Near-worldwide land coverage is a product footprint statement.",
+    "The published uniform contributing-area threshold governs drainage detail.",
+    "Overlap reduces boundary effects in the provider's study. It does not validate local network agreement.",
+    "Elevation is derived from a surface model. Local routing and drainage-reference IDs cannot be recovered directly from HAND values.",
+    "Native centre lookup is preliminary. Target-grid coverage requires separate validation."
+  ],
+  "validation": {
+    "tiles": {
+      "7": {
+        "path": "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\data\\original_research\\raw\\asf_hand\\2021_v1\\Copernicus_DSM_COG_10_N07_00_E080_00_HAND.tif",
+        "url": "https://glo-30-hand.s3.amazonaws.com/v1/2021/Copernicus_DSM_COG_10_N07_00_E080_00_HAND.tif",
+        "downloaded_at": "2026-12-07T14:50:23.095078+05:30",
+        "bytes": 74217427,
+        "sha256": "c30ccc89ed77329c8ccd1300a3635688a952095cff94b6deb95352b3ab1f3260",
+        "driver": "GTiff",
+        "bands": 1,
+        "crs": "EPSG:4326",
+        "shape": [
+          3600,
+          3600
+        ],
+        "bounds": [
+          79.99986111111112,
+          7.000138888888889,
+          80.99986111111112,
+          8.00013888888889
+        ],
+        "affine": [
+          0.0002777777777777778,
+          0.0,
+          79.99986111111112,
+          0.0,
+          -0.0002777777777777778,
+          8.00013888888889
+        ],
+        "resolution": [
+          0.0002777777777777778,
+          0.0002777777777777778
+        ],
+        "dtype": "float32",
+        "nodata": "None",
+        "scale": 1.0,
+        "offset": 0.0,
+        "unit": null,
+        "mask_flags": [
+          "all_valid"
+        ],
+        "image_structure": {
+          "LAYOUT": "COG",
+          "COMPRESSION": "LZW",
+          "INTERLEAVE": "BAND"
+        },
+        "band_tags": {},
+        "decoded_blocks": 64,
+        "source_mask_valid": 12960000,
+        "source_mask_invalid": 0,
+        "nan_raw": 0,
+        "inf_raw": 0,
+        "nan_unmasked": 0,
+        "inf_unmasked": 0,
+        "invalid_finite_values": [],
+        "invalid": 0,
+        "negative": 0,
+        "zero": 794219,
+        "positive": 12165781,
+        "statistics": {
+          "n": 12960000,
+          "min": 0.0,
+          "max": 967.5375366210938,
+          "mean": 31.59713772561636,
+          "sd": 53.28367562340911,
+          "percentiles": {
+            "p01": 0.0,
+            "p05": 0.0,
+            "p25": 2.620814323425293,
+            "p50": 9.933064460754395,
+            "p75": 35.4199161529541,
+            "p95": 141.87885589599586,
+            "p99": 256.9047805786127
+          }
+        }
+      },
+      "6": {
+        "path": "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\data\\original_research\\raw\\asf_hand\\2021_v1\\Copernicus_DSM_COG_10_N06_00_E080_00_HAND.tif",
+        "url": "https://glo-30-hand.s3.amazonaws.com/v1/2021/Copernicus_DSM_COG_10_N06_00_E080_00_HAND.tif",
+        "downloaded_at": "2026-12-07T14:44:47.960507+05:30",
+        "bytes": 71575259,
+        "sha256": "b6fb614136558f9eec2594c2f60376c705ee0c3ccab10a9e787a946bbbb6c474",
+        "driver": "GTiff",
+        "bands": 1,
+        "crs": "EPSG:4326",
+        "shape": [
+          3600,
+          3600
+        ],
+        "bounds": [
+          79.99986111111112,
+          6.0001388888888885,
+          80.99986111111112,
+          7.0001388888888885
+        ],
+        "affine": [
+          0.0002777777777777778,
+          0.0,
+          79.99986111111112,
+          0.0,
+          -0.0002777777777777778,
+          7.0001388888888885
+        ],
+        "resolution": [
+          0.0002777777777777778,
+          0.0002777777777777778
+        ],
+        "dtype": "float32",
+        "nodata": "None",
+        "scale": 1.0,
+        "offset": 0.0,
+        "unit": null,
+        "mask_flags": [
+          "all_valid"
+        ],
+        "image_structure": {
+          "LAYOUT": "COG",
+          "COMPRESSION": "LZW",
+          "INTERLEAVE": "BAND"
+        },
+        "band_tags": {},
+        "decoded_blocks": 64,
+        "source_mask_valid": 12960000,
+        "source_mask_invalid": 0,
+        "nan_raw": 0,
+        "inf_raw": 0,
+        "nan_unmasked": 0,
+        "inf_unmasked": 0,
+        "invalid_finite_values": [],
+        "invalid": 0,
+        "negative": 0,
+        "zero": 874492,
+        "positive": 12085508,
+        "statistics": {
+          "n": 12960000,
+          "min": 0.0,
+          "max": 883.1119384765625,
+          "mean": 34.61511208735798,
+          "sd": 53.21878343800181,
+          "percentiles": {
+            "p01": 0.0,
+            "p05": 0.0,
+            "p25": 2.370283305644989,
+            "p50": 13.62273359298706,
+            "p75": 44.75930881500244,
+            "p95": 138.92399978637687,
+            "p99": 252.586212310791
+          }
+        }
+      }
+    },
+    "coverage": {
+      "study_bounds": [
+        80.14532470800003,
+        6.227949143000162,
+        80.95269012500017,
+        7.396685124000044
+      ],
+      "dem_geographic_envelope": [
+        80.14320523382806,
+        6.227148417842858,
+        80.95285713491997,
+        7.397761346596092
+      ],
+      "padded_envelope": [
+        80.1426496782725,
+        6.226592862287302,
+        80.95341269047552,
+        7.398316902151648
+      ],
+      "native_padding_cells": 2,
+      "study_native": {
+        "pixel_centres": 5252027,
+        "valid": 5252027,
+        "invalid": 0,
+        "negative": 0
+      },
+      "envelope_native": {
+        "pixel_centres": 12312342,
+        "valid": 12312342,
+        "invalid": 0,
+        "negative": 0
+      }
+    },
+    "seam": {
+      "3580": {
+        "n": 2915,
+        "invalid_pairs": 0,
+        "both_zero": 54,
+        "one_zero": 212,
+        "abs_delta": {
+          "n": 2915,
+          "min": 0.0,
+          "max": 333.2940673828125,
+          "mean": 11.400590038532838,
+          "sd": 20.244058371391407,
+          "percentiles": {
+            "p01": 0.0,
+            "p05": 0.11069412231445322,
+            "p25": 2.8478546142578125,
+            "p50": 6.577962875366211,
+            "p75": 12.561320304870605,
+            "p95": 36.926315689086906,
+            "p99": 105.15153564453126
+          }
+        },
+        "gt_10": 971,
+        "gt_50": 90
+      },
+      "3590": {
+        "n": 2915,
+        "invalid_pairs": 0,
+        "both_zero": 62,
+        "one_zero": 215,
+        "abs_delta": {
+          "n": 2915,
+          "min": 0.0,
+          "max": 250.6568603515625,
+          "mean": 12.369635231412133,
+          "sd": 22.664730069829446,
+          "percentiles": {
+            "p01": 0.0,
+            "p05": 0.14770736694335948,
+            "p25": 2.9824891090393066,
+            "p50": 6.5770263671875,
+            "p75": 12.140727996826172,
+            "p95": 43.353601074218744,
+            "p99": 128.90467605590842
+          }
+        },
+        "gt_10": 965,
+        "gt_50": 133
+      },
+      "3598": {
+        "n": 2915,
+        "invalid_pairs": 0,
+        "both_zero": 61,
+        "one_zero": 221,
+        "abs_delta": {
+          "n": 2915,
+          "min": 0.0,
+          "max": 221.2630615234375,
+          "mean": 10.577122395735625,
+          "sd": 16.964458016065198,
+          "percentiles": {
+            "p01": 0.0,
+            "p05": 0.1451774597167969,
+            "p25": 2.7718887329101562,
+            "p50": 6.3690185546875,
+            "p75": 11.445053100585938,
+            "p95": 34.880511093139646,
+            "p99": 88.00914794921884
+          }
+        },
+        "gt_10": 881,
+        "gt_50": 100
+      },
+      "3599": {
+        "n": 2915,
+        "invalid_pairs": 0,
+        "both_zero": 69,
+        "one_zero": 206,
+        "abs_delta": {
+          "n": 2915,
+          "min": 0.0,
+          "max": 271.1446533203125,
+          "mean": 10.52760257116154,
+          "sd": 17.9226533094314,
+          "percentiles": {
+            "p01": 0.0,
+            "p05": 0.13692063093185428,
+            "p25": 2.8507919311523438,
+            "p50": 6.339895248413086,
+            "p75": 11.411598205566406,
+            "p95": 34.11740417480468,
+            "p99": 84.66009490966799
+          }
+        },
+        "gt_10": 900,
+        "gt_50": 84
+      },
+      "3600": {
+        "n": 2915,
+        "invalid_pairs": 0,
+        "both_zero": 65,
+        "one_zero": 209,
+        "abs_delta": {
+          "n": 2915,
+          "min": 0.0,
+          "max": 243.869140625,
+          "mean": 10.022428444870052,
+          "sd": 16.35454365362206,
+          "percentiles": {
+            "p01": 0.0,
+            "p05": 0.11249008178710942,
+            "p25": 2.7502098083496094,
+            "p50": 6.137044906616211,
+            "p75": 10.981250762939453,
+            "p95": 30.277368164062494,
+            "p99": 86.2801635742189
+          }
+        },
+        "gt_10": 849,
+        "gt_50": 75
+      },
+      "3601": {
+        "n": 2915,
+        "invalid_pairs": 0,
+        "both_zero": 52,
+        "one_zero": 240,
+        "abs_delta": {
+          "n": 2915,
+          "min": 0.0,
+          "max": 243.4384765625,
+          "mean": 9.947301627988896,
+          "sd": 15.946344193754904,
+          "percentiles": {
+            "p01": 0.0,
+            "p05": 0.15575171709060692,
+            "p25": 2.6021804809570312,
+            "p50": 6.0374755859375,
+            "p75": 11.332361221313477,
+            "p95": 30.940145874023436,
+            "p99": 87.11663894653353
+          }
+        },
+        "gt_10": 862,
+        "gt_50": 81
+      },
+      "3602": {
+        "n": 2915,
+        "invalid_pairs": 0,
+        "both_zero": 53,
+        "one_zero": 240,
+        "abs_delta": {
+          "n": 2915,
+          "min": 0.0,
+          "max": 210.018798828125,
+          "mean": 11.250111787265983,
+          "sd": 18.767789037621448,
+          "percentiles": {
+            "p01": 0.0,
+            "p05": 0.12290649414062506,
+            "p25": 2.861628532409668,
+            "p50": 6.565185546875,
+            "p75": 11.663503646850586,
+            "p95": 36.38549194335931,
+            "p99": 108.956276855469
+          }
+        },
+        "gt_10": 916,
+        "gt_50": 105
+      },
+      "3610": {
+        "n": 2915,
+        "invalid_pairs": 0,
+        "both_zero": 64,
+        "one_zero": 203,
+        "abs_delta": {
+          "n": 2915,
+          "min": 0.0,
+          "max": 314.9742431640625,
+          "mean": 10.89359792279775,
+          "sd": 19.015432773044676,
+          "percentiles": {
+            "p01": 0.0,
+            "p05": 0.16898193359375005,
+            "p25": 2.902904510498047,
+            "p50": 6.7689208984375,
+            "p75": 12.019887924194336,
+            "p95": 30.024334716796684,
+            "p99": 110.9305136108404
+          }
+        },
+        "gt_10": 977,
+        "gt_50": 82
+      },
+      "3620": {
+        "n": 2915,
+        "invalid_pairs": 0,
+        "both_zero": 61,
+        "one_zero": 294,
+        "abs_delta": {
+          "n": 2915,
+          "min": 0.0,
+          "max": 358.1413269042969,
+          "mean": 12.347545410265205,
+          "sd": 23.790913797918343,
+          "percentiles": {
+            "p01": 0.0,
+            "p05": 4.999999873689376e-05,
+            "p25": 3.184141159057617,
+            "p50": 7.188720703125,
+            "p75": 12.618732452392578,
+            "p95": 37.45747070312492,
+            "p99": 142.43910156250013
+          }
+        },
+        "gt_10": 1025,
+        "gt_50": 99
+      },
+      "study_pairs": 972,
+      "study_pairs_valid": 972,
+      "tile_boundary_latitude": 7.000138888888889,
+      "edge_invalid_counts_all_columns": [
+        0,
+        0
+      ],
+      "edge_invalid_counts_dem_longitude": [
+        0,
+        0
+      ],
+      "floating_edge_difference_degrees": 8.881784197001252e-16,
+      "context": [
+        {
+          "lon": 80.18555555555557,
+          "north_hand": 0.0,
+          "south_hand": 0.0,
+          "north_dem": 36.864524841308594,
+          "south_dem": 36.812164306640625,
+          "north_stream_distance": 182.48287963867188,
+          "south_stream_distance": 152.9705810546875,
+          "north_stream_code": null,
+          "south_stream_code": null
+        },
+        {
+          "lon": 80.20361111111112,
+          "north_hand": 0.0,
+          "south_hand": 0.0,
+          "north_dem": 29.731721878051758,
+          "south_dem": 30.160079956054688,
+          "north_stream_distance": 0.0,
+          "south_stream_distance": 30.0,
+          "north_stream_code": 1.0,
+          "south_stream_code": null
+        },
+        {
+          "lon": 80.21805555555557,
+          "north_hand": 0.0,
+          "south_hand": 0.0,
+          "north_dem": 17.216753005981445,
+          "south_dem": 17.238441467285156,
+          "north_stream_distance": 30.0,
+          "south_stream_distance": 0.0,
+          "north_stream_code": null,
+          "south_stream_code": 1.0
+        },
+        {
+          "lon": 80.2513888888889,
+          "north_hand": 101.30060577392578,
+          "south_hand": 59.07049560546875,
+          "north_dem": 146.94166564941406,
+          "south_dem": 145.28469848632812,
+          "north_stream_distance": 1080.41650390625,
+          "south_stream_distance": 1080.0,
+          "north_stream_code": null,
+          "south_stream_code": null
+        },
+        {
+          "lon": 80.25166666666667,
+          "north_hand": 103.48404693603516,
+          "south_hand": 57.817230224609375,
+          "north_dem": 146.91868591308594,
+          "south_dem": 142.3875732421875,
+          "north_stream_distance": 1050.428466796875,
+          "south_stream_distance": 1050.0,
+          "north_stream_code": null,
+          "south_stream_code": null
+        },
+        {
+          "lon": 80.26722222222223,
+          "north_hand": 150.5027313232422,
+          "south_hand": 197.7607879638672,
+          "north_dem": 224.90660095214844,
+          "south_dem": 227.39247131347656,
+          "north_stream_distance": 607.4537353515625,
+          "south_stream_distance": 597.7457275390625,
+          "north_stream_code": null,
+          "south_stream_code": null
+        },
+        {
+          "lon": 80.27805555555555,
+          "north_hand": 0.0,
+          "south_hand": 0.0,
+          "north_dem": 44.48238754272461,
+          "south_dem": 43.20308303833008,
+          "north_stream_distance": 792.5906982421875,
+          "south_stream_distance": 766.615966796875,
+          "north_stream_code": null,
+          "south_stream_code": null
+        },
+        {
+          "lon": 80.32055555555556,
+          "north_hand": 0.0,
+          "south_hand": 0.0,
+          "north_dem": 50.0378532409668,
+          "south_dem": 50.090213775634766,
+          "north_stream_distance": 30.0,
+          "south_stream_distance": 0.0,
+          "north_stream_code": null,
+          "south_stream_code": 1.0
+        },
+        {
+          "lon": 80.34777777777778,
+          "north_hand": 0.0,
+          "south_hand": 0.0,
+          "north_dem": 60.294612884521484,
+          "south_dem": 65.40113830566406,
+          "north_stream_distance": 254.5584259033203,
+          "south_stream_distance": 234.3074951171875,
+          "north_stream_code": null,
+          "south_stream_code": null
+        },
+        {
+          "lon": 80.35583333333334,
+          "north_hand": 145.15090942382812,
+          "south_hand": 108.35122680664062,
+          "north_dem": 168.38888549804688,
+          "south_dem": 149.94386291503906,
+          "north_stream_distance": 445.9820556640625,
+          "south_stream_distance": 417.8516540527344,
+          "north_stream_code": null,
+          "south_stream_code": null
+        },
+        {
+          "lon": 80.38555555555556,
+          "north_hand": 0.0,
+          "south_hand": 0.0,
+          "north_dem": 64.28629302978516,
+          "south_dem": 64.26460266113281,
+          "north_stream_distance": 120.0,
+          "south_stream_distance": 90.0,
+          "north_stream_code": null,
+          "south_stream_code": null
+        },
+        {
+          "lon": 80.39694444444444,
+          "north_hand": 16.243797302246094,
+          "south_hand": 60.72642517089844,
+          "north_dem": 101.59744262695312,
+          "south_dem": 94.39041900634766,
+          "north_stream_distance": 210.0,
+          "south_stream_distance": 180.0,
+          "north_stream_code": null,
+          "south_stream_code": null
+        },
+        {
+          "lon": 80.39777777777778,
+          "north_hand": 0.0,
+          "south_hand": 69.33734893798828,
+          "north_dem": 112.48828125,
+          "south_dem": 106.8545913696289,
+          "north_stream_distance": 210.0,
+          "south_stream_distance": 180.0,
+          "north_stream_code": null,
+          "south_stream_code": null
+        },
+        {
+          "lon": 80.41055555555556,
+          "north_hand": 0.0,
+          "south_hand": 0.0,
+          "north_dem": 69.58055114746094,
+          "south_dem": 69.5588607788086,
+          "north_stream_distance": 0.0,
+          "south_stream_distance": 30.0,
+          "north_stream_code": 1.0,
+          "south_stream_code": null
+        },
+        {
+          "lon": 80.44083333333334,
+          "north_hand": 180.5746307373047,
+          "south_hand": 254.10494995117188,
+          "north_dem": 600.7271728515625,
+          "south_dem": 603.5338745117188,
+          "north_stream_distance": 1597.9049072265625,
+          "south_stream_distance": 1574.9285888671875,
+          "north_stream_code": null,
+          "south_stream_code": null
+        },
+        {
+          "lon": 80.4413888888889,
+          "north_hand": 240.11428833007812,
+          "south_hand": 279.8869934082031,
+          "north_dem": 586.821044921875,
+          "south_dem": 590.7775268554688,
+          "north_stream_distance": 1636.856689453125,
+          "south_stream_distance": 1614.434814453125,
+          "north_stream_code": null,
+          "south_stream_code": null
+        },
+        {
+          "lon": 80.44666666666667,
+          "north_hand": 0.0,
+          "south_hand": 0.0,
+          "north_dem": 354.540771484375,
+          "south_dem": 347.164306640625,
+          "north_stream_distance": 2058.008544921875,
+          "south_stream_distance": 2040.220703125,
+          "north_stream_code": null,
+          "south_stream_code": null
+        }
+      ]
+    },
+    "samples": {
+      "flood": {
+        "n": 2000,
+        "valid": 2000,
+        "negative": 0,
+        "zero": 176,
+        "unresolved": [],
+        "centre_nearest_valid": 2000,
+        "centre_bilinear_support": 2000,
+        "bilinear_minus_nearest_absolute": {
+          "n": 2000,
+          "min": 0.0,
+          "max": 110.58800327172264,
+          "mean": 3.690781087598385,
+          "sd": 7.464003271603892,
+          "percentiles": {
+            "p01": 1.7179285455451136e-06,
+            "p05": 9.08653658444779e-06,
+            "p25": 0.46743260825017563,
+            "p50": 1.7551033567624001,
+            "p75": 4.0779614659220975,
+            "p95": 12.886735680362216,
+            "p99": 33.60941888837778
+          }
+        },
+        "nearest_zeros_changed": 172,
+        "nearest_zeros_at_centres": 176
+      },
+      "landslide": {
+        "n": 154,
+        "valid": 154,
+        "negative": 0,
+        "zero": 11,
+        "unresolved": [],
+        "centre_nearest_valid": 154,
+        "centre_bilinear_support": 154,
+        "bilinear_minus_nearest_absolute": {
+          "n": 154,
+          "min": 3.0736037500678193e-06,
+          "max": 68.16379099795898,
+          "mean": 4.936179974395301,
+          "sd": 7.449421609291519,
+          "percentiles": {
+            "p01": 5.198210325013144e-06,
+            "p05": 0.1179183315120517,
+            "p25": 1.2777008051059155,
+            "p50": 3.243032443203888,
+            "p75": 6.008396555237576,
+            "p95": 13.664387165423172,
+            "p99": 34.27482113365215
+          }
+        },
+        "nearest_zeros_changed": 10,
+        "nearest_zeros_at_centres": 10
+      }
+    },
+    "physical_context": [
+      {
+        "district": "Kegalle",
+        "setting": "major valley",
+        "lon": 80.29981657424133,
+        "lat": 6.925459340237321,
+        "HAND": 0.0,
+        "dem": 44.26301574707031,
+        "slope": 23.618680953979492,
+        "acc": 218722.0,
+        "stream_distance": 0.0,
+        "boundary_distance": 8623.166508299217
+      },
+      {
+        "district": "Kegalle",
+        "setting": "tributary vicinity",
+        "lon": 80.43106560939496,
+        "lat": 7.076785276443182,
+        "HAND": 0.0,
+        "dem": 494.493408203125,
+        "slope": 11.316313743591309,
+        "acc": 431.0,
+        "stream_distance": 30.0,
+        "boundary_distance": 3133.090033799552
+      },
+      {
+        "district": "Kegalle",
+        "setting": "low-slope stream vicinity",
+        "lon": 80.37585046395783,
+        "lat": 7.327723325408516,
+        "HAND": 9.000000136438757e-05,
+        "dem": 83.11869812011719,
+        "slope": 0.49709978699684143,
+        "acc": 1.0,
+        "stream_distance": 240.0,
+        "boundary_distance": 3236.3560706113003
+      },
+      {
+        "district": "Kegalle",
+        "setting": "steep slope",
+        "lon": 80.37540931411125,
+        "lat": 7.053919486192542,
+        "HAND": 94.4752197265625,
+        "dem": 711.1970825195312,
+        "slope": 54.545501708984375,
+        "acc": 11.0,
+        "stream_distance": 1158.0155029296875,
+        "boundary_distance": 9217.638414593795
+      },
+      {
+        "district": "Kegalle",
+        "setting": "ridge candidate",
+        "lon": 80.50818125266773,
+        "lat": 6.846751715145637,
+        "HAND": 146.2022705078125,
+        "dem": 1685.4639892578125,
+        "slope": 27.0983943939209,
+        "acc": 3.0,
+        "stream_distance": 4279.07666015625,
+        "boundary_distance": 304.2506289827507
+      },
+      {
+        "district": "Kegalle",
+        "setting": "near seam",
+        "lon": 80.44310955185811,
+        "lat": 7.000003269768379,
+        "HAND": 131.3382568359375,
+        "dem": 427.7388610839844,
+        "slope": 37.0294303894043,
+        "acc": 1.0,
+        "stream_distance": 1740.0,
+        "boundary_distance": 223.40469454680786
+      },
+      {
+        "district": "Kegalle",
+        "setting": "study boundary",
+        "lon": 80.24246035336031,
+        "lat": 7.293328133497632,
+        "HAND": 16.141115188598633,
+        "dem": 61.70166015625,
+        "slope": 3.5120294094085693,
+        "acc": 1.0,
+        "stream_distance": 150.0,
+        "boundary_distance": 23.692248145039386
+      },
+      {
+        "district": "Ratnapura",
+        "setting": "major valley",
+        "lon": 80.30906956409528,
+        "lat": 6.72195165363659,
+        "HAND": 4.33808708190918,
+        "dem": 33.9715461730957,
+        "slope": 8.409244537353516,
+        "acc": 1024819.0,
+        "stream_distance": 0.0,
+        "boundary_distance": 9389.481193609548
+      },
+      {
+        "district": "Ratnapura",
+        "setting": "tributary vicinity",
+        "lon": 80.27610880586873,
+        "lat": 6.800598555274941,
+        "HAND": 7.000000186963007e-05,
+        "dem": 46.2882194519043,
+        "slope": 0.5038382411003113,
+        "acc": 177.0,
+        "stream_distance": 0.0,
+        "boundary_distance": 8333.358606625323
+      },
+      {
+        "district": "Ratnapura",
+        "setting": "low-slope stream vicinity",
+        "lon": 80.3720309822676,
+        "lat": 6.731534269077391,
+        "HAND": 0.0,
+        "dem": 49.72173309326172,
+        "slope": 0.04287524148821831,
+        "acc": 1.0,
+        "stream_distance": 30.0,
+        "boundary_distance": 14655.709780221961
+      },
+      {
+        "district": "Ratnapura",
+        "setting": "steep slope",
+        "lon": 80.75449674520378,
+        "lat": 6.7549431623353025,
+        "HAND": 169.689453125,
+        "dem": 1362.4410400390625,
+        "slope": 53.418487548828125,
+        "acc": 2.0,
+        "stream_distance": 607.4537353515625,
+        "boundary_distance": 835.0182529343962
+      },
+      {
+        "district": "Ratnapura",
+        "setting": "ridge candidate",
+        "lon": 80.4992621361287,
+        "lat": 6.807393749850779,
+        "HAND": 314.3134765625,
+        "dem": 2000.4671630859375,
+        "slope": 33.183349609375,
+        "acc": 1.0,
+        "stream_distance": 3550.155029296875,
+        "boundary_distance": 66.14084415388574
+      },
+      {
+        "district": "Ratnapura",
+        "setting": "near seam",
+        "lon": 80.2197282254219,
+        "lat": 6.914209095318244,
+        "HAND": 2.9999999242136255e-05,
+        "dem": 36.249908447265625,
+        "slope": 8.726282119750977,
+        "acc": 4.0,
+        "stream_distance": 725.6032104492188,
+        "boundary_distance": 1119.8805685677569
+      },
+      {
+        "district": "Ratnapura",
+        "setting": "study boundary",
+        "lon": 80.60685506357018,
+        "lat": 6.35999201132375,
+        "HAND": 22.802370071411133,
+        "dem": 490.2262268066406,
+        "slope": 19.54820442199707,
+        "acc": 1.0,
+        "stream_distance": 674.1661376953125,
+        "boundary_distance": 22.598662548799823
+      }
+    ]
+  }
+}

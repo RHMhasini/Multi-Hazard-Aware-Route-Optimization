@@ -1,0 +1,159 @@
+{
+  "dataset": "ESA WorldCover 10 m 2021 v200",
+  "product_version": "v200",
+  "tile": "N06E078",
+  "download_url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E078_Map.tif",
+  "download_completed_asia_colombo": "2026-12-07T12:07:17+05:30",
+  "source_path": "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\data\\original_research\\raw\\esa_worldcover\\2021_v200\\ESA_WorldCover_10m_2021_v200_N06E078_Map.tif",
+  "file_size_bytes": 34407738,
+  "sha256": "a2de57f330a5a2e36014a3d0e86e8538f3b014d6ed8d7070165a2288a8e4b899",
+  "observation_period": [
+    "2021-01-01",
+    "2021-12-31"
+  ],
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "\u00a9 ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+  "citation": "Zanaga, D., et al. (2022). ESA WorldCover 10 m 2021 v200. Zenodo. https://doi.org/10.5281/zenodo.7254221",
+  "product_manual": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/docs/WorldCover_PUM_V2.0.pdf",
+  "tile_metadata": {
+    "epsg": 4326,
+    "width": 36000,
+    "height": 36000,
+    "bands": 1,
+    "dtype": "uint8",
+    "nodata": 0.0,
+    "mask_flags": [
+      "nodata"
+    ],
+    "bounds": [
+      78.0,
+      6.0,
+      81.0,
+      9.0
+    ],
+    "resolution_deg": [
+      8.333333333333333e-05,
+      8.333333333333333e-05
+    ],
+    "transform": [
+      8.333333333333333e-05,
+      0.0,
+      78.0,
+      0.0,
+      -8.333333333333333e-05,
+      9.0
+    ],
+    "layout": "COG"
+  },
+  "dem_reference": {
+    "path": "C:\\GIS_Work\\ratnapura_kegalle_DEM_filled.tif",
+    "epsg": 32644,
+    "width": 2978,
+    "height": 4311,
+    "resolution_m": [
+      30.0,
+      30.0
+    ],
+    "transform": [
+      30.0,
+      0.0,
+      405444.9323,
+      0.0,
+      -30.0,
+      817720.658
+    ],
+    "bounds_utm": [
+      405444.9323,
+      688390.658,
+      494784.9323,
+      817720.658
+    ]
+  },
+  "coverage_check": {
+    "blocks_decoded": 1296,
+    "native_window": [
+      25718,
+      19226,
+      9717,
+      14049
+    ],
+    "study_boundary_wgs84": [
+      80.14532470800003,
+      6.227949143000162,
+      80.95269012500017,
+      7.396685124000044
+    ],
+    "dem_rectangle_wgs84": [
+      80.14320523382806,
+      6.227148417842858,
+      80.95285713491997,
+      7.397761346596092
+    ],
+    "study_centres": 58355751,
+    "study_valid_centres": 58355751,
+    "study_nodata_centres": 0,
+    "study_area_km2_native_pixel_estimate": 4954.405382748808,
+    "dem_rectangle_centres": 136206385,
+    "dem_rectangle_valid_centres": 136206385,
+    "classes": [
+      {
+        "code": 10,
+        "class": "Tree cover",
+        "pixels": 54810234,
+        "km2": 4653.318736,
+        "percent_valid_area": 93.92285
+      },
+      {
+        "code": 20,
+        "class": "Shrubland",
+        "pixels": 706,
+        "km2": 0.059969,
+        "percent_valid_area": 0.00121
+      },
+      {
+        "code": 30,
+        "class": "Grassland",
+        "pixels": 1607249,
+        "km2": 136.498968,
+        "percent_valid_area": 2.755103
+      },
+      {
+        "code": 40,
+        "class": "Cropland",
+        "pixels": 1309834,
+        "km2": 111.224323,
+        "percent_valid_area": 2.244958
+      },
+      {
+        "code": 50,
+        "class": "Built-up",
+        "pixels": 267804,
+        "km2": 22.733053,
+        "percent_valid_area": 0.458845
+      },
+      {
+        "code": 60,
+        "class": "Bare / sparse vegetation",
+        "pixels": 8840,
+        "km2": 0.750483,
+        "percent_valid_area": 0.015148
+      },
+      {
+        "code": 80,
+        "class": "Permanent water bodies",
+        "pixels": 347929,
+        "km2": 29.55186,
+        "percent_valid_area": 0.596476
+      },
+      {
+        "code": 90,
+        "class": "Herbaceous wetland",
+        "pixels": 3155,
+        "km2": 0.267992,
+        "percent_valid_area": 0.005409
+      }
+    ]
+  },
+  "method": "Read all base-resolution GeoTIFF blocks. Rasterized vector boundary and densified DEM rectangle in source CRS in memory, using native pixel centres. Area sums WGS84 geodesic pixel areas by latitude row. No raster reprojection or aggregation."
+}

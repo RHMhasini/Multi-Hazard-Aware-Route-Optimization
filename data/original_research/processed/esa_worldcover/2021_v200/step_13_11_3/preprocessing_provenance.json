@@ -1,0 +1,1593 @@
+{
+  "source_path": "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\data\\original_research\\raw\\esa_worldcover\\2021_v200\\ESA_WorldCover_10m_2021_v200_N06E078_Map.tif",
+  "source_sha256": "a2de57f330a5a2e36014a3d0e86e8538f3b014d6ed8d7070165a2288a8e4b899",
+  "reference_path": "C:\\GIS_Work\\ratnapura_kegalle_DEM_filled.tif",
+  "native_window": [
+    25716,
+    19224,
+    9721,
+    14053
+  ],
+  "native_study_classes": [
+    {
+      "code": 10,
+      "class": "Tree cover",
+      "pixels": 54810234,
+      "km2": 4653.318736,
+      "percent_valid_area": 93.92285
+    },
+    {
+      "code": 20,
+      "class": "Shrubland",
+      "pixels": 706,
+      "km2": 0.059969,
+      "percent_valid_area": 0.00121
+    },
+    {
+      "code": 30,
+      "class": "Grassland",
+      "pixels": 1607249,
+      "km2": 136.498968,
+      "percent_valid_area": 2.755103
+    },
+    {
+      "code": 40,
+      "class": "Cropland",
+      "pixels": 1309834,
+      "km2": 111.224323,
+      "percent_valid_area": 2.244958
+    },
+    {
+      "code": 50,
+      "class": "Built-up",
+      "pixels": 267804,
+      "km2": 22.733053,
+      "percent_valid_area": 0.458845
+    },
+    {
+      "code": 60,
+      "class": "Bare / sparse vegetation",
+      "pixels": 8840,
+      "km2": 0.750483,
+      "percent_valid_area": 0.015148
+    },
+    {
+      "code": 80,
+      "class": "Permanent water bodies",
+      "pixels": 347929,
+      "km2": 29.55186,
+      "percent_valid_area": 0.596476
+    },
+    {
+      "code": 90,
+      "class": "Herbaceous wetland",
+      "pixels": 3155,
+      "km2": 0.267992,
+      "percent_valid_area": 0.005409
+    }
+  ],
+  "output_path": "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\data\\original_research\\processed\\esa_worldcover\\2021_v200\\step_13_11_3\\LULC_ESA_WorldCover_2021_Dominant_30m.tif",
+  "output_sha256": "9a98ffb8a376212b6795518f6f60508cf2a788b96c139cd1695b93ec69d964d8",
+  "output_bytes": 238107,
+  "preview_path": "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\data\\original_research\\processed\\esa_worldcover\\2021_v200\\step_13_11_3\\LULC_ESA_WorldCover_2021_Dominant_30m_Preview.png",
+  "preview_bytes": 233648,
+  "metadata": {
+    "crs": "EPSG:32644",
+    "shape": [
+      4311,
+      2978
+    ],
+    "resolution_m": [
+      30,
+      30
+    ],
+    "affine": [
+      30.0,
+      0.0,
+      405444.9323,
+      0.0,
+      -30.0,
+      817720.658
+    ],
+    "bounds": [
+      405444.9323,
+      688390.658,
+      494784.9323,
+      817720.658
+    ],
+    "bands": 1,
+    "dtype": "uint8",
+    "nodata": 0,
+    "encoding": "ESA nominal class"
+  },
+  "parameters": {
+    "algorithm": "Projected source-pixel polygon overlap with exact target rectangles. Uniform windows use full-cell shortcut.",
+    "minimum_valid_area_share": 0.999,
+    "tie_tolerance_m2": 0.0009,
+    "tie_rule": "lowest ESA code",
+    "mixed_definition": "more than one class has overlap greater than 0.00002 m2",
+    "qa_densification_segments_per_source_edge": 8,
+    "qa_max_area_error_m2": 2e-05,
+    "qa_seed": 42,
+    "source_window_margin_native_pixels": 2,
+    "mask": "Filled DEM validity; common 11-factor domain audited separately."
+  },
+  "software": {
+    "numpy": "2.5.4",
+    "rasterio": "1.5.2",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "geopandas": "1.2.0",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "domain_counts": {
+    "DEM": {
+      "total": 5500581,
+      "valid": 5500581,
+      "no_data": 0,
+      "mixed_cells": 459385,
+      "mixed_percent": 8.351572315724466,
+      "near_or_exact_tie_cells": 0,
+      "dominant_below_50_percent": 3061,
+      "mean_dominant_area_share": 0.9834216410305525,
+      "minimum_valid_area_share": 1.0
+    },
+    "common": {
+      "total": 5417434,
+      "valid": 5417434,
+      "no_data": 0,
+      "mixed_cells": 449348,
+      "mixed_percent": 8.294480375764616,
+      "near_or_exact_tie_cells": 0,
+      "dominant_below_50_percent": 2969,
+      "mean_dominant_area_share": 0.9835422619990017,
+      "minimum_valid_area_share": 1.0
+    }
+  },
+  "class_distributions": {
+    "DEM": [
+      {
+        "code": 10,
+        "class_name": "Tree cover",
+        "dominant_cells": 5183658,
+        "dominant_area_percent": 94.23837227376526,
+        "overlapping_cells": 5340332,
+        "cells_present_but_not_dominant": 156674,
+        "overlapping_area_km2": 4649.972185344982
+      },
+      {
+        "code": 20,
+        "class_name": "Shrubland",
+        "dominant_cells": 33,
+        "dominant_area_percent": 0.0005999366248765357,
+        "overlapping_cells": 467,
+        "cells_present_but_not_dominant": 434,
+        "overlapping_area_km2": 0.05992159500305353
+      },
+      {
+        "code": 30,
+        "class_name": "Grassland",
+        "dominant_cells": 142700,
+        "dominant_area_percent": 2.594271405147929,
+        "overlapping_cells": 304399,
+        "cells_present_but_not_dominant": 161699,
+        "overlapping_area_km2": 136.32879905965444
+      },
+      {
+        "code": 40,
+        "class_name": "Cropland",
+        "dominant_cells": 120262,
+        "dominant_area_percent": 2.1863508600273316,
+        "overlapping_cells": 210695,
+        "cells_present_but_not_dominant": 90433,
+        "overlapping_area_km2": 111.06423174723992
+      },
+      {
+        "code": 50,
+        "class_name": "Built-up",
+        "dominant_cells": 20493,
+        "dominant_area_percent": 0.3725606440483287,
+        "overlapping_cells": 78302,
+        "cells_present_but_not_dominant": 57809,
+        "overlapping_area_km2": 22.737188222075524
+      },
+      {
+        "code": 60,
+        "class_name": "Bare / sparse vegetation",
+        "dominant_cells": 663,
+        "dominant_area_percent": 0.01205327219070131,
+        "overlapping_cells": 3408,
+        "cells_present_but_not_dominant": 2745,
+        "overlapping_area_km2": 0.7493203040807268
+      },
+      {
+        "code": 80,
+        "class_name": "Permanent water bodies",
+        "dominant_cells": 32504,
+        "dominant_area_percent": 0.5909193956056642,
+        "overlapping_cells": 42346,
+        "cells_present_but_not_dominant": 9842,
+        "overlapping_area_km2": 29.347962431232183
+      },
+      {
+        "code": 90,
+        "class_name": "Herbaceous wetland",
+        "dominant_cells": 268,
+        "dominant_area_percent": 0.004872212589906412,
+        "overlapping_cells": 771,
+        "cells_present_but_not_dominant": 503,
+        "overlapping_area_km2": 0.26329131009993156
+      }
+    ],
+    "common": [
+      {
+        "code": 10,
+        "class_name": "Tree cover",
+        "dominant_cells": 5130960,
+        "dominant_area_percent": 94.71199833722017,
+        "overlapping_cells": 5284175,
+        "cells_present_but_not_dominant": 153215,
+        "overlapping_area_km2": 4602.697584169898
+      },
+      {
+        "code": 20,
+        "class_name": "Shrubland",
+        "dominant_cells": 33,
+        "dominant_area_percent": 0.0006091444768870281,
+        "overlapping_cells": 466,
+        "cells_present_but_not_dominant": 433,
+        "overlapping_area_km2": 0.05983667920584657
+      },
+      {
+        "code": 30,
+        "class_name": "Grassland",
+        "dominant_cells": 140822,
+        "dominant_area_percent": 2.599422531035911,
+        "overlapping_cells": 300138,
+        "cells_present_but_not_dominant": 159316,
+        "overlapping_area_km2": 134.5364317041065
+      },
+      {
+        "code": 40,
+        "class_name": "Cropland",
+        "dominant_cells": 113684,
+        "dominant_area_percent": 2.09848426395227,
+        "overlapping_cells": 201117,
+        "cells_present_but_not_dominant": 87433,
+        "overlapping_area_km2": 105.10113132632132
+      },
+      {
+        "code": 50,
+        "class_name": "Built-up",
+        "dominant_cells": 20210,
+        "dominant_area_percent": 0.3730548447844496,
+        "overlapping_cells": 77350,
+        "cells_present_but_not_dominant": 57140,
+        "overlapping_area_km2": 22.44003742377639
+      },
+      {
+        "code": 60,
+        "class_name": "Bare / sparse vegetation",
+        "dominant_cells": 655,
+        "dominant_area_percent": 0.012090594920030406,
+        "overlapping_cells": 3350,
+        "cells_present_but_not_dominant": 2695,
+        "overlapping_area_km2": 0.7388035989781843
+      },
+      {
+        "code": 80,
+        "class_name": "Permanent water bodies",
+        "dominant_cells": 10939,
+        "dominant_area_percent": 0.2019221646262788,
+        "overlapping_cells": 19851,
+        "cells_present_but_not_dominant": 8912,
+        "overlapping_area_km2": 9.98351638252619
+      },
+      {
+        "code": 90,
+        "class_name": "Herbaceous wetland",
+        "dominant_cells": 131,
+        "dominant_area_percent": 0.002418118984006081,
+        "overlapping_cells": 452,
+        "cells_present_but_not_dominant": 321,
+        "overlapping_area_km2": 0.13325872924079277
+      }
+    ]
+  },
+  "intersection_qa": [
+    {
+      "category": "uniform",
+      "checks": 24,
+      "winner_mismatches": 0,
+      "max_area_difference_m2": 8.435574727627682e-08,
+      "sample_cells": [
+        {
+          "row": 923,
+          "column": 1275
+        },
+        {
+          "row": 2802,
+          "column": 1990
+        },
+        {
+          "row": 2876,
+          "column": 766
+        },
+        {
+          "row": 3285,
+          "column": 1082
+        },
+        {
+          "row": 3864,
+          "column": 1986
+        },
+        {
+          "row": 654,
+          "column": 724
+        },
+        {
+          "row": 692,
+          "column": 396
+        },
+        {
+          "row": 3777,
+          "column": 2324
+        },
+        {
+          "row": 3030,
+          "column": 1394
+        },
+        {
+          "row": 2696,
+          "column": 788
+        },
+        {
+          "row": 1910,
+          "column": 145
+        },
+        {
+          "row": 2629,
+          "column": 349
+        },
+        {
+          "row": 3650,
+          "column": 1503
+        },
+        {
+          "row": 594,
+          "column": 407
+        },
+        {
+          "row": 1677,
+          "column": 1068
+        },
+        {
+          "row": 1548,
+          "column": 628
+        },
+        {
+          "row": 1869,
+          "column": 1113
+        },
+        {
+          "row": 3544,
+          "column": 2517
+        },
+        {
+          "row": 1708,
+          "column": 903
+        },
+        {
+          "row": 1419,
+          "column": 482
+        },
+        {
+          "row": 587,
+          "column": 1100
+        },
+        {
+          "row": 3023,
+          "column": 1475
+        },
+        {
+          "row": 840,
+          "column": 1376
+        },
+        {
+          "row": 3554,
+          "column": 2353
+        }
+      ]
+    },
+    {
+      "category": "mixed_class_boundary",
+      "checks": 24,
+      "winner_mismatches": 0,
+      "max_area_difference_m2": 3.712952263867919e-06,
+      "sample_cells": [
+        {
+          "row": 2741,
+          "column": 2626
+        },
+        {
+          "row": 2920,
+          "column": 2666
+        },
+        {
+          "row": 642,
+          "column": 471
+        },
+        {
+          "row": 2760,
+          "column": 1923
+        },
+        {
+          "row": 1645,
+          "column": 457
+        },
+        {
+          "row": 2378,
+          "column": 2248
+        },
+        {
+          "row": 265,
+          "column": 846
+        },
+        {
+          "row": 2771,
+          "column": 1995
+        },
+        {
+          "row": 3706,
+          "column": 2010
+        },
+        {
+          "row": 3055,
+          "column": 1356
+        },
+        {
+          "row": 2602,
+          "column": 846
+        },
+        {
+          "row": 4081,
+          "column": 2788
+        },
+        {
+          "row": 2939,
+          "column": 1803
+        },
+        {
+          "row": 3877,
+          "column": 2205
+        },
+        {
+          "row": 345,
+          "column": 627
+        },
+        {
+          "row": 3052,
+          "column": 2162
+        },
+        {
+          "row": 3284,
+          "column": 2539
+        },
+        {
+          "row": 962,
+          "column": 719
+        },
+        {
+          "row": 2728,
+          "column": 1931
+        },
+        {
+          "row": 3637,
+          "column": 2297
+        },
+        {
+          "row": 3070,
+          "column": 2347
+        },
+        {
+          "row": 141,
+          "column": 798
+        },
+        {
+          "row": 3806,
+          "column": 2295
+        },
+        {
+          "row": 1623,
+          "column": 542
+        }
+      ]
+    },
+    {
+      "category": "built_up_transition",
+      "checks": 24,
+      "winner_mismatches": 0,
+      "max_area_difference_m2": 3.950680650177674e-06,
+      "sample_cells": [
+        {
+          "row": 1645,
+          "column": 457
+        },
+        {
+          "row": 2602,
+          "column": 846
+        },
+        {
+          "row": 962,
+          "column": 719
+        },
+        {
+          "row": 1495,
+          "column": 499
+        },
+        {
+          "row": 2046,
+          "column": 420
+        },
+        {
+          "row": 2520,
+          "column": 892
+        },
+        {
+          "row": 2805,
+          "column": 2117
+        },
+        {
+          "row": 2700,
+          "column": 1242
+        },
+        {
+          "row": 1132,
+          "column": 393
+        },
+        {
+          "row": 2290,
+          "column": 279
+        },
+        {
+          "row": 2882,
+          "column": 1551
+        },
+        {
+          "row": 1720,
+          "column": 272
+        },
+        {
+          "row": 2955,
+          "column": 1602
+        },
+        {
+          "row": 3633,
+          "column": 2401
+        },
+        {
+          "row": 533,
+          "column": 1308
+        },
+        {
+          "row": 860,
+          "column": 1345
+        },
+        {
+          "row": 411,
+          "column": 330
+        },
+        {
+          "row": 3773,
+          "column": 2526
+        },
+        {
+          "row": 3035,
+          "column": 2062
+        },
+        {
+          "row": 3442,
+          "column": 1676
+        },
+        {
+          "row": 2748,
+          "column": 2033
+        },
+        {
+          "row": 590,
+          "column": 652
+        },
+        {
+          "row": 2499,
+          "column": 932
+        },
+        {
+          "row": 2121,
+          "column": 572
+        }
+      ]
+    },
+    {
+      "category": "near_tie",
+      "checks": 24,
+      "winner_mismatches": 0,
+      "max_area_difference_m2": 4.103807214050903e-06,
+      "sample_cells": [
+        {
+          "row": 3052,
+          "column": 2141
+        },
+        {
+          "row": 519,
+          "column": 1146
+        },
+        {
+          "row": 3983,
+          "column": 2419
+        },
+        {
+          "row": 2260,
+          "column": 608
+        },
+        {
+          "row": 2940,
+          "column": 2417
+        },
+        {
+          "row": 1263,
+          "column": 418
+        },
+        {
+          "row": 258,
+          "column": 869
+        },
+        {
+          "row": 2286,
+          "column": 644
+        },
+        {
+          "row": 3296,
+          "column": 1949
+        },
+        {
+          "row": 2428,
+          "column": 885
+        },
+        {
+          "row": 2600,
+          "column": 1618
+        },
+        {
+          "row": 2881,
+          "column": 1503
+        },
+        {
+          "row": 3879,
+          "column": 2205
+        },
+        {
+          "row": 1402,
+          "column": 142
+        },
+        {
+          "row": 2752,
+          "column": 2283
+        },
+        {
+          "row": 2823,
+          "column": 2689
+        },
+        {
+          "row": 2897,
+          "column": 1993
+        },
+        {
+          "row": 3025,
+          "column": 1636
+        },
+        {
+          "row": 2835,
+          "column": 2033
+        },
+        {
+          "row": 2441,
+          "column": 1233
+        },
+        {
+          "row": 3099,
+          "column": 2270
+        },
+        {
+          "row": 2684,
+          "column": 1025
+        },
+        {
+          "row": 3118,
+          "column": 1833
+        },
+        {
+          "row": 3489,
+          "column": 1111
+        }
+      ]
+    },
+    {
+      "category": "rare_class_transition",
+      "checks": 24,
+      "winner_mismatches": 0,
+      "max_area_difference_m2": 4.283574412511371e-06,
+      "sample_cells": [
+        {
+          "row": 3284,
+          "column": 2539
+        },
+        {
+          "row": 2503,
+          "column": 645
+        },
+        {
+          "row": 2245,
+          "column": 480
+        },
+        {
+          "row": 3384,
+          "column": 1737
+        },
+        {
+          "row": 3162,
+          "column": 2561
+        },
+        {
+          "row": 2654,
+          "column": 2414
+        },
+        {
+          "row": 2540,
+          "column": 723
+        },
+        {
+          "row": 1194,
+          "column": 198
+        },
+        {
+          "row": 2383,
+          "column": 447
+        },
+        {
+          "row": 2814,
+          "column": 2126
+        },
+        {
+          "row": 1510,
+          "column": 1051
+        },
+        {
+          "row": 2900,
+          "column": 1224
+        },
+        {
+          "row": 2645,
+          "column": 2414
+        },
+        {
+          "row": 3276,
+          "column": 2534
+        },
+        {
+          "row": 3583,
+          "column": 2508
+        },
+        {
+          "row": 3412,
+          "column": 2393
+        },
+        {
+          "row": 2867,
+          "column": 2180
+        },
+        {
+          "row": 3368,
+          "column": 2436
+        },
+        {
+          "row": 3022,
+          "column": 2064
+        },
+        {
+          "row": 3162,
+          "column": 2560
+        },
+        {
+          "row": 2835,
+          "column": 1132
+        },
+        {
+          "row": 2645,
+          "column": 2409
+        },
+        {
+          "row": 3401,
+          "column": 2459
+        },
+        {
+          "row": 1520,
+          "column": 1033
+        }
+      ]
+    },
+    {
+      "category": "water_transition",
+      "checks": 24,
+      "winner_mismatches": 0,
+      "max_area_difference_m2": 3.998938893801096e-06,
+      "sample_cells": [
+        {
+          "row": 3284,
+          "column": 2539
+        },
+        {
+          "row": 2439,
+          "column": 349
+        },
+        {
+          "row": 1614,
+          "column": 312
+        },
+        {
+          "row": 1811,
+          "column": 915
+        },
+        {
+          "row": 2444,
+          "column": 335
+        },
+        {
+          "row": 1419,
+          "column": 637
+        },
+        {
+          "row": 3368,
+          "column": 2455
+        },
+        {
+          "row": 2598,
+          "column": 2294
+        },
+        {
+          "row": 3285,
+          "column": 2160
+        },
+        {
+          "row": 2657,
+          "column": 962
+        },
+        {
+          "row": 1479,
+          "column": 721
+        },
+        {
+          "row": 2495,
+          "column": 627
+        },
+        {
+          "row": 2802,
+          "column": 2288
+        },
+        {
+          "row": 1543,
+          "column": 239
+        },
+        {
+          "row": 3519,
+          "column": 2515
+        },
+        {
+          "row": 1453,
+          "column": 284
+        },
+        {
+          "row": 3473,
+          "column": 2528
+        },
+        {
+          "row": 2451,
+          "column": 320
+        },
+        {
+          "row": 1737,
+          "column": 519
+        },
+        {
+          "row": 3033,
+          "column": 678
+        },
+        {
+          "row": 2454,
+          "column": 404
+        },
+        {
+          "row": 2468,
+          "column": 529
+        },
+        {
+          "row": 2681,
+          "column": 2395
+        },
+        {
+          "row": 1510,
+          "column": 1051
+        }
+      ]
+    }
+  ],
+  "sample_coverage": {
+    "flood": {
+      "total": 2000,
+      "valid": 2000,
+      "missing": 0,
+      "class_totals": {
+        "10": 1831,
+        "30": 65,
+        "40": 91,
+        "50": 6,
+        "80": 7
+      },
+      "class_by_label_district_and_fold": [
+        {
+          "Label": 0,
+          "district": "Kegalle",
+          "outer_fold": 1,
+          "class_code": 10,
+          "n": 79
+        },
+        {
+          "Label": 0,
+          "district": "Kegalle",
+          "outer_fold": 2,
+          "class_code": 10,
+          "n": 75
+        },
+        {
+          "Label": 0,
+          "district": "Kegalle",
+          "outer_fold": 2,
+          "class_code": 30,
+          "n": 1
+        },
+        {
+          "Label": 0,
+          "district": "Kegalle",
+          "outer_fold": 2,
+          "class_code": 40,
+          "n": 2
+        },
+        {
+          "Label": 0,
+          "district": "Kegalle",
+          "outer_fold": 2,
+          "class_code": 50,
+          "n": 1
+        },
+        {
+          "Label": 0,
+          "district": "Kegalle",
+          "outer_fold": 3,
+          "class_code": 10,
+          "n": 78
+        },
+        {
+          "Label": 0,
+          "district": "Kegalle",
+          "outer_fold": 3,
+          "class_code": 30,
+          "n": 2
+        },
+        {
+          "Label": 0,
+          "district": "Kegalle",
+          "outer_fold": 4,
+          "class_code": 10,
+          "n": 80
+        },
+        {
+          "Label": 0,
+          "district": "Kegalle",
+          "outer_fold": 4,
+          "class_code": 40,
+          "n": 1
+        },
+        {
+          "Label": 0,
+          "district": "Kegalle",
+          "outer_fold": 4,
+          "class_code": 50,
+          "n": 1
+        },
+        {
+          "Label": 0,
+          "district": "Kegalle",
+          "outer_fold": 5,
+          "class_code": 10,
+          "n": 80
+        },
+        {
+          "Label": 0,
+          "district": "Kegalle",
+          "outer_fold": 5,
+          "class_code": 30,
+          "n": 1
+        },
+        {
+          "Label": 0,
+          "district": "Ratnapura",
+          "outer_fold": 1,
+          "class_code": 10,
+          "n": 118
+        },
+        {
+          "Label": 0,
+          "district": "Ratnapura",
+          "outer_fold": 1,
+          "class_code": 30,
+          "n": 2
+        },
+        {
+          "Label": 0,
+          "district": "Ratnapura",
+          "outer_fold": 2,
+          "class_code": 10,
+          "n": 114
+        },
+        {
+          "Label": 0,
+          "district": "Ratnapura",
+          "outer_fold": 2,
+          "class_code": 30,
+          "n": 2
+        },
+        {
+          "Label": 0,
+          "district": "Ratnapura",
+          "outer_fold": 2,
+          "class_code": 40,
+          "n": 3
+        },
+        {
+          "Label": 0,
+          "district": "Ratnapura",
+          "outer_fold": 2,
+          "class_code": 50,
+          "n": 1
+        },
+        {
+          "Label": 0,
+          "district": "Ratnapura",
+          "outer_fold": 3,
+          "class_code": 10,
+          "n": 110
+        },
+        {
+          "Label": 0,
+          "district": "Ratnapura",
+          "outer_fold": 3,
+          "class_code": 30,
+          "n": 6
+        },
+        {
+          "Label": 0,
+          "district": "Ratnapura",
+          "outer_fold": 3,
+          "class_code": 40,
+          "n": 3
+        },
+        {
+          "Label": 0,
+          "district": "Ratnapura",
+          "outer_fold": 3,
+          "class_code": 50,
+          "n": 1
+        },
+        {
+          "Label": 0,
+          "district": "Ratnapura",
+          "outer_fold": 4,
+          "class_code": 10,
+          "n": 116
+        },
+        {
+          "Label": 0,
+          "district": "Ratnapura",
+          "outer_fold": 4,
+          "class_code": 30,
+          "n": 2
+        },
+        {
+          "Label": 0,
+          "district": "Ratnapura",
+          "outer_fold": 4,
+          "class_code": 40,
+          "n": 1
+        },
+        {
+          "Label": 0,
+          "district": "Ratnapura",
+          "outer_fold": 4,
+          "class_code": 50,
+          "n": 1
+        },
+        {
+          "Label": 0,
+          "district": "Ratnapura",
+          "outer_fold": 5,
+          "class_code": 10,
+          "n": 111
+        },
+        {
+          "Label": 0,
+          "district": "Ratnapura",
+          "outer_fold": 5,
+          "class_code": 30,
+          "n": 4
+        },
+        {
+          "Label": 0,
+          "district": "Ratnapura",
+          "outer_fold": 5,
+          "class_code": 40,
+          "n": 3
+        },
+        {
+          "Label": 0,
+          "district": "Ratnapura",
+          "outer_fold": 5,
+          "class_code": 50,
+          "n": 1
+        },
+        {
+          "Label": 1,
+          "district": "Kegalle",
+          "outer_fold": 1,
+          "class_code": 10,
+          "n": 79
+        },
+        {
+          "Label": 1,
+          "district": "Kegalle",
+          "outer_fold": 1,
+          "class_code": 40,
+          "n": 1
+        },
+        {
+          "Label": 1,
+          "district": "Kegalle",
+          "outer_fold": 1,
+          "class_code": 80,
+          "n": 1
+        },
+        {
+          "Label": 1,
+          "district": "Kegalle",
+          "outer_fold": 2,
+          "class_code": 10,
+          "n": 75
+        },
+        {
+          "Label": 1,
+          "district": "Kegalle",
+          "outer_fold": 2,
+          "class_code": 30,
+          "n": 2
+        },
+        {
+          "Label": 1,
+          "district": "Kegalle",
+          "outer_fold": 2,
+          "class_code": 40,
+          "n": 2
+        },
+        {
+          "Label": 1,
+          "district": "Kegalle",
+          "outer_fold": 2,
+          "class_code": 80,
+          "n": 1
+        },
+        {
+          "Label": 1,
+          "district": "Kegalle",
+          "outer_fold": 3,
+          "class_code": 10,
+          "n": 75
+        },
+        {
+          "Label": 1,
+          "district": "Kegalle",
+          "outer_fold": 3,
+          "class_code": 40,
+          "n": 5
+        },
+        {
+          "Label": 1,
+          "district": "Kegalle",
+          "outer_fold": 4,
+          "class_code": 10,
+          "n": 64
+        },
+        {
+          "Label": 1,
+          "district": "Kegalle",
+          "outer_fold": 4,
+          "class_code": 40,
+          "n": 15
+        },
+        {
+          "Label": 1,
+          "district": "Kegalle",
+          "outer_fold": 4,
+          "class_code": 80,
+          "n": 1
+        },
+        {
+          "Label": 1,
+          "district": "Kegalle",
+          "outer_fold": 5,
+          "class_code": 10,
+          "n": 77
+        },
+        {
+          "Label": 1,
+          "district": "Kegalle",
+          "outer_fold": 5,
+          "class_code": 40,
+          "n": 2
+        },
+        {
+          "Label": 1,
+          "district": "Kegalle",
+          "outer_fold": 5,
+          "class_code": 80,
+          "n": 1
+        },
+        {
+          "Label": 1,
+          "district": "Ratnapura",
+          "outer_fold": 1,
+          "class_code": 10,
+          "n": 99
+        },
+        {
+          "Label": 1,
+          "district": "Ratnapura",
+          "outer_fold": 1,
+          "class_code": 30,
+          "n": 6
+        },
+        {
+          "Label": 1,
+          "district": "Ratnapura",
+          "outer_fold": 1,
+          "class_code": 40,
+          "n": 12
+        },
+        {
+          "Label": 1,
+          "district": "Ratnapura",
+          "outer_fold": 1,
+          "class_code": 80,
+          "n": 2
+        },
+        {
+          "Label": 1,
+          "district": "Ratnapura",
+          "outer_fold": 2,
+          "class_code": 10,
+          "n": 100
+        },
+        {
+          "Label": 1,
+          "district": "Ratnapura",
+          "outer_fold": 2,
+          "class_code": 30,
+          "n": 8
+        },
+        {
+          "Label": 1,
+          "district": "Ratnapura",
+          "outer_fold": 2,
+          "class_code": 40,
+          "n": 10
+        },
+        {
+          "Label": 1,
+          "district": "Ratnapura",
+          "outer_fold": 2,
+          "class_code": 80,
+          "n": 1
+        },
+        {
+          "Label": 1,
+          "district": "Ratnapura",
+          "outer_fold": 3,
+          "class_code": 10,
+          "n": 97
+        },
+        {
+          "Label": 1,
+          "district": "Ratnapura",
+          "outer_fold": 3,
+          "class_code": 30,
+          "n": 10
+        },
+        {
+          "Label": 1,
+          "district": "Ratnapura",
+          "outer_fold": 3,
+          "class_code": 40,
+          "n": 13
+        },
+        {
+          "Label": 1,
+          "district": "Ratnapura",
+          "outer_fold": 4,
+          "class_code": 10,
+          "n": 100
+        },
+        {
+          "Label": 1,
+          "district": "Ratnapura",
+          "outer_fold": 4,
+          "class_code": 30,
+          "n": 9
+        },
+        {
+          "Label": 1,
+          "district": "Ratnapura",
+          "outer_fold": 4,
+          "class_code": 40,
+          "n": 10
+        },
+        {
+          "Label": 1,
+          "district": "Ratnapura",
+          "outer_fold": 5,
+          "class_code": 10,
+          "n": 104
+        },
+        {
+          "Label": 1,
+          "district": "Ratnapura",
+          "outer_fold": 5,
+          "class_code": 30,
+          "n": 10
+        },
+        {
+          "Label": 1,
+          "district": "Ratnapura",
+          "outer_fold": 5,
+          "class_code": 40,
+          "n": 8
+        }
+      ],
+      "class_by_label": [
+        {
+          "Label": 0,
+          "class_code": 10,
+          "n": 961
+        },
+        {
+          "Label": 0,
+          "class_code": 30,
+          "n": 20
+        },
+        {
+          "Label": 0,
+          "class_code": 40,
+          "n": 13
+        },
+        {
+          "Label": 0,
+          "class_code": 50,
+          "n": 6
+        },
+        {
+          "Label": 1,
+          "class_code": 10,
+          "n": 870
+        },
+        {
+          "Label": 1,
+          "class_code": 30,
+          "n": 45
+        },
+        {
+          "Label": 1,
+          "class_code": 40,
+          "n": 78
+        },
+        {
+          "Label": 1,
+          "class_code": 80,
+          "n": 7
+        }
+      ],
+      "class_by_district": [
+        {
+          "district": "Kegalle",
+          "class_code": 10,
+          "n": 762
+        },
+        {
+          "district": "Kegalle",
+          "class_code": 30,
+          "n": 6
+        },
+        {
+          "district": "Kegalle",
+          "class_code": 40,
+          "n": 28
+        },
+        {
+          "district": "Kegalle",
+          "class_code": 50,
+          "n": 2
+        },
+        {
+          "district": "Kegalle",
+          "class_code": 80,
+          "n": 4
+        },
+        {
+          "district": "Ratnapura",
+          "class_code": 10,
+          "n": 1069
+        },
+        {
+          "district": "Ratnapura",
+          "class_code": 30,
+          "n": 59
+        },
+        {
+          "district": "Ratnapura",
+          "class_code": 40,
+          "n": 63
+        },
+        {
+          "district": "Ratnapura",
+          "class_code": 50,
+          "n": 4
+        },
+        {
+          "district": "Ratnapura",
+          "class_code": 80,
+          "n": 3
+        }
+      ]
+    },
+    "landslide": {
+      "total": 154,
+      "valid": 154,
+      "missing": 0,
+      "class_totals": {
+        "10": 149,
+        "30": 3,
+        "40": 1,
+        "50": 1
+      },
+      "class_by_label_district_and_fold": [
+        {
+          "Label": 0,
+          "district": "Kegalle",
+          "class_code": 10,
+          "n": 64
+        },
+        {
+          "Label": 0,
+          "district": "Kegalle",
+          "class_code": 50,
+          "n": 1
+        },
+        {
+          "Label": 0,
+          "district": "Ratnapura",
+          "class_code": 10,
+          "n": 12
+        },
+        {
+          "Label": 1,
+          "district": "Kegalle",
+          "class_code": 10,
+          "n": 64
+        },
+        {
+          "Label": 1,
+          "district": "Kegalle",
+          "class_code": 30,
+          "n": 1
+        },
+        {
+          "Label": 1,
+          "district": "Ratnapura",
+          "class_code": 10,
+          "n": 9
+        },
+        {
+          "Label": 1,
+          "district": "Ratnapura",
+          "class_code": 30,
+          "n": 2
+        },
+        {
+          "Label": 1,
+          "district": "Ratnapura",
+          "class_code": 40,
+          "n": 1
+        }
+      ],
+      "class_by_label": [
+        {
+          "Label": 0,
+          "class_code": 10,
+          "n": 76
+        },
+        {
+          "Label": 0,
+          "class_code": 50,
+          "n": 1
+        },
+        {
+          "Label": 1,
+          "class_code": 10,
+          "n": 73
+        },
+        {
+          "Label": 1,
+          "class_code": 30,
+          "n": 3
+        },
+        {
+          "Label": 1,
+          "class_code": 40,
+          "n": 1
+        }
+      ],
+      "class_by_district": [
+        {
+          "district": "Kegalle",
+          "class_code": 10,
+          "n": 128
+        },
+        {
+          "district": "Kegalle",
+          "class_code": 30,
+          "n": 1
+        },
+        {
+          "district": "Kegalle",
+          "class_code": 50,
+          "n": 1
+        },
+        {
+          "district": "Ratnapura",
+          "class_code": 10,
+          "n": 21
+        },
+        {
+          "district": "Ratnapura",
+          "class_code": 30,
+          "n": 2
+        },
+        {
+          "district": "Ratnapura",
+          "class_code": 40,
+          "n": 1
+        }
+      ]
+    }
+  },
+  "flood_fold_sha256": "ec94f54787291cb93d3263fd9d0fba3f8f11318eb146830024bc218c025e5571",
+  "elapsed_seconds": 289.04,
+  "temporary_fraction_rasters": 0,
+  "maximum_chunk_cells": 16384,
+  "preview_sha256": "94a0e0bc91a9310654d585b4f5f57c786000857f8b163b65a57bfb83acbd014a"
+}
