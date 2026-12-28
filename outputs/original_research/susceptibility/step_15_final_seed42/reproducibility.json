@@ -4,10 +4,12 @@
   "models": {
     "flood": {
       "estimator": "LGBMClassifier",
+      "configuration": "Terrain + HAND",
       "model": "models/original_research/flood/step_13_15_2_seed42/flood_model.joblib",
       "model_sha256": "b8fa7dd3c7762b6e388dc4e3120deec47a77477beef22ec94d16e10417a316a2",
       "reproducibility_record": "models/original_research/flood/step_13_15_2_seed42/reproducibility.json",
-      "reproducibility_record_sha256": "19688e814294fa2e22650f4544e426fb3dd54357fba46cc02ed02b997fec4d74",
+      "reproducibility_record_sha256": "2861d23d99fdfb3d0c132498ad43418f84919181a2e5a3fe44ec69b03ca65a98",
+      "oof_sha256": "941d5b553116486828a2126c89193e2c906c4331cfc46ec141433dfd7305e610",
       "predictors_in_training_order": [
         "Elevation",
         "Slope",
@@ -21,14 +23,18 @@
         "Drainage Density",
         "HAND_m"
       ],
-      "positive_class": 1
+      "positive_class": 1,
+      "positive_class_index": 1,
+      "threshold": 0.5
     },
     "landslide": {
       "estimator": "RandomForestClassifier",
+      "configuration": "Terrain + HAND",
       "model": "models/original_research/landslide/step_14_2_seed42/landslide_model.joblib",
       "model_sha256": "4d63ab8e197d4a9006d1ea815cd344caffd61e15b39d5df3520880dd8524ff7d",
       "reproducibility_record": "models/original_research/landslide/step_14_2_seed42/reproducibility.json",
-      "reproducibility_record_sha256": "97dd1c7d0df31c3fe8a502452212bff7a0e851e8b1eb95625eb392f826fae26d",
+      "reproducibility_record_sha256": "42fa4f7c9e1b7491ee558b13d308ce72bc27e055b2abb73fa43ba1e1fbdaf33a",
+      "oof_sha256": "1d9af2174b111e3453fbc041dd674cb5c65aa70d999ec1f32d6179d520379656",
       "predictors_in_training_order": [
         "Elevation",
         "Slope",
@@ -42,7 +48,9 @@
         "Drainage Density",
         "HAND_m"
       ],
-      "positive_class": 1
+      "positive_class": 1,
+      "positive_class_index": 1,
+      "threshold": 0.5
     }
   },
   "software": {
@@ -57,7 +65,58 @@
     "joblib": "1.6.0",
     "scikit-learn": "1.9.1",
     "lightgbm": "4.7.0",
-    "ipykernel": "7.4.0"
+    "ipykernel": "7.4.0",
+    "python": "3.13.7",
+    "scipy": "1.18.1",
+    "xgboost": "3.4.1",
+    "matplotlib": "3.11.2",
+    "catboost": "1.2.10"
+  },
+  "input_sha256": {
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\models\\original_research\\flood\\step_13_15_2_seed42\\reproducibility.json": "2861d23d99fdfb3d0c132498ad43418f84919181a2e5a3fe44ec69b03ca65a98",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\data\\original_research\\modelling\\step_12_3_seed42\\flood_modelling.csv": "cf8a2f21af27f2b01464e9bee9f7e810cf8bbe5f112fd1b3fba2c9e41e618194",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\data\\original_research\\modelling\\step_12_3_seed42\\flood_sample_metadata.csv": "75bc9aef273cd18adfb0ffc3db911767b217c9d4e1689d77ff95785c2a17ee6c",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\data\\processed\\DMC_Flood_Final.gpkg": "6214d1917a9c2c931c1b774ad019682542cce3878fa7ecc1537a559a18da8679",
+    "C:\\GIS_Work\\ratnapura_kegalle_DEM_filled.tif": "370598a23f7d308dcf926312b4d49a660757727223acaf24f023b8fab88b1f2f",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\data\\original_research\\processed\\asf_hand\\2021_v1\\step_13_13_3\\HAND_ASF_GLO30_2021_Aligned_30m.tif": "50acadc2a22deba41584d204b329697c08ab0a19aa287d5bb26064e7e8268fc3",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\data\\original_research\\processed\\esa_worldcover\\2021_v200\\step_13_11_3\\LULC_ESA_WorldCover_2021_Dominant_30m.tif": "9a98ffb8a376212b6795518f6f60508cf2a788b96c139cd1695b93ec69d964d8",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\data\\original_research\\processed\\asf_hand\\2021_v1\\step_13_13_3\\preprocessing_provenance.json": "f647e5cb8ccaed20e76972487826217480dda87e95122ff9711c10e4e7e8cf05",
+    "C:\\GIS_Work\\04_Terrain_Factors\\ratnapura_kegalle_slope_degrees.tif": "2fe558ba081f4f02ebca0dcca8ffc2abc9957047d2eab321ee70eca4d8cd2988",
+    "C:\\GIS_Work\\04_Terrain_Factors\\ratnapura_kegalle_aspect_degrees.tif": "c67c92e398741e94724dad7801fd2c2a08e8c0d264745e75ea505b2d6d58a00e",
+    "C:\\GIS_Work\\04_Terrain_Factors\\ratnapura_kegalle_TRI.tif": "0613c41eafe9b8fc6abe917b54cbb7c98476cb7fc700325bc049e3c25a7dff05",
+    "C:\\GIS_Work\\04_Terrain_Factors\\ratnapura_kegalle_profile_curvature_nodata_9999.tif": "4899f2815274e6f4d3ea4c18c148ac4b417a5c378468acdea8e730eff2c823e7",
+    "C:\\GIS_Work\\04_Terrain_Factors\\ratnapura_kegalle_tangential_curvature_nodata_9999.tif": "a4ea70f4824e46ffc1e5e5ac156208723244e5ee71df28cbae5baaa94ff1c52c",
+    "C:\\GIS_Work\\04_Terrain_Factors\\ratnapura_kegalle_flow_accumulation_ML_ready_30m.tif": "dd70c11b8f8dc3331e8b3b348f4c3aae827c2b4c96c51eead3d957adc6774909",
+    "C:\\GIS_Work\\04_Terrain_Factors\\ratnapura_kegalle_TWI_final_grid_30m.tif": "acad521577e217f39142b7c73f51ddfdc479eab7c603b3d7acfefce44ea637f0",
+    "C:\\GIS_Work\\03_Flood_Factors\\ratnapura_kegalle_distance_to_streams_final_grid_30m.tif": "0552e078c600cdabfe8e0fa8eef8dbe539d2f44f4572ba7e68802ae4b31c6b8b",
+    "C:\\GIS_Work\\03_Flood_Factors\\ratnapura_kegalle_drainage_density_final_grid_30m.tif": "fe3fe0ab741f101ef20717d6e0dc443a6fa792ac0f8568ae981cb8d57e868896",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\data\\processed\\Rainfall_2020_2024_Final_30m.tif": "1cb7edb00e56683967c6562507ac59e2fdca3f35d61a42fe496153a692c40983",
+    "C:\\GIS_Work\\dataset\\ratnapura_kegalle_boundary_utm.gpkg": "5817d6b89fad0e405f7c1b49f4deba7e43585713d1d98c629740281073cbb794",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\models\\original_research\\flood\\step_13_15_2_seed42\\flood_model.joblib": "b8fa7dd3c7762b6e388dc4e3120deec47a77477beef22ec94d16e10417a316a2",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\models\\original_research\\flood\\step_13_15_2_seed42\\outer_folds.csv": "ec94f54787291cb93d3263fd9d0fba3f8f11318eb146830024bc218c025e5571",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\models\\original_research\\flood\\step_13_15_2_seed42\\selected_spatial_cv_predictions.csv": "941d5b553116486828a2126c89193e2c906c4331cfc46ec141433dfd7305e610",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\models\\original_research\\flood\\step_13_15_2_seed42\\spatial_cv_fold_metrics.csv": "edabbacd6cdabf16ebc8159eb6bd27ee5ba69210bfce764ab113284fdd67e861",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\models\\original_research\\landslide\\step_14_2_seed42\\reproducibility.json": "42fa4f7c9e1b7491ee558b13d308ce72bc27e055b2abb73fa43ba1e1fbdaf33a",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\data\\original_research\\modelling\\step_12_3_seed42\\landslide_modelling.csv": "960f9c7131c2565129f0a615f20167984d6f885a6f2792e82c28dc8f76dedf2f",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\data\\original_research\\modelling\\step_12_3_seed42\\landslide_sample_metadata.csv": "baf8b819263b1519de3778a9d0a92888d57aef63d204e783ab3106b3e76691cd",
+    "C:\\Users\\shash\\OneDrive - Sri Lanka Institute of Information Technology\\Desktop\\Ditwah_FloodLandslide\\Sabaragamuwa_Landslide.shp": "6a0286f37c665432c0a74f1b24951a53890d7880790fd07a11c9d6bac019281e",
+    "C:\\Users\\shash\\OneDrive - Sri Lanka Institute of Information Technology\\Desktop\\Ditwah_FloodLandslide\\Sabaragamuwa_Landslide.dbf": "d66ebe12966e98d2521435c4453ecd59d50db7f9ef2245120ec26f0b6a9ef70f",
+    "C:\\Users\\shash\\OneDrive - Sri Lanka Institute of Information Technology\\Desktop\\Ditwah_FloodLandslide\\Sabaragamuwa_Landslide.shx": "0120fb9d63459b4a8bef69e5b9ce6dc7edd73867a995a05f98b84916fecfee19",
+    "C:\\Users\\shash\\OneDrive - Sri Lanka Institute of Information Technology\\Desktop\\Ditwah_FloodLandslide\\Sabaragamuwa_Landslide.prj": "f9f344bae498c5a85b6f7e9ceedb4e3dd7dfa47db560cb5147e990521319eba3",
+    "C:\\Users\\shash\\OneDrive - Sri Lanka Institute of Information Technology\\Desktop\\Ditwah_FloodLandslide\\Sabaragamuwa_Landslide.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+    "C:\\Users\\shash\\OneDrive - Sri Lanka Institute of Information Technology\\Desktop\\Ditwah_FloodLandslide\\Sabaragamuwa_Landslide.sbn": "7233d27005486d8d1b07c33cfacb1ea857248d20fb75b5ecd6618ffa49d4416c",
+    "C:\\Users\\shash\\OneDrive - Sri Lanka Institute of Information Technology\\Desktop\\Ditwah_FloodLandslide\\Sabaragamuwa_Landslide.sbx": "f4cc68da8bae9504066181a56996f4457fdc55e17806a7c57151a5e5db22805e",
+    "C:\\Users\\shash\\OneDrive - Sri Lanka Institute of Information Technology\\Desktop\\Ditwah_FloodLandslide\\Sabaragamuwa_Landslide.shp.xml": "b3bbbb8a53ab737c4e880155282b9f2d0a7858e3c299d7233baed97afc624c1f",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\data\\processed\\DMC_Landslide_79.gpkg": "38b65695b2aed27506d5bbab16fa4b091caf385bfdaac4502d8d1bce6fe294f0",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\data\\original_research\\presence\\step_11_8_seed42\\dmc_landslide_presence_n77.gpkg": "781c71bd62ded42a3f8fe2f184c9e9c3e9930a5e2a4d6f70e87c12d01d6cf108",
+    "C:\\Users\\shash\\Downloads\\gadm41_LKA.gpkg": "f28edd113503e6a7350520eca01ef460ef124abcdfb939cf44ff5d8454cfba07",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\models\\original_research\\landslide\\step_14_2_seed42\\landslide_model.joblib": "4d63ab8e197d4a9006d1ea815cd344caffd61e15b39d5df3520880dd8524ff7d",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\models\\original_research\\landslide\\step_14_2_seed42\\outer_folds.csv": "86b6335f55b6bcd42ce8f21903f6c98db66e9d4792925fd219e7395ca67e3b7b",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\models\\original_research\\landslide\\step_14_2_seed42\\selected_spatial_cv_predictions.csv": "1d9af2174b111e3453fbc041dd674cb5c65aa70d999ec1f32d6179d520379656",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\models\\original_research\\landslide\\step_14_2_seed42\\spatial_cv_fold_metrics.csv": "93bf2b71e779a5eee880551963d3594ab3194566bbe402afbbe22c049436ac16",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\data\\original_research\\raw\\asf_hand\\2021_v1\\Copernicus_DSM_COG_10_N06_00_E080_00_HAND.tif": "b6fb614136558f9eec2594c2f60376c705ee0c3ccab10a9e787a946bbbb6c474",
+    "C:\\GIS_Work\\Multi_Hazard_Susceptibility\\data\\original_research\\raw\\asf_hand\\2021_v1\\Copernicus_DSM_COG_10_N07_00_E080_00_HAND.tif": "c30ccc89ed77329c8ccd1300a3635688a952095cff94b6deb95352b3ab1f3260",
+    "C:\\GIS_Work\\ratnapura_kegalle_stream_lines_5000.gpkg": "e2321f8edb32b42a24dc828311d0117566749654253535ed11ff676f29c547ce"
   },
   "grid": {
     "crs": "EPSG:32644",
