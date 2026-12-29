@@ -135,8 +135,7 @@ function Workspace({data,mode,policy}:{data:Result;mode:Mode;policy:string}){
   </>
 }
 
-export default function Screening(){
-  const [mode,change]=useState<Mode>('province')
+export default function Screening({mode}:{mode:Mode}){
   const [policy,switchPolicy]=useState('guarded')
   const [version,refresh]=useState(0)
   const key=mode+'?policy='+policy+'&run='+version
@@ -153,7 +152,6 @@ export default function Screening(){
   },[key])
   return <div className="screening">
     <div className="bar">
-      <div className="switch">{(['province','simulation'] as const).map(m=><button key={m} aria-pressed={mode===m} onClick={()=>change(m)}>{m==='province'?'Province':'Repair simulation'}</button>)}</div>
       <select value={policy} aria-label="Screening policy" onChange={e=>switchPolicy(e.target.value)}>
         <option value="guarded">Guarded · 30 m / 60°</option><option value="original">Original · 20 m / 45°</option>
       </select>

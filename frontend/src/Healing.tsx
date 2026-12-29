@@ -22,6 +22,15 @@ function Results({run}:{run:Run}){
   const file=base+run.scope+'/'+(fixture&&!after?'input':'network')
   return <>
     <p className="notice">{fixture?'Synthetic test · Known layouts only. Scores do not measure provincial accuracy.':'Experimental V2 · '+run.source+' · Not validated for operational routing.'} {run.through_healing_s.toFixed(2)} s through healing · {run.through_export_s.toFixed(2)} s including export</p>
+    <details className="comparison">
+      <summary>Network metrics · Before and after</summary>
+      <table>
+        <thead><tr><th>Metric</th><th>Before</th><th>After</th></tr></thead>
+        <tbody>{(Object.keys(run.before) as (keyof Stats)[]).map(key=>
+          <tr key={key}><td>{{nodes:'Nodes',edges:'Directed edges',weak:'Weak components',strong:'Strong components',dangling:'Endpoints',sinks:'Sink nodes'}[key]}</td>
+            <td>{run.before[key].toLocaleString()}</td><td>{run.after[key].toLocaleString()}</td></tr>)}</tbody>
+      </table>
+    </details>
     <section className="figures">{Object.entries({'Nodes':display.nodes,'Directed edges':display.edges,'Weak components':display.weak,'Endpoints':display.dangling,'Applied repairs':after?fixes:0}).map(([k,v])=><div key={k}><small>{k}</small><strong>{v.toLocaleString()}</strong></div>)}</section>
     <div className="bench"><aside className="queue">
       <h2>Decisions <small>{list.length} shown</small></h2>
@@ -61,12 +70,11 @@ function Results({run}:{run:Run}){
       {Object.entries(run.topo).map(([name,scores])=><div key={name}>{Object.entries(scores).map(([stage,s])=><p key={stage}>{name} / {stage} · Precision {pc(s.precision)} · Recall {pc(s.recall)} · F1 {pc(s.f1)}</p>)}</div>)}
     </div>
     <footer><div><b>{fixture?'Synthetic':'V2 experimental'} · {fixture&&!after?'before':'after'} graph</b>
-    <small>{display.strong} strong components · {display.sinks} sink nodes in the selected view</small></div>
+    <small>{display.strong} strong components · {display.sinks} sink nodes in the {after?'after':'before'} view</small></div>
     <a download href={file+'.graphml'}>GraphML</a><a download href={file+'.geojson'}>GeoJSON</a><a download href={base+run.scope+'/ends.json'}>Endpoints</a></footer>
   </>
 }
-export default function Healing(){
- const [scope,setScope]=useState('province')
+export default function Healing({scope}:{scope:string}){
  const [reply,set]=useState<{key:string;run?:Run;error?:string}>()
  useEffect(()=>{
    const c=new AbortController()
@@ -78,7 +86,6 @@ export default function Healing(){
    return ()=>c.abort()
  },[scope])
  return <div className="screening">
-   <div className="bar"><div className="switch">{['province','Kegalle','Ratnapura','fixture'].map(k=><button key={k} aria-pressed={k===scope} onClick={()=>setScope(k)}>{k==='fixture'?'Synthetic test':k==='province'?'Province':k}</button>)}</div></div>
    {reply?.key!==scope?<p role="status">Loading results…</p>:reply.run?<Results key={scope} run={reply.run}/>:<p role="alert">{reply.error}</p>}
  </div>
 }

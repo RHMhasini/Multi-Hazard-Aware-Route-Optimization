@@ -1,3 +1,4 @@
+import ResearchResults from './ResearchResults'
 import { useEffect, useRef, useState } from 'react'
 import L from 'leaflet'
 import type { FeatureCollection } from 'geojson'
@@ -184,6 +185,7 @@ function District({scope,change}:{scope:string,change:(v:string)=>void}){
       </section>
       <section><h3>Layers</h3>{layers.map((label,i)=><label key={label}>{check(i)}{i===3&&<i style={{background:amber}}/>}{label}</label>)}</section>
       <section><h3>Road types</h3>{classes.map(([label,color],i)=><label key={label}>{check(i+4)}<i style={{background:color}}/>{label}<small>{graph&&fmt(graph.counts[i])}</small></label>)}</section>
+      <ResearchResults scope={scope}/>
       <footer>{graph?fmt(graph.data.edges.length)+' segments · Zoom '+zoom.toFixed(1):'V2 road network'}</footer>
     </aside>
     {graph?<CanvasMap graph={graph} visible={visible} selected={selected} select={select} onZoom={setZoom}/>:<div className="rn-status" role="status">{error||'Loading road network…'}</div>}
