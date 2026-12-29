@@ -26,6 +26,7 @@ import uvicorn
 from backend import artifact_paths as artifacts
 from backend import main, hazard_map as maps, road_assessment as live, road_network as roads
 from backend import research_evidence as evidence
+from backend.road_categories import interpret
 
 NETWORK = "/roads/network/"
 ASSESS = "/roads/assess"
@@ -275,6 +276,10 @@ class PublishedAPI(unittest.TestCase):
                     self.assertEqual(result["road"]["properties"][field], row[field])
                 self.assertTrue(result["comparison"]["matches"])
                 actual = result["live_assessment"]
+                for field, value in interpret(row).items():
+                    self.assertEqual(actual[field], value)
+                    self.assertEqual(result["published_assessment"][field], value)
+                    self.assertEqual(detail["published_assessment"][field], value)
                 for key in roads.ASSESSMENT_FIELDS:
                     self.assertEqual(detail["published_assessment"][key], row[key])
                     self.assertEqual(result["published_assessment"][key], row[key])
@@ -335,6 +340,8 @@ class PublishedAPI(unittest.TestCase):
         for status in main.COVERAGE:
             example = self.request("/roads/example?coverage_status=" + status)
             self.assertEqual(status, example["coverage_status"])
+            for field, value in interpret(example).items():
+                self.assertEqual(example[field], value)
             for key in main.SCORE_FIELDS:
                 self.assertEqual(example[key] is None, status == "unknown")
         near = NETWORK + "nearby?lon=80.2116326&lat=7.2420527&radius_m=150"

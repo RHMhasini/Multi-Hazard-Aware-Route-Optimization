@@ -4,6 +4,23 @@
 
 This is a handoff specification for the verified local release. It does not define a route-cost function or certify end-to-end integration. [Verification results](STEP_17_4_5_4_integration_readiness.md)
 
+## Component 01 release 1.1 for Member 3
+
+Use `outputs/road_hazard/c01_1_1_component02_v1/component03_road_susceptibility_c01_1_1.csv` for the enhanced handoff. The matching GeoPackage is `road_susceptibility_c01_1_1.gpkg`, layer `road_hazard_v1`. Check [the manifest](../outputs/road_hazard/c01_1_1_component02_v1/reproducibility.json) against the release hash in [artifact setup](ARTIFACT_SETUP.md#component-01-road-delivery-11) before checking its two payload digests.
+
+The CSV keeps all 599,077 directed rows in order. Columns 1-16 retain their original names, order and values. Preserve string identifiers. Join on `(dataset_version, road_id)` with version `v1` and validate the directed endpoints, segment and edge key. Require one match per directed road. Consumers with a strict 16-column header should keep using the original CSV or explicitly select the first 16 columns after verifying the enhanced header. The V1 join example below checks the original delivery.
+
+| Column | Text field | Values and interpretation |
+|---|---|---|
+| 17 | `dominant_hazard` | `flood` or `landslide` for the greater unrounded score, `tie` for exact equality, `unknown` for missing evidence |
+| 18 | `high_susceptibility_hazards` | `both`, `flood`, `landslide`, `neither` or `unknown` |
+
+Apply the lower bound of each individual raster's High class to that hazard's existing edge maximum. Flood qualifies at or above 0.564453125 and landslide at or above 0.5. Notebook 07 assigns equality to the higher class. These are separate comparisons. A flood score of 0.53 and a landslide score of 0.51 give `flood` and `landslide`, respectively. Use unrounded scores and keep the original combined maximum.
+
+Unknown coverage or either missing score makes both labels `unknown`. Preserve null scores. For partial coverage, interpret only the valid portion. The two maxima can occur on different portions of the road. `both` gives no evidence of simultaneous events. Dominance describes model scores only. Neither label quantifies physical severity, calibrated event probability or travel safety.
+
+The same fields appear in `GET /roads/example`, detail feature `properties.published_assessment`, and both assessment objects in `POST /roads/assess`. The summary retains the original `integration_fields` and adds `enhanced_publication` with the extended schema, thresholds and counts when installed. Member 3 application acceptance remains unverified.
+
 ## Integration status
 
 Standalone Component 01 checks used the approved Component 02 V1 GeoJSON and verified the 16-field directed handoff below. Component 03 acceptance is still pending. Its locally cached routing branch describes raster and polygon inputs. Confirm the directed CSV join and treatment of partial and unknown coverage with that team before testing the combined application. No end-to-end group run has been verified.
@@ -207,7 +224,7 @@ All paths below use the same API base. Query coordinates must be finite WGS84 de
 
 Both search endpoints return a GeoJSON FeatureCollection with features, status, returned_count, dataset_version and geopackage_sha256. Each feature exposes road_id, segment_id, source, target, edge_key, dataset_version, name and highway. The index candidate ceiling is 6,000. An empty ok result differs from zoom_in or narrow_search. Reduce the viewport or radius and retry those signals. Search is for selection, not network export.
 
-The assessment objects contain the nine CSV fields from length_projected_m through combined_score. The published object also includes source = published_notebook_08, distinct from the starting node in road.properties.source. The returned road feature carries the geodesic length. Diagnostics include unique_in_grid_cells, unique_valid_cells, unique_masked_cells, clipped_line_parts, native_resolution_m and grid_boundary_ownership. Compare using matches, lengths_match, fraction_matches, scores_match_exactly, coverage_matches, length_tolerance_m, fraction_tolerance and live_minus_published. Investigate a false comparison before using the result. Provenance includes method, scoring_crs, road_manifest_sha256, road_geopackage_sha256, susceptibility_bundle and rasters. Timing includes calculation and request in ms.
+The assessment objects retain the nine CSV fields from length_projected_m through combined_score and append dominant_hazard and high_susceptibility_hazards. The published object also includes source = published_notebook_08, distinct from the starting node in road.properties.source. The returned road feature carries the geodesic length. Diagnostics include unique_in_grid_cells, unique_valid_cells, unique_masked_cells, clipped_line_parts, native_resolution_m and grid_boundary_ownership. Compare using matches, lengths_match, fraction_matches, scores_match_exactly, coverage_matches, length_tolerance_m, fraction_tolerance and live_minus_published. Investigate a false comparison before using the result. Provenance includes method, scoring_crs, road_manifest_sha256, road_geopackage_sha256, susceptibility_bundle and rasters. Timing includes calculation and request in ms.
 
 **Errors.** Missing directed IDs return 404. Invalid fields, missing version or unsupported POST version return 422. Unavailable or inconsistent publications can return 503. The JSON detail can be text or a list of validation errors. Handle transport errors separately. Never turn a failed request into a zero score. Discard stale responses after a selection or version change.
 

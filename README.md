@@ -28,6 +28,8 @@ Pooled out-of-fold metrics combine all held-out rows before scoring. The [resear
 
 ### Directed road coverage
 
+[Component 01 release 1.1](docs/COMPONENT_01_INTEGRATION_GUIDE.md#component-01-release-11-for-member-3) adds the dominant hazard and the hazards reaching their individual High thresholds to road assessments and a separate 18-column handoff. The Component 02 network remains V1. See [deployment and hashes](docs/ARTIFACT_SETUP.md#component-01-road-delivery-11) for the optional delivery files.
+
 | V1 coverage | Edges | Meaning |
 |---|---:|---|
 | Full | 594,559 | Valid coverage along the edge within numerical tolerance |

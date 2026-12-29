@@ -76,6 +76,20 @@ The runtime table also lists source evidence. Keep those paths source-relative.
 | `outputs/original_research/susceptibility/step_15_final_seed42/multi_hazard_continuous.tif` | I | 17880991 | `35eabc8ce613122347b4faa5913f041a6eae051ba5c20f3e06fe41246f916855` |
 | `outputs/original_research/susceptibility/step_15_final_seed42/reproducibility.json` | M | 14078 | `b4d6d3ce696ab0a7b882aa23eb427d7618271320d814b57fc0a762fa3602472d` |
 
+## Component 01 road delivery 1.1
+
+Provision all three delivery files under `outputs/road_hazard/c01_1_1_component02_v1/` in the selected artifact root. See [Member 3 field definitions](COMPONENT_01_INTEGRATION_GUIDE.md#component-01-release-11-for-member-3). The batch delivery is separate from the 19 original V1 files.
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| `component03_road_susceptibility_c01_1_1.csv` | 163342185 | `5c758177e8ff37c5595b9a6925bea7911f7ef99fae7054fff216c1547daa97c7` |
+| `road_susceptibility_c01_1_1.gpkg` | 399667200 | `8413ab6f7e7ffb4e15671fccad3341cc646197ed80d7ec7fee3ab27f4ccfd242` |
+| `reproducibility.json` | 3926 | `f1733d88599d7b3688f91fe69117cdb479324b51485641992805bc4fd8fc3caf` |
+
+The API verifies the manifest against a source pin with LF line endings, then checks both payloads during road summary and readiness validation. Keep the complete directory stable. A partial or damaged installation fails those checks. A deployment started without this directory still derives the two API fields directly from verified original scores. Its summary reports a null enhanced publication. Require the reported release `1.1` before batch handoff.
+
+The [publisher](../backend/publish_roads.py) reads the approved V1 source files via the same environment settings. For an authorized rebuild only, run `python -B -m backend.publish_roads <new-output-root>` with a separate empty destination. It copies the GeoPackage and appends attributes, then extends each original CSV line. It refuses an existing destination. Recheck all identities before distributing any new build. A fresh timestamp changes the manifest identity. Keep the authenticated release intact.
+
 ## Research, comparison and handoff inputs
 
 These files complete the local research record. The selected prediction tables and charts support independent evaluation review. The other two public previews are preserved products. Neither optional display assets nor the source GIS project should be confused with files needed for a readiness response.
