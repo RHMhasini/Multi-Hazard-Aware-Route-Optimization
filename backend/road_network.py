@@ -4,6 +4,7 @@ from contextlib import closing, contextmanager
 from functools import lru_cache
 from backend.artifact_hash import checksum
 from backend import artifact_paths as artifacts
+from backend.road_categories import interpret
 from threading import RLock
 from typing import Annotated
 import json
@@ -258,4 +259,4 @@ def road_detail(road_id: Annotated[str, Query(min_length=1, max_length=160)]):
                 and math.isfinite(row["length_geodesic_m"]), "Invalid published road lengths.")
         return feature(row, decode_geometry(row["geom"]), length_geodesic_m=row["length_geodesic_m"],
                        geopackage_sha256=meta["geopackage_sha256"],
-                       published_assessment={"source": meta["assessment_source"], **published})
+                       published_assessment={"source": meta["assessment_source"], **published, **interpret(published)})

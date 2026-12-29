@@ -4,6 +4,7 @@ from contextlib import ExitStack
 from functools import lru_cache
 from hashlib import sha256
 from backend import artifact_paths as artifacts
+from backend.road_categories import interpret
 from threading import Event, Lock
 import asyncio
 from time import perf_counter
@@ -223,9 +224,9 @@ def assess_edge(request, disconnected):
                 "The published road reference contains non-finite fields.")
         return {
             "road": roads.feature(original, geometry, length_geodesic_m=original["length_geodesic_m"]),
-            "live_assessment": live,
+            "live_assessment": {**live, **interpret(live)},
             "intersection_diagnostics": diagnostics,
-            "published_assessment": {"source": "published_notebook_08", **published},
+            "published_assessment": {"source": "published_notebook_08", **published, **interpret(published)},
             "comparison": compare(live, published),
             "provenance": {"method": "notebook_08_native_grid_traversal", "scoring_crs": "EPSG:32644",
                            "road_manifest_sha256": manifest_hash,

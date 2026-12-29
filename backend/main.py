@@ -1,6 +1,8 @@
 from io import BytesIO
 from functools import lru_cache
 from backend import artifact_paths as artifacts
+from backend.road_categories import interpret
+from backend.road_release import delivery
 from typing import Literal
 import json
 import logging
@@ -314,6 +316,7 @@ def read_road_bundle(signatures):
                 for name in SCORE_FIELDS:
                     if pd.isna(example[name]):
                         example[name] = None
+                example.update(interpret(example))
                 examples[kind] = example
 
     total_edges = len(road_ids)
@@ -345,7 +348,9 @@ def read_road_bundle(signatures):
 
 
 def road_bundle():
-    return read_road_bundle(road_files())
+    summary, examples = read_road_bundle(road_files())
+    release = delivery(ROAD_FIELDS)
+    return {**summary, "enhanced_publication": release}, examples
 
 
 @app.get("/roads/summary")
