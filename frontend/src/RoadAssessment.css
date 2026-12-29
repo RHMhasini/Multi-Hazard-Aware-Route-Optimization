@@ -1,4 +1,4 @@
-﻿.road-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(310px, 370px); gap: 16px; align-items: start; }
+.road-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(310px, 370px); gap: 16px; align-items: start; }
 .road-map-column, .road-panel { min-width: 0; }
 .road-map-card, .road-panel { padding: 14px; }
 .road-map-card .muted { margin-top: 8px; }
@@ -62,3 +62,12 @@
   .road-scores { grid-template-columns: minmax(0, 1fr); }
   .road-coordinate-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.road-interpretation {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.road-interpretation p { margin: 0; padding: 10px 12px; border-left: 3px solid #127c71; background: #f1f7fa; }
+.road-interpretation strong { display: block; font-size: 1.1rem; }

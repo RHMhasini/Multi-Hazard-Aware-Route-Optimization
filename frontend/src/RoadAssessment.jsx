@@ -7,6 +7,14 @@ import { studyView } from "./studyView.js";
 
 const NETWORK = "/roads/network";
 const HAZARDS = { flood: "Flood", landslide: "Landslide", multi_hazard: "Combined" };
+const CATEGORIES = [
+  ["dominant_hazard", "Dominant hazard"],
+  ["high_susceptibility_hazards", "High susceptibility hazards"],
+];
+const LABELS = {
+  flood: "Flood", landslide: "Landslide", both: "Flood and Landslide",
+  tie: "Tie", neither: "Neither", unknown: "Unknown",
+};
 const SCORE_FIELDS = { flood_score: "Flood", landslide_score: "Landslide", combined_score: "Combined" };
 const LENGTH_FIELDS = {
   length_projected_m: "Projected length",
@@ -263,6 +271,16 @@ function AssessmentResult({ data }) {
         <span>Relative score on a 0&ndash;1 scale</span>
       </article>)}
     </div>
+    <div className="road-interpretation">
+      {CATEGORIES.map(([key, label]) => (
+        <p key={key}>{label}: <strong>{LABELS[live[key]] ?? "Unavailable"}</strong></p>
+      ))}
+    </div>
+    {live.coverage_status !== "unknown" && <p className="muted">
+      Dominance compares unrounded scores. High susceptibility starts at 0.564453125 for flood
+      and 0.5 for landslide. The two maxima may occur on different parts of the road.
+      {live.high_susceptibility_hazards === "both" && " This does not imply simultaneous events."}
+    </p>}
     <p><strong>{number(100 * live.valid_length_fraction, 2)}% valid length</strong></p>
     <div className="road-coverage-bar" aria-hidden="true">
       {components.map(([key]) => <span key={key} className={key}
@@ -272,7 +290,7 @@ function AssessmentResult({ data }) {
       {Object.entries(LENGTH_FIELDS).map(([key, label]) =>
         <div key={key}><dt>{label}</dt><dd>{number(live[key], 3)} m</dd></div>)}
     </dl>
-    {live.coverage_status === "partial" && <p>Scores describe the valid assessed portion of this edge.</p>}
+    {live.coverage_status === "partial" && <p>Scores and hazard labels describe only the valid assessed portion of this edge.</p>}
     {live.coverage_status === "unknown" && <p>No valid susceptibility score is available for this edge.</p>}
     <p>{diag.unique_in_grid_cells} intersected grid cells · {diag.unique_valid_cells} valid · {diag.unique_masked_cells} masked · {diag.clipped_line_parts} in-study line parts</p>
     <details className="road-validation">
@@ -288,6 +306,10 @@ function AssessmentResult({ data }) {
           <tr key={key}><th scope="row">{label}</th><td>{number(live[key])}</td><td>{number(published?.[key])}</td></tr>)}
         {Object.entries(LENGTH_FIELDS).map(([key, label]) =>
           <tr key={key}><th scope="row">{label} (m)</th><td>{number(live[key], 3)}</td><td>{number(published?.[key], 3)}</td></tr>)}
+        {CATEGORIES.map(([key, label]) => (
+          <tr key={key}><th scope="row">{label}</th><td>{LABELS[live[key]] ?? "Unavailable"}</td>
+            <td>{LABELS[published?.[key]] ?? "Unavailable"}</td></tr>
+        ))}
         <tr><th scope="row">Coverage</th><td>{live.coverage_status}</td><td>{published?.coverage_status ?? "Unavailable"}</td></tr>
         <tr><th scope="row">Valid length</th><td>{number(live.valid_length_fraction * 100, 2)}%</td>
           <td>{published?.valid_length_fraction == null ? "Unavailable" : number(published.valid_length_fraction * 100, 2) + "%"}</td></tr>
