@@ -1,0 +1,41 @@
+﻿/* Hazard exploration layout, controls and local Leaflet map. */
+.hazard-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 310px); gap: 16px; align-items: start; }
+.hazard-display { min-width: 0; }
+.hazard-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px; margin-bottom: 12px; }
+.hazard-controls fieldset { display: flex; flex-wrap: wrap; gap: 6px 12px; min-width: 0; padding: 5px 10px 8px; margin: 0; border: 1px solid var(--line); border-radius: 8px; }
+.hazard-controls legend { font-weight: 650; font-size: .83rem; }
+.hazard-controls label, .hazard-legend, .hazard-assessment label { font-size: .88rem; }
+.hazard-controls input { accent-color: var(--teal); }
+.hazard-opacity { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; }
+.hazard-opacity input { grid-column: 1 / -1; width: 100%; }
+.hazard-map-card { padding: 12px; }
+.hazard-map-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 9px; }
+.hazard-map-heading h3 { font-size: 1.04rem; }
+.hazard-map-canvas { height: clamp(360px, 61vh, 680px); border: 1px solid var(--line); border-radius: 8px; background: #edf6fa; }
+.hazard-map-unavailable { min-height: 250px; }
+.hazard-legend { margin: 10px 0 1px; }
+.hazard-ramp { height: 10px; border-radius: 4px; margin-top: 6px; background: linear-gradient(to right, #440154, #3b528b, #21918c, #5ec962, #fde725); }
+.hazard-ticks, .hazard-keys { display: flex; justify-content: space-between; gap: 5px; color: var(--subtle); font-size: .77rem; }
+.hazard-keys { flex-wrap: wrap; margin-top: 7px; }
+.hazard-keys span { display: inline-flex; align-items: center; gap: 5px; }
+.hazard-keys i { display: inline-block; width: 12px; height: 10px; border: 1px solid #8a9da4; }
+.hazard-unknown { background: #d5d5d5; }
+.hazard-outside { background: #edf6fa; }
+.hazard-assessment { padding: 17px; }
+.hazard-assessment h3 { font-size: 1.12rem; }
+.hazard-assessment form { display: grid; gap: 9px; margin-top: 13px; }
+.hazard-assessment label { display: grid; gap: 3px; }
+.hazard-assessment input { width: 100%; border: 1px solid #b8cad2; border-radius: 6px; padding: 7px 8px; font: inherit; }
+.hazard-assessment p { overflow-wrap: anywhere; }
+.hazard-assessment .muted { font-size: .8rem; }
+.hazard-result { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 11px; }
+.hazard-result dl { margin: 8px 0; }
+.hazard-result dl div { display: flex; justify-content: space-between; gap: 5px; padding: 4px 0; }
+.hazard-result dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+@media (max-width: 980px) {
+  .hazard-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .hazard-map-canvas { height: 390px; }
+}
+.susceptibility-tiles .leaflet-tile { image-rendering: crisp-edges; image-rendering: pixelated; }

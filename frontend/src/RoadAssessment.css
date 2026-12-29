@@ -1,0 +1,64 @@
+﻿.road-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(310px, 370px); gap: 16px; align-items: start; }
+.road-map-column, .road-panel { min-width: 0; }
+.road-map-card, .road-panel { padding: 14px; }
+.road-map-card .muted { margin-top: 8px; }
+.road-overlay { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.road-overlay select, .road-panel input { border: 1px solid #b8cad2; border-radius: 6px; padding: 7px 8px; font: inherit; color: inherit; }
+.road-panel input { width: 100%; }
+.road-panel label { display: grid; gap: 3px; font-size: .88rem; }
+.road-id-form, .road-coordinates { display: grid; gap: 8px; margin: 12px 0; }
+.road-panel form .button { justify-self: start; }
+.road-coordinate-fields { display: grid; gap: 7px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 76px; }
+.road-candidates { list-style: none; padding: 0; margin: 8px 0; max-height: 260px; overflow: auto; }
+.road-candidates li + li { margin-top: 5px; }
+.road-candidates button { display: grid; width: 100%; gap: 2px; text-align: left; overflow-wrap: anywhere; }
+.road-candidates span { font-size: .77rem; }
+.road-selected, .road-result { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 11px; }
+.road-panel dl { margin: 7px 0; }
+.road-panel dl div { display: flex; justify-content: space-between; gap: 8px; }
+.road-panel dd { margin: 0; text-align: right; overflow-wrap: anywhere; min-width: 0; }
+.road-coverage-bar { height: 12px; display: flex; overflow: hidden; border-radius: 5px; }
+.road-coverage-bar span { flex-basis: 0; }
+.road-coverage-bar .valid_in_study_m { background: #127c71; }
+.road-coverage-bar .unknown_in_study_m { background: #8b9297; }
+.road-coverage-bar .outside_study_m { background: #b9d6e5; }
+.road-result dl dt { display: flex; align-items: center; gap: 6px; }
+.road-result dl dt::before { content: ""; width: 9px; height: 9px; border-radius: 2px; }
+.road-result dl div:nth-child(2) dt::before { background: #127c71; }
+.road-result dl div:nth-child(3) dt::before { background: #8b9297; }
+.road-result dl div:nth-child(4) dt::before { background: #b9d6e5; }
+.road-comparison { width: 100%; border-collapse: collapse; font-size: .85rem; text-align: left; }
+.road-comparison :is(th, td) { padding: 5px 2px; border-bottom: 1px solid var(--line); }
+.road-technical { margin: 10px 0; font-size: .82rem; }
+.road-technical summary { cursor: pointer; font-weight: 650; }
+.road-technical dl div { display: block; }
+.road-technical dd { text-align: left; }
+@media (max-width: 980px) {
+  .road-layout { grid-template-columns: minmax(0, 1fr); }
+}
+.research-app .road-candidates .button { display: grid; justify-items: start; grid-template-columns: minmax(0, 1fr); align-items: start; padding: 9px 11px; }
+.road-candidates span { white-space: normal; }
+.road-results-panel { grid-column: 1 / -1; padding: clamp(14px, 3vw, 26px); min-width: 0; }
+.road-results-panel .road-result { border: 0; padding: 0; margin: 0; }
+.road-results-panel dl div { display: flex; gap: 12px; justify-content: space-between; }
+.road-results-panel dd { margin: 0; overflow-wrap: anywhere; min-width: 0; }
+.road-results-panel .road-technical dl div { display: block; margin-bottom: 8px; }
+.road-scores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+.road-scores article { display: grid; gap: 4px; background: #f1f7fa; padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+.road-scores strong { font-size: clamp(1.2rem, 2.5vw, 1.8rem); font-variant-numeric: tabular-nums; }
+.road-scores span { font-size: .8rem; }
+.road-scores meter { width: 100%; accent-color: #127c71; }
+.road-arrow-icon span { position: absolute; inset: 3px; display: block; background: #fa650a; clip-path: polygon(0 0,100% 50%,0 100%,25% 50%); }
+.road-arrow-icon { filter: drop-shadow(0 1px 1px #3a2114); }
+.road-validation { margin: 14px 0; }
+.road-validation summary { font-weight: 650; cursor: pointer; }
+.road-comparison { table-layout: fixed; }
+.road-comparison :is(th,td) { overflow-wrap: anywhere; }
+.road-copy { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; max-width: 100%; }
+.road-copy code { overflow-wrap: anywhere; min-width: 0; }
+.research-app .road-copy .button { min-height: 32px; padding: 4px 8px; }
+.road-panel :is(input, .button), .road-overlay select { min-height: 40px; }
+@media (max-width: 540px) {
+  .road-scores { grid-template-columns: minmax(0, 1fr); }
+  .road-coordinate-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
