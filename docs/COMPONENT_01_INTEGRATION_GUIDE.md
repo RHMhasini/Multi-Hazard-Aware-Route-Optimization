@@ -10,7 +10,7 @@ Standalone Component 01 checks used the approved Component 02 V1 GeoJSON and ver
 
 The 28 December 2026 review used locally cached branch references that may differ from the latest remote state. Git found no common ancestor between the Component 01 branch and the cached Component 02 road-network branch. Their root README, exclusions, Python requirements and several frontend files differ, including the package manifest, lockfile and styles. Confirm ancestry and agree on shared file ownership before integration. These overlaps are coordination risks. No merge was attempted and no conflicts were confirmed.
 
-For the standalone backend, some readiness checks resolve absolute paths recorded in the publication chain. Identical bytes at relocated paths can fail these checks. Follow the [artifact setup guide](ARTIFACT_SETUP.md) and preserve published manifests unchanged.
+For the standalone API, configure [V1 deployment paths](ARTIFACT_SETUP.md#portable-v1-deployment) before startup. The authenticated local files must belong to the same release. Historical producer paths remain provenance. Consumers continue to join the original 16 fields by directed V1 identity.
 
 ## Ownership
 
@@ -22,7 +22,7 @@ For the standalone backend, some readiness checks resolve absolute paths recorde
 
 ## Release files
 
-All paths are relative to `C:\GIS_Work\Multi_Hazard_Susceptibility` unless absolute. Use the exact version token `v1`. The source is `data/component2/c2_sabaragamuwa_roads_v1.geojson`. All three output files are directly under `outputs/original_research/road_hazard_assessment/component02_v1/`.
+The research input is `data/component2/c2_sabaragamuwa_roads_v1.geojson` under the research source root. Use the exact version token `v1`. All three published road files are under `outputs/original_research/road_hazard_assessment/component02_v1/` relative to the selected artifact root.
 
 | File | Bytes | SHA-256 |
 |---|---:|---|
@@ -260,7 +260,7 @@ print(get("/roads/network/bbox", west=80.2086326, east=80.2146326,
 
 ## Provenance chain
 
-Notebook 08 records the GeoJSON, boundary, Notebook 07 manifest and three continuous rasters in input_sha256. The boundary is `C:/GIS_Work/dataset/ratnapura_kegalle_boundary_utm.gpkg`. Map inputs are in `outputs/original_research/susceptibility/step_15_final_seed42/`. Use continuous rasters for assessment. The classified images and preview tiles are for presentation.
+Notebook 08 records the source GeoJSON, projected study boundary, Notebook 07 manifest and three continuous rasters in `input_sha256`. Keep the boundary identity when changing its location. Map inputs are in `outputs/original_research/susceptibility/step_15_final_seed42/`. Use continuous rasters for assessment. The classified images and preview tiles are for presentation.
 
 | Input | SHA-256 |
 |---|---|

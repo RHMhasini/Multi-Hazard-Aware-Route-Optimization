@@ -79,6 +79,8 @@ Pop-Location
 
 The 21 pinned packages cover application, modelling and scientific dependencies, including SciPy, IPython and IPykernel. In VS Code, select the project virtual environment (`.venv`) as the notebook kernel. Supply external GIS inputs and published artifacts separately. Installation on a clean machine has not been independently verified.
 
+The API reads the approved V1 artifacts from the source tree by default. To run a separate deployment, set `$env:C01_ARTIFACT_ROOT = 'D:\C01 Release\artifacts'` in the API terminal before startup. Place the approved boundary under its `dataset` directory or set `C01_STUDY_BOUNDARY` to its absolute path. Restart after changes. See [artifact setup](docs/ARTIFACT_SETUP.md) for the default sibling boundary, trust checks and relocation test.
+
 Restore and verify the [runtime files and boundary](docs/ARTIFACT_SETUP.md) before startup. Leave saved notebook outputs intact. No notebook execution is required to serve the publication.
 
 **Terminal 1** — start the API from the root.

@@ -17,9 +17,33 @@ Git status codes describe the audited workspace before documentation changes. **
 
 Start with the complete [backend](../backend/) and [frontend](../frontend/) source, including the deployed kernel, catalogue, package lock, public assets and [Python requirements](../requirements.txt). The API reads published model metadata and estimators, all six raster files for validation, the versioned road bundle and the eight saved notebooks. The browser uses the combined static preview on Home. Interactive requests use continuous raster values and the published network GeoPackage. The source GeoJSON is essential for reproducing the V1 delivery but is not queried for each road.
 
-**External boundary** — relative to the repository root, `../dataset/ratnapura_kegalle_boundary_utm.gpkg` must be a valid EPSG:32644 polygon dataset. It is outside Git, 192,512 bytes, SHA-256 `5817d6b89fad0e405f7c1b49f4deba7e43585713d1d98c629740281073cbb794`.
+**Default boundary with both variables absent** - use the EPSG:32644 polygon file at `../dataset/ratnapura_kegalle_boundary_utm.gpkg` relative to the source root. Its size is 192,512 bytes and its SHA-256 is `5817d6b89fad0e405f7c1b49f4deba7e43585713d1d98c629740281073cbb794`.
 
-**Path compatibility matters.** Some publication records contain absolute input paths. The backend resolves recorded keys and compares them with current paths for the metrics, boundary and raster chain. A relocated tree can fail even when file contents match. Use the approved deployment layout or obtain a separately validated relocation plan. Never edit paths, hashes or metadata inside the verified publication to force a pass.
+### Portable V1 deployment
+
+Use the trusted [source inventory](../backend/v1_artifact_inventory.json) to provision 19 files (571,843,320 bytes). Keep the exact hierarchy for four flood files, four landslide files, seven map files and three road files. The nineteenth file is the boundary. The catalogue and eight saved notebooks stay with the application source. The full research inputs and original network GeoJSON are separate from these operational files.
+
+| Process setting | Behavior |
+|---|---|
+| Neither variable set | Resolve `models/` and `outputs/` from the source root and `dataset/` from its parent. |
+| `C01_ARTIFACT_ROOT` set | Resolve all three directories under that absolute local root. |
+| `C01_STUDY_BOUNDARY` set | Use this absolute file for the boundary with either root choice. |
+
+In a new PowerShell terminal at the source root, substitute the local deployment path and use the approved Python environment.
+
+```powershell
+$env:C01_ARTIFACT_ROOT = 'D:\C01 Release\artifacts'
+# Optional separate boundary
+# $env:C01_STUDY_BOUNDARY = 'D:\Study Area\ratnapura_kegalle_boundary_utm.gpkg'
+python -B -m unittest discover -s backend/tests -v
+python -B -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+The API reads process settings once. Restart after changing them. [.env.example](../.env.example) documents the variables. The backend does not load dotenv files. Omit unused variables entirely. Empty values, relative paths, Windows network paths, traversal, links, junctions and unapproved files fail validation. Configuration errors can prevent startup. Missing or mismatched publications fail the relevant checks without a search of the original locations.
+
+Verify `GET /validation/summary` reports six passes, then repeat with an independently copied layout in a fresh process. Test both layouts with the same source. Verify that the selected root supplies every operational file. A successful health response alone only indicates liveness. Keep negative tests on disposable copies. Restore trusted bytes if checks fail. Never edit historical keys, rewrite manifests or regenerate outputs to relocate a release.
+
+The runtime table also lists source evidence. Keep those paths source-relative.
 
 | Repository-relative file | Git | Bytes | SHA-256 |
 |---|:---:|---:|---|

@@ -59,6 +59,14 @@ flowchart LR
 - [generate_map_previews.py](../src/component_1_hazard_susceptibility/generate_map_previews.py) is an offline utility. It validates continuous raster sources before rendering public PNGs. Interactive tiles do not depend on the Home preview.
 - [App.jsx](../frontend/src/App.jsx) provides hash navigation and API access. [HazardMap.jsx](../frontend/src/HazardMap.jsx) and [RoadAssessment.jsx](../frontend/src/RoadAssessment.jsx) share [studyView.js](../frontend/src/studyView.js). Request cancellation and current-selection checks prevent delayed responses from replacing newer selections.
 
+### Operational file identities
+
+[Artifact resolution](../backend/artifact_paths.py) captures the process configuration at import. The source release pins the SHA-256 of the [inventory](../backend/v1_artifact_inventory.json) with LF line endings. Protect the source and inventory together and restrict deployment writes to trusted operators. The selectable artifact root supplies payloads only.
+
+Each role binds a release path, size and SHA-256. Historical Windows keys are normalized as text and matched by key fingerprint within the relevant authenticated manifest. Missing or ambiguous matches fail. Model reference strings must also match the approved relative paths. No historical string is opened as a file.
+
+The API checks local file identities before cached readers run. It verifies the exact bytes passed to the estimator loader independently of the supplied model manifest. Existing scientific checks, stability checks and cache limits remain in effect. Keep deployment directories stable during requests. Use [artifact setup](ARTIFACT_SETUP.md#portable-v1-deployment) to switch releases or move the boundary. The saved catalogue is required at import and the notebooks are read from the source tree.
+
 ## 3. Live location assessment
 
 ```mermaid
