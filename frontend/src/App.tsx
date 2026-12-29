@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import type { Feature, FeatureCollection } from 'geojson'
 import 'leaflet/dist/leaflet.css'
+import Healing from './Healing'
+import Screening from './Screening'
 import { NetworkGraph } from './NetworkGraph'
 
 type Summary = {
@@ -50,6 +52,7 @@ async function getJson<T>(path: string): Promise<T> {
 }
 
 function App() {
+  const [lab,setLab] = useState('heal')
   const [summary, setSummary] = useState<Summary | null>(null)
   const [boundaries, setBoundaries] = useState<BoundaryCollection | null>(null)
   const [apiError, setApiError] = useState<string | null>(null)
@@ -68,17 +71,19 @@ function App() {
   return (
     <main className="flex min-h-screen flex-col bg-slate-100">
       <header className="border-b border-slate-200 bg-white px-6 py-4 shadow-sm">
-        <div className="mx-auto flex max-w-[1600px] items-baseline gap-4">
+        <div className="mx-auto flex max-w-[1600px] items-center flex-wrap justify-between gap-4">
           <div>
             <h1 className="text-xl font-bold text-slate-950">Sabaragamuwa Province — Road Network Graph</h1>
           </div>
-          <p className="hidden text-sm text-slate-500 sm:block">
-            OSM-derived directed graph · {summary ? `${Number(summary.graph.nodes ?? 0).toLocaleString()} nodes · ${Number(summary.graph.directed_edges ?? 0).toLocaleString()} edges` : 'loading…'}
-          </p>
+          <nav className="nav67">
+            <button aria-pressed={lab==='heal'} onClick={()=>setLab('heal')}>Auto healing</button>
+            <button aria-pressed={lab==='screen'} onClick={()=>setLab('screen')}>Topology review</button>
+            <button aria-pressed={lab==='map'} onClick={()=>setLab('map')}>Full network</button>
+          </nav>
         </div>
       </header>
 
-      {apiError && (
+      {lab==='map' && apiError && (
         <div className="mx-auto mt-4 w-full max-w-[1600px] px-6">
           <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">{apiError}</div>
         </div>
@@ -86,7 +91,7 @@ function App() {
 
       <section className="flex-1 px-4 py-4 sm:px-6">
         <div className="mx-auto max-w-[1600px]">
-          <NetworkGraph summary={summary} boundaries={boundaries} mask={mask} />
+          {lab==='heal' ? <Healing/> : lab==='screen' ? <Screening/> : <NetworkGraph summary={summary} boundaries={boundaries} mask={mask} />}
         </div>
       </section>
     </main>

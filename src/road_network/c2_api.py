@@ -261,7 +261,12 @@ class Component2Data:
         baseline = _read_json(self.baseline_path)
         candidates = _read_json(self.candidate_report_path)
         repair = _read_json(self.repair_report_path)
-        graph_stats = repair.get("before", {}).get("graph_statistics")
+        before = repair.get("before", {})
+        graph_stats = before.get("graph_statistics")
+        fields = {"nodes": "node_count", "directed_edges": "edge_count",
+                  "weak_components": "weak_component_count", "strong_components": "strong_component_count"}
+        if not isinstance(graph_stats, dict) and all(isinstance(before.get(key), int) for key in fields.values()):
+            graph_stats = {field: before[key] for field, key in fields.items()}
         if not isinstance(graph_stats, dict):
             graph_stats = baseline.get("graph_statistics")
         if not isinstance(graph_stats, dict):
@@ -444,12 +449,70 @@ class Component2RequestHandler(BaseHTTPRequestHandler):
             while chunk := stream.read(1024 * 1024):
                 self.wfile.write(chunk)
 
+    def _v2(self,path):
+        from src.road_network.c2_experiment import CACHE
+        scope,_,file = path.partition("/")
+        if scope not in {"province","Kegalle","Ratnapura","fixture"}:
+            raise ApiError("Unknown V2 scope", HTTPStatus.NOT_FOUND)
+        base = CACHE / "v2" / scope
+        if not file:
+            result = _read_json(base / "summary.json")
+            try:
+                result["events"] = json.loads((base / "events.json").read_text(encoding="utf8"))
+            except (OSError, ValueError) as exc:
+                raise ApiError("Run scripts/c2_v2.py --scope all", HTTPStatus.SERVICE_UNAVAILABLE) from exc
+            return self._send(result)
+        formats = {"network.graphml":"application/graphml+xml","network.geojson":"application/geo+json",
+                   "ends.json":"application/json"}
+        if scope=="fixture":
+            formats.update({"input.graphml":"application/graphml+xml","input.geojson":"application/geo+json"})
+        if file not in formats:
+            raise ApiError("Unknown V2 artifact", HTTPStatus.NOT_FOUND)
+        return self._send_artifact(base/file,"v2-"+scope+"-"+file,formats[file])
+
+    def _experiment(self, path, query):
+        from src.road_network import c2_experiment as lab
+        params = parse_qs(query, keep_blank_values=True)
+        if params.get("policy", ["guarded"]) not in (["original"], ["guarded"]):
+            raise ApiError("Unknown screening policy")
+        policy = params.get("policy", ["guarded"])[0]
+        if path == "province":
+            try:
+                return self._send(lab.province(policy))
+            except FileNotFoundError as exc:
+                raise ApiError("Run scripts/c2_experiment.py to generate screening data", HTTPStatus.SERVICE_UNAVAILABLE) from exc
+        if path == "simulation":
+            return self._send(lab.simulation(policy)[0])
+        if path in ("v1.graphml", "v1.geojson"):
+            export = lab.GRAPH if path.endswith("graphml") else lab.ROADS
+            return self._send_artifact(export, export.name, "application/graphml+xml" if export==lab.GRAPH else "application/geo+json")
+        if path not in {"before.graphml","after.graphml","before.geojson","after.geojson"}:
+            raise ApiError("Unknown experiment", HTTPStatus.NOT_FOUND)
+        _, before, after = lab.simulation(policy)
+        graph = after if path.startswith("after") else before
+        if path.endswith("graphml"):
+            content = "\n".join(nx.generate_graphml(graph)).encode()
+            mime = "application/graphml+xml"
+        else:
+            content = json.dumps(lab.geojson(graph)).encode()
+            mime = "application/geo+json"
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", mime)
+        self.send_header("Content-Length", str(len(content)))
+        self.send_header("Content-Disposition", f'attachment; filename="synthetic-{policy}-{path}"')
+        self.end_headers()
+        self.wfile.write(content)
+
     def do_OPTIONS(self) -> None:
         self._send({})
 #Endpoints 
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
         try:
+            if parsed.path.startswith("/api/v2/"):
+                return self._v2(parsed.path.removeprefix("/api/v2/"))
+            if parsed.path.startswith("/api/experiment/"):
+                return self._experiment(parsed.path.removeprefix("/api/experiment/"), parsed.query)
             if parsed.path == "/api/health":   #check server is running or not(return {"status": "ok"})
                 self._send({"status": "ok", "service": "component2-api"})
             elif parsed.path == "/api/summary":     #nodes/edges count, 40 candidates, repairs(Data for UI 4 stat summary card)

@@ -176,7 +176,8 @@ export function NetworkGraph({ summary, boundaries, mask }: Props) {
                   checked={enabledTypes.has(key)}
                   onChange={() => setEnabledTypes(prev => {
                     const next = new Set(prev)
-                    next.has(key) ? next.delete(key) : next.add(key)
+                    if (next.has(key)) next.delete(key)
+                    else next.add(key)
                     return next
                   })}
                   className="h-3.5 w-3.5 accent-blue-500"
