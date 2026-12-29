@@ -23,6 +23,7 @@ import rasterio
 import shapely as sh
 import uvicorn
 
+from backend import artifact_paths as artifacts
 from backend import main, hazard_map as maps, road_assessment as live, road_network as roads
 from backend import research_evidence as evidence
 
@@ -73,6 +74,7 @@ class PublishedAPI(unittest.TestCase):
                 raise RuntimeError("Server failed to start")
             sleep(.01)
         print("Uvicorn startup after imports ms", round(1000 * (perf_counter() - started)))
+        artifacts.signature(roads.BUNDLE / roads.FILENAME)
         cls.rows = list(representatives())
 
     def request(self, path, data=None, expected=200, timed=False):
@@ -88,6 +90,9 @@ class PublishedAPI(unittest.TestCase):
             if timed:
                 print(path, round(1000 * (perf_counter() - start), 2), "ms")
             self.assertEqual(response.code, expected, (path, raw[:150]))
+            if expected >= 400:
+                for private in (artifacts.SOURCE, main.MAP_RUN, maps.BOUNDARY):
+                    self.assertNotIn(str(private).replace("\\", "\\\\").encode(), raw)
             if response.headers.get_content_type() == "image/png":
                 return raw
             return json.loads(raw)
@@ -122,7 +127,9 @@ class PublishedAPI(unittest.TestCase):
                     self.assertAlmostEqual(statistics.stdev(subset[metric]), group["sample_sd"][metric], 12)
             importance = self.request("/features/" + hazard, timed=True)
             self.assertTrue(importance["available"])
-            model = joblib.load(directory / (hazard + "_model.joblib"))
+            self.assertEqual(len(importance["features"]), 11)
+            stamp = artifacts.signature(directory / (hazard + "_model.joblib"))
+            model = joblib.load(io.BytesIO(artifacts.verified_bytes(stamp)))
             self.assertEqual([(i["predictor"], i["importance"]) for i in importance["features"]],
                              list(zip(result["ordered_predictors"], model.feature_importances_, strict=True)))
             self.assertEqual(importance, self.request("/features/" + hazard, timed=True))
@@ -132,6 +139,7 @@ class PublishedAPI(unittest.TestCase):
             self.request(path, timed=True)
         for _ in range(2):
             result = self.request(READY, timed=True)
+            self.assertEqual(result["passed"], 6, result)
             self.assertTrue(result["ready"], result)
             self.assertEqual(result["passed"], len(result["checks"]))
             self.assertTrue(all(c["check"] and c["status"] == "PASS" for c in result["checks"]))
@@ -199,6 +207,7 @@ class PublishedAPI(unittest.TestCase):
     def test_evidence(self):
         stages = self.request("/research/stages")["stages"]
         self.assertEqual([s["id"] for s in stages], list(evidence.STAGES))
+        self.assertEqual(len(evidence.EVIDENCE), 43)
         for stage in stages:
             for item in self.request("/research/stages/" + stage["id"])["evidence"]:
                 output = self.request("/research/evidence/" + item["id"])
@@ -227,7 +236,7 @@ class PublishedAPI(unittest.TestCase):
             with patch.dict(main.MODEL_RUNS, flood=root):
                 self.assertFalse(self.request(READY)["ready"])
             record = json.loads((main.MAP_RUN / "reproducibility.json").read_bytes())
-            key = str(main.MODEL_RUNS["flood"] / "spatial_cv_fold_metrics.csv")
+            key = artifacts.historical_key(record, "flood.metrics")
             self.assertIn(key, record["input_sha256"])
             record["input_sha256"][key] = "0" * 64
             (root / "reproducibility.json").write_text(json.dumps(record))
