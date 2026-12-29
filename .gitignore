@@ -1,4 +1,4 @@
-﻿# Python cache
+# Python cache
 __pycache__/
 *.py[cod]
 
@@ -83,3 +83,7 @@ credentials.json
 
 # Local raw research inputs
 /data/raw/
+
+# Component 01 1.1 delivery files (published separately)
+/outputs/road_hazard/c01_1_1_component02_v1/component03_road_susceptibility_c01_1_1.csv
+/outputs/road_hazard/c01_1_1_component02_v1/road_susceptibility_c01_1_1.gpkg

@@ -1,0 +1,128 @@
+{
+  "component01_release": "1.1",
+  "dataset_version": "v1",
+  "created": "2026-12-28T11:06:57.897601+00:00",
+  "directed_edges": 599077,
+  "coverage_counts": {
+    "full": 594559,
+    "partial": 484,
+    "unknown": 4034
+  },
+  "geopackage_layer": "road_hazard_v1",
+  "integration_fields": [
+    "road_id",
+    "segment_id",
+    "source",
+    "target",
+    "edge_key",
+    "dataset_version",
+    "length_geodesic_m",
+    "length_projected_m",
+    "valid_in_study_m",
+    "unknown_in_study_m",
+    "outside_study_m",
+    "valid_length_fraction",
+    "coverage_status",
+    "flood_score",
+    "landslide_score",
+    "combined_score",
+    "dominant_hazard",
+    "high_susceptibility_hazards"
+  ],
+  "sources": {
+    "roads.manifest": {
+      "path": "outputs/original_research/road_hazard_assessment/component02_v1/reproducibility.json",
+      "bytes": 3733,
+      "sha256": "01bd698c1260131852c08f8494eca18e5b24ca25f8851ba2d191deff2704b981"
+    },
+    "roads.csv": {
+      "path": "outputs/original_research/road_hazard_assessment/component02_v1/component03_road_susceptibility_v1.csv",
+      "bytes": 154603571,
+      "sha256": "8fc87e5d1cf815f4d07d7ae7032a0ba30584f88e836ade5458fde976b91780c0"
+    },
+    "roads.gpkg": {
+      "path": "outputs/original_research/road_hazard_assessment/component02_v1/road_susceptibility_v1.gpkg",
+      "bytes": 357044224,
+      "sha256": "114c4c989a332850776b7136e7f45d420bbca55e8a536450d161f3e65ebaa32e"
+    },
+    "maps.manifest": {
+      "path": "outputs/original_research/susceptibility/step_15_final_seed42/reproducibility.json",
+      "bytes": 14078,
+      "sha256": "b4d6d3ce696ab0a7b882aa23eb427d7618271320d814b57fc0a762fa3602472d"
+    }
+  },
+  "threshold_source": "maps.manifest classification.internal_boundaries per hazard, index 2 (High)",
+  "boundary_rule": "Internal boundary values enter the higher class. Score 1 is included.",
+  "high_thresholds": {
+    "flood": 0.564453125,
+    "landslide": 0.5
+  },
+  "rules": {
+    "dominant_hazard": "Greater unrounded GeoPackage score (flood or landslide), tie on exact equality.",
+    "high_susceptibility_hazards": "Each maximum >= its own threshold: both, flood, landslide or neither.",
+    "coverage": "Unknown coverage or missing score gives unknown for both fields. Partial uses valid portion only.",
+    "meaning": "Relative susceptibility only. Both maxima may occur on different road portions. No event prediction.",
+    "preservation": "Append to original CSV lines and GeoPackage attributes in directed order without modifying geometry."
+  },
+  "category_counts": {
+    "dominant_hazard": {
+      "flood": 401604,
+      "landslide": 193439,
+      "unknown": 4034,
+      "tie": 0
+    },
+    "high_susceptibility_hazards": {
+      "both": 54802,
+      "flood": 192462,
+      "neither": 288280,
+      "landslide": 59499,
+      "unknown": 4034
+    }
+  },
+  "by_coverage": {
+    "full": {
+      "dominant_hazard": {
+        "flood": 401238,
+        "landslide": 193321
+      },
+      "high_susceptibility_hazards": {
+        "both": 54762,
+        "flood": 192270,
+        "neither": 288056,
+        "landslide": 59471
+      }
+    },
+    "partial": {
+      "dominant_hazard": {
+        "flood": 366,
+        "landslide": 118
+      },
+      "high_susceptibility_hazards": {
+        "flood": 192,
+        "neither": 224,
+        "landslide": 28,
+        "both": 40
+      }
+    },
+    "unknown": {
+      "dominant_hazard": {
+        "unknown": 4034
+      },
+      "high_susceptibility_hazards": {
+        "unknown": 4034
+      }
+    }
+  },
+  "outputs": [
+    {
+      "filename": "component03_road_susceptibility_c01_1_1.csv",
+      "size_bytes": 163342185,
+      "sha256": "5c758177e8ff37c5595b9a6925bea7911f7ef99fae7054fff216c1547daa97c7"
+    },
+    {
+      "filename": "road_susceptibility_c01_1_1.gpkg",
+      "size_bytes": 399667200,
+      "sha256": "8413ab6f7e7ffb4e15671fccad3341cc646197ed80d7ec7fee3ab27f4ccfd242"
+    }
+  ]
+}
