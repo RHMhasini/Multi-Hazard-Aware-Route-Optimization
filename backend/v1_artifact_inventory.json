@@ -1,0 +1,119 @@
+{
+  "release": "C01-V1",
+  "files": {
+    "flood.manifest": {
+      "path": "models/original_research/flood/step_13_15_2_seed42/reproducibility.json",
+      "bytes": 7145,
+      "sha256": "2861d23d99fdfb3d0c132498ad43418f84919181a2e5a3fe44ec69b03ca65a98",
+      "historical_key": "1ae66e3d129e086a03126326577184562ba0b07b0af5a4c97e3c06bdc6cb8ed0"
+    },
+    "flood.metrics": {
+      "path": "models/original_research/flood/step_13_15_2_seed42/spatial_cv_fold_metrics.csv",
+      "bytes": 6317,
+      "sha256": "edabbacd6cdabf16ebc8159eb6bd27ee5ba69210bfce764ab113284fdd67e861",
+      "historical_key": "dfd4415b7e3d9abb8d783bcd1ef7bdfa8727cc59df15c79770938b6568d440b1"
+    },
+    "flood.folds": {
+      "path": "models/original_research/flood/step_13_15_2_seed42/outer_folds.csv",
+      "bytes": 99603,
+      "sha256": "ec94f54787291cb93d3263fd9d0fba3f8f11318eb146830024bc218c025e5571",
+      "historical_key": "d61bfb5c242b19d356f9c2fb5e0b5969c6c4b6edee8f46c57897bf1fe721a113"
+    },
+    "flood.model": {
+      "path": "models/original_research/flood/step_13_15_2_seed42/flood_model.joblib",
+      "bytes": 416884,
+      "sha256": "b8fa7dd3c7762b6e388dc4e3120deec47a77477beef22ec94d16e10417a316a2",
+      "historical_key": "64ca7204bb29fcdc51fb124097ffb5e79c266fcb064647f5c367f04412836f3b"
+    },
+    "landslide.manifest": {
+      "path": "models/original_research/landslide/step_14_2_seed42/reproducibility.json",
+      "bytes": 8346,
+      "sha256": "42fa4f7c9e1b7491ee558b13d308ce72bc27e055b2abb73fa43ba1e1fbdaf33a",
+      "historical_key": "aaeae871c3d54066851ba1f7febb5f5370ee5a127ea50be860469709088ebb0f"
+    },
+    "landslide.metrics": {
+      "path": "models/original_research/landslide/step_14_2_seed42/spatial_cv_fold_metrics.csv",
+      "bytes": 5439,
+      "sha256": "93bf2b71e779a5eee880551963d3594ab3194566bbe402afbbe22c049436ac16",
+      "historical_key": "3085bf9ea2985f2d22d56ee2e016e4ebd12adfd13509d9ac0e343c40205e4836"
+    },
+    "landslide.folds": {
+      "path": "models/original_research/landslide/step_14_2_seed42/outer_folds.csv",
+      "bytes": 6701,
+      "sha256": "86b6335f55b6bcd42ce8f21903f6c98db66e9d4792925fd219e7395ca67e3b7b",
+      "historical_key": "0362fd78c76c87ef87fa2c51d4394aa6e7dc42b9ed617d71f80f6de334d0780f"
+    },
+    "landslide.model": {
+      "path": "models/original_research/landslide/step_14_2_seed42/landslide_model.joblib",
+      "bytes": 663113,
+      "sha256": "4d63ab8e197d4a9006d1ea815cd344caffd61e15b39d5df3520880dd8524ff7d",
+      "historical_key": "af29578c9ed68506d1d73dfea988aa9a7be210a3f6f0f9784b7ee003b50abf7d"
+    },
+    "roads.manifest": {
+      "path": "outputs/original_research/road_hazard_assessment/component02_v1/reproducibility.json",
+      "bytes": 3733,
+      "sha256": "01bd698c1260131852c08f8494eca18e5b24ca25f8851ba2d191deff2704b981",
+      "historical_key": "10d5e420e41c6e9e22d21024a0e44bb75d7d1d026677b2490ffe6bd024e1b003"
+    },
+    "roads.gpkg": {
+      "path": "outputs/original_research/road_hazard_assessment/component02_v1/road_susceptibility_v1.gpkg",
+      "bytes": 357044224,
+      "sha256": "114c4c989a332850776b7136e7f45d420bbca55e8a536450d161f3e65ebaa32e",
+      "historical_key": "c3d2bff7fd536eb24159e2c6e589bfaefc19066896f514fb92bc58157fadf071"
+    },
+    "roads.csv": {
+      "path": "outputs/original_research/road_hazard_assessment/component02_v1/component03_road_susceptibility_v1.csv",
+      "bytes": 154603571,
+      "sha256": "8fc87e5d1cf815f4d07d7ae7032a0ba30584f88e836ade5458fde976b91780c0",
+      "historical_key": "54c53b0d82ecd94347cf0ea220c4177c614df599ae5df11b28abce20802f662f"
+    },
+    "maps.manifest": {
+      "path": "outputs/original_research/susceptibility/step_15_final_seed42/reproducibility.json",
+      "bytes": 14078,
+      "sha256": "b4d6d3ce696ab0a7b882aa23eb427d7618271320d814b57fc0a762fa3602472d",
+      "historical_key": "db3c90cfb4edf798df00dc4ab740e7489607faba9371a66988bcb8569ca679cc"
+    },
+    "maps.flood_continuous": {
+      "path": "outputs/original_research/susceptibility/step_15_final_seed42/flood_continuous.tif",
+      "bytes": 18245981,
+      "sha256": "984df22448ad74e9b94467ae1e8cb0572e767ea0f4611c29326566a9e3e0a158",
+      "historical_key": "19c3408b336997a104cb2be6efd3995fa6d334b4fff5404ffd86de2cf328f436"
+    },
+    "maps.flood_classified": {
+      "path": "outputs/original_research/susceptibility/step_15_final_seed42/flood_classified.tif",
+      "bytes": 1739920,
+      "sha256": "e89f009bf33deacd5bc0fbd3c13397fa303409eadd23032f2778d6feda30c9d3",
+      "historical_key": "97fd3a3c4a368366be1df690812465d4f23fc57776b89cf734b0a91d16fcff9f"
+    },
+    "maps.landslide_continuous": {
+      "path": "outputs/original_research/susceptibility/step_15_final_seed42/landslide_continuous.tif",
+      "bytes": 17799123,
+      "sha256": "3267a574db4184b09cbaf964dab6e956d6eb6812b4ff218d070ae50ef17186ad",
+      "historical_key": "66b82612f13a7223a482d143ab98b09002d11a2f157225d6bcb6cd99acf3fe1a"
+    },
+    "maps.landslide_classified": {
+      "path": "outputs/original_research/susceptibility/step_15_final_seed42/landslide_classified.tif",
+      "bytes": 1393299,
+      "sha256": "49c4a5571754345a80fdc89ba9c33ad64d6f7501a73653a788832dd7eb0773f2",
+      "historical_key": "4665664f1ad4becf3f1494d4e872c030ceaf55f811bf2c5af4c247c8a48b5792"
+    },
+    "maps.multi_hazard_continuous": {
+      "path": "outputs/original_research/susceptibility/step_15_final_seed42/multi_hazard_continuous.tif",
+      "bytes": 17880991,
+      "sha256": "35eabc8ce613122347b4faa5913f041a6eae051ba5c20f3e06fe41246f916855",
+      "historical_key": "852082257e5ec5406762e388d08284e5127782a2510f947e74a49f10a9318282"
+    },
+    "maps.multi_hazard_classified": {
+      "path": "outputs/original_research/susceptibility/step_15_final_seed42/multi_hazard_classified.tif",
+      "bytes": 1712340,
+      "sha256": "d379e7a43e0d4a05fa6f25f6fcd6448f9e21694f8db2d96ec047d7414cb90bc8",
+      "historical_key": "49f5e8446572a6778759a0d9fd83bc9bb0e7db0f97af3fb05c492d38c211879e"
+    },
+    "boundary": {
+      "path": "dataset/ratnapura_kegalle_boundary_utm.gpkg",
+      "bytes": 192512,
+      "sha256": "5817d6b89fad0e405f7c1b49f4deba7e43585713d1d98c629740281073cbb794",
+      "historical_key": "e20a2b1aabaa1141765045ed61a26d1d392614035584b8381e97214fd238886b"
+    }
+  }
+}
