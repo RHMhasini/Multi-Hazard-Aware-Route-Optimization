@@ -1,0 +1,601 @@
+[
+  {
+    "id": "01",
+    "title": "Raster Validation",
+    "notebook": "01_raster_validation.ipynb",
+    "objective": "Define the common study grid and determine which cells can support modelling.",
+    "inputs": [
+      "Filled DEM reference",
+      "Aligned terrain and rainfall rasters"
+    ],
+    "steps": [
+      "Check raster metadata against the filled DEM grid.",
+      "Apply source masks, declared NoData, finite-value checks and the Flow Accumulation sentinel rule.",
+      "Intersect predictor masks and summarize the valid domain."
+    ],
+    "justification": "A common grid keeps the conditioning factors spatially comparable. The mask preserves valid zero values while excluding unavailable inputs.",
+    "limitations": "Grid alignment adds no spatial detail to the source predictors.",
+    "handoff": "Inventory validation uses the verified raster domain to assess occurrence eligibility.",
+    "evidence": [
+      {
+        "id": "01-9-0",
+        "label": "Raster grid and band metadata",
+        "cell_id": null,
+        "source_sha256": "4a164064a9c1b2d3fa785505388adcc8ae17795c0baf05c403264a913a30881e",
+        "output": 0,
+        "mime": "text/html",
+        "output_sha256": "3360bd1f354b48b1e9e5f9375eab0088400e9c89fbe9c410fb86bef9957a24bd",
+        "cell_number": 9
+      },
+      {
+        "id": "01-15-0",
+        "label": "Common mask coverage",
+        "cell_id": null,
+        "source_sha256": "8c2c0a43a722fa70d1cc3d2443a2231bbae600a56829eb969f4fef9049f2b6ad",
+        "output": 0,
+        "mime": "text/html",
+        "output_sha256": "758602deefcf203439d73613e17ac0da984a6a4877ba1e0e7bd84c9a2e1edfc0",
+        "cell_number": 15
+      },
+      {
+        "id": "01-17-2",
+        "label": "Raster validity visualization",
+        "cell_id": null,
+        "source_sha256": "cf56ade472d35f26ab80f7bfcc454840a9f0e22660dbcd8c4229dedc4685a89e",
+        "output": 2,
+        "mime": "image/png",
+        "output_sha256": "94dec5055fdc85671801a126fc508edb2a5e0d14d365bc57707c6df55fef3016",
+        "cell_number": 17
+      },
+      {
+        "id": "01-19-0",
+        "label": "Final raster validation",
+        "cell_id": null,
+        "source_sha256": "c26da2e3e0a3fae3d6b5c1a9232648c1584fe1e64d78373fb9e705d6174d618a",
+        "output": 0,
+        "mime": "text/html",
+        "output_sha256": "5fb60b032970a930e4848fae0f91329cca19841d05d08f0a39727cc939ce68a4",
+        "cell_number": 19
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "title": "Inventory Validation",
+    "notebook": "02_inventory_validation.ipynb",
+    "objective": "Verify the authoritative flood polygons and landslide observations before sampling.",
+    "inputs": [
+      "DMC occurrence inventories",
+      "QGIS-processed layers",
+      "Study and district boundaries",
+      "Common raster domain"
+    ],
+    "steps": [
+      "Review original and processed geometries and documented repair checkpoints.",
+      "Check district coverage, flood overlap and landslide raster eligibility.",
+      "Independently reconcile the eligible raster mask."
+    ],
+    "justification": "Keep the approved QGIS layers and source identifiers so the sampling stage retains a traceable inventory lineage.",
+    "limitations": "Event dates and inventory completeness remain unresolved. Historical geometry counts include a documented discrepancy.",
+    "handoff": "Presence sampling receives the verified occurrence layers and raster eligibility rules.",
+    "evidence": [
+      {
+        "id": "02-11-0",
+        "label": "Geometry validity comparison",
+        "cell_id": null,
+        "source_sha256": "548b7bcdc7ffa0f7386f5d331629b43a206cc26b60e893f927347fc6a33c6a88",
+        "output": 0,
+        "mime": "text/html",
+        "output_sha256": "ae3da2b4c16da612c1395f974abc22f0da3023de2dbd5967b2a92a22517a89f7",
+        "cell_number": 11
+      },
+      {
+        "id": "02-23-0",
+        "label": "Landslide eligibility details",
+        "cell_id": null,
+        "source_sha256": "cc79971118ac55da6e01ca19eb8919ef74c75657364199fc990dab930f80f1ee",
+        "output": 0,
+        "mime": "text/html",
+        "output_sha256": "45e846bf3c230d95603c0a168670d125ae55cd6e0e9e311154c526829e18b581",
+        "cell_number": 23
+      },
+      {
+        "id": "02-25-0",
+        "label": "Independent common-mask check",
+        "cell_id": null,
+        "source_sha256": "0ccc6070de199b36deb16d8ea9b23a35eb9f7a25cb24a5b225a77b443a9d8fd6",
+        "output": 0,
+        "mime": "text/html",
+        "output_sha256": "89eb96d252d57691695d15abf0a073471cb1885fa4546a3e3e12c450d6574906",
+        "cell_number": 25
+      },
+      {
+        "id": "02-27-2",
+        "label": "Inventory spatial diagnostics",
+        "cell_id": null,
+        "source_sha256": "4247a67086f0de2bfbb4b68216408eb291374e1db0744c132738e47a04d93008",
+        "output": 2,
+        "mime": "image/png",
+        "output_sha256": "837cd172ef7bb4665e531a29bac7979289688776063ad696a4b0ffe851967eb4",
+        "cell_number": 27
+      },
+      {
+        "id": "02-29-0",
+        "label": "Final inventory validation",
+        "cell_id": null,
+        "source_sha256": "7d23ba88f689a05018c961a85ca3162ea333f0d99a706b43e1aaaa3f27bad5bb",
+        "output": 0,
+        "mime": "text/html",
+        "output_sha256": "7f0983b5db0fe82dfa205a1edf3ac8447888577716ce9a4724e66fb75a1ed179",
+        "cell_number": 29
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "title": "Presence Sampling",
+    "notebook": "03_presence_sampling.ipynb",
+    "objective": "Select reproducible presence observations while limiting concentration within mapped flood polygons.",
+    "inputs": [
+      "Verified flood polygons and landslide observations",
+      "Eligible raster centres",
+      "District boundaries"
+    ],
+    "steps": [
+      "Identify eligible flood centres and attribute each centre to its source polygon.",
+      "Compare candidate sampling designs on spatial and representation diagnostics.",
+      "Apply the approved grid, district quotas and polygon cap. Retain eligible original landslide observations."
+    ],
+    "justification": "The selected design balances spatial coverage and representation of the source inventory.",
+    "limitations": "Spatial thinning does not establish event independence.",
+    "handoff": "Dataset preparation combines the published presence GeoPackages with selected backgrounds.",
+    "evidence": [
+      {
+        "id": "03-14-0",
+        "label": "Sampling design sensitivity",
+        "cell_id": null,
+        "source_sha256": "8721323f0e682348be766ae31e92a69be65f0ce643dc2c4d6cf8cbd184b9a3d2",
+        "output": 0,
+        "mime": "text/html",
+        "output_sha256": "b6dd5fb215f81a9a854ce3167ac85dd5e31a50d123fcf8bc894a7dda02a1954f",
+        "cell_number": 14
+      },
+      {
+        "id": "03-20-0",
+        "label": "Approved sample representation",
+        "cell_id": null,
+        "source_sha256": "3a16314df39e68bbacbe14eafa5eb77ea73638e0f7ba892c36c6f754196f2012",
+        "output": 0,
+        "mime": "text/html",
+        "output_sha256": "57768152fe04d0d36fecffe11d067edfa8201539792d79b3068ae9db6fcc9a71",
+        "cell_number": 20
+      },
+      {
+        "id": "03-22-0",
+        "label": "Presence sampling map",
+        "cell_id": null,
+        "source_sha256": "2816d38b212e981f719bac9060d0dd48ca14157b50f10b9b5f352ab7f8de5014",
+        "output": 0,
+        "mime": "image/png",
+        "output_sha256": "aad4abe12ccd12c076634a7e6cb24046bb6769755bd8477ffd6397533ede0488",
+        "cell_number": 22
+      },
+      {
+        "id": "03-25-0",
+        "label": "Presence export validation",
+        "cell_id": null,
+        "source_sha256": "8e1528a1d2d901e50014d05225938725acf8c6b72bbb067ff61fa6e2c22b0ac8",
+        "output": 0,
+        "mime": "text/html",
+        "output_sha256": "6ae456083b1e4cc07639d6d3f478a8c793fc6b7a08bd975ad211315eb86117a4",
+        "cell_number": 25
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "title": "Dataset Preparation",
+    "notebook": "04_dataset_preparation.ipynb",
+    "objective": "Build separate original-data flood and landslide modelling datasets.",
+    "inputs": [
+      "Presence GeoPackages",
+      "Occurrence inventories",
+      "Aligned conditioning factors",
+      "Study and district boundaries"
+    ],
+    "steps": [
+      "Compare buffer feasibility and the representation of candidate backgrounds.",
+      "Select district-stratified backgrounds using the approved exclusion rules.",
+      "Extract predictors and check dataset quality, correlation and collinearity."
+    ],
+    "justification": "Exclusion buffers reduce sampling near known occurrences while feasibility checks show how they affect the candidate pool.",
+    "limitations": "Backgrounds are assumed. Candidate representation does not establish label reliability.",
+    "handoff": "Flood and landslide training consume the four published modelling and sample metadata CSVs.",
+    "evidence": [
+      {
+        "id": "04-6-0",
+        "label": "Buffer feasibility",
+        "cell_id": null,
+        "source_sha256": "fc32a7fd9808c2e5cc2be1f602537664c790bceadac56678d21af62ad3a6f740",
+        "output": 0,
+        "mime": "text/html",
+        "output_sha256": "a19424878e66acf33db5635af6f2a8ea29c133315b8b230a46c1838d9c1d2596",
+        "cell_number": 6
+      },
+      {
+        "id": "04-10-1",
+        "label": "Buffer trade-off figure",
+        "cell_id": null,
+        "source_sha256": "3b07efdf4953fafce36228f9e8146f407aa13ea790a22f8d818bcd831735aca4",
+        "output": 1,
+        "mime": "image/png",
+        "output_sha256": "5c191fee91c9c683d89fa10e078e1c7b1cff5a003a93e9f4ffb1752519413bd9",
+        "cell_number": 10
+      },
+      {
+        "id": "04-16-4",
+        "label": "Presence and background map",
+        "cell_id": null,
+        "source_sha256": "e0cee04b2e2bb6df6866ee01f0a2c521de7755c21a3f6039255f8f55f730975e",
+        "output": 4,
+        "mime": "image/png",
+        "output_sha256": "e001feab783d930cf47dcf18452a9888ad9746a658a4a1e05b17ce48fbe2bae6",
+        "cell_number": 16
+      },
+      {
+        "id": "04-24-0",
+        "label": "Predictor correlation and collinearity evidence",
+        "cell_id": null,
+        "source_sha256": "caa287fcc02314c1961f1bf13fa5bc7a5710ac114075114af11091dc7ad1074f",
+        "output": 0,
+        "mime": "text/html",
+        "output_sha256": "942fc7e7ebde822b184ab4852b5b0d2fed37cc0c3350d71e20dc35b8cf5bb9bd",
+        "cell_number": 24
+      },
+      {
+        "id": "04-26-0",
+        "label": "Final modelling dataset validation",
+        "cell_id": null,
+        "source_sha256": "9eaeedb59a4efb00bd54f01fcaabfdfb2538c825f47fbfb02b30df54daf0533f",
+        "output": 0,
+        "mime": "text/html",
+        "output_sha256": "ee3cad061cac4981a648114dca1d1aaed8a3b77b354811fc712ab99830b57a51",
+        "cell_number": 26
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "title": "Flood Model Training",
+    "notebook": "05_flood_model_training.ipynb",
+    "objective": "Compare flood models under spatial validation and fit the selected configuration.",
+    "inputs": [
+      "Flood modelling and sample metadata CSVs",
+      "Flood polygon lineage",
+      "HAND, rainfall and land-cover inputs"
+    ],
+    "steps": [
+      "Review spatial block feasibility and predictor dependence.",
+      "Evaluate supported model configurations with guarded spatial folds and polygon lineage controls.",
+      "Select using outer-fold evidence and fit the final configuration on the eligible cohort."
+    ],
+    "justification": "Block grouping, training guards and polygon purging reduce different forms of leakage. Sensitivity evidence informs interpretation separately from the primary comparison.",
+    "limitations": "Repeated inspection of spatial folds limits independent performance claims. Event dates are unavailable.",
+    "handoff": "Susceptibility mapping verifies the published flood estimator, feature order and provenance.",
+    "evidence": [
+      {
+        "id": "05-13-0",
+        "label": "Spatial design feasibility",
+        "cell_id": "19348291",
+        "source_sha256": "3c76ee396c02a8b02813a017cd99bc2fcd76077fec4eb640c978e8abd7c541df",
+        "output": 0,
+        "mime": "text/html",
+        "output_sha256": "4a778cd5e70fa65c1ee01fc20e14dc7169bb7890ffd5efb7b59cf595f1e6db55",
+        "cell_number": 13
+      },
+      {
+        "id": "05-15-0",
+        "label": "Flood spatial fold maps",
+        "cell_id": "1feadc73",
+        "source_sha256": "9bfca98b4b1ec3fa8a14f3872b58a43b316ca4d91b434fba437ca6f14bc6ced4",
+        "output": 0,
+        "mime": "image/png",
+        "output_sha256": "333823723a155db6b5ee0f5c895cc96deed9e613ee64cbe36a80366323fc92b8",
+        "cell_number": 15
+      },
+      {
+        "id": "05-27-0",
+        "label": "Conditioning-factor comparison",
+        "cell_id": "flood-final-07a",
+        "source_sha256": "95e4ef08d86aa13a3b913ff47c873e0c91cb4a8aa41da980260236e3ef97cf5e",
+        "output": 0,
+        "mime": "text/html",
+        "output_sha256": "065494b70ecaba1de73f69a60a3fccaeae0f0762268bc71015e12bc93217a905",
+        "cell_number": 27
+      },
+      {
+        "id": "05-31-1",
+        "label": "Primary model comparison",
+        "cell_id": "flood-final-08a",
+        "source_sha256": "1a6f27c801261e384fb849c51d8a1e2667f49888d4552687347f53e55840cb7a",
+        "output": 1,
+        "mime": "text/html",
+        "output_sha256": "a5493528cdd7d78e9e477c8b778597eaea8479207def3039fe9cb3d9101684c0",
+        "cell_number": 31
+      },
+      {
+        "id": "05-33-0",
+        "label": "Primary fold variability",
+        "cell_id": "flood-final-08c",
+        "source_sha256": "f2cb48cd79ac48bbfff1cc3b905e252252cb95b985c23087c638a407509e24b1",
+        "output": 0,
+        "mime": "image/png",
+        "output_sha256": "934fe18c0d9baf52de7aab8d05b7100676c82c7b1526a0214f205004060ae314",
+        "cell_number": 33
+      },
+      {
+        "id": "05-35-0",
+        "label": "Selected model verification",
+        "cell_id": "flood-final-09a",
+        "source_sha256": "25db764b738e5b19184562582cfc46c3838b24a1d0470d71a728ea4123970385",
+        "output": 0,
+        "mime": "text/html",
+        "output_sha256": "544e69192de075fc3cd06efb6c55d01f6609121af9d53cb0c32ac1332bd41bd1",
+        "cell_number": 35
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "title": "Landslide Model Training",
+    "notebook": "06_landslide_model_training.ipynb",
+    "objective": "Compare landslide configurations under guarded spatial validation and fit the selected model.",
+    "inputs": [
+      "Landslide modelling and sample metadata CSVs",
+      "Aligned predictors including HAND",
+      "Verified occurrence lineage"
+    ],
+    "steps": [
+      "Check fold feasibility and district representation.",
+      "Compare primary configurations and assess the wider-guard sensitivity separately.",
+      "Fit the selected configuration on the full eligible cohort."
+    ],
+    "justification": "The chosen design keeps minority-district support in each validation fold while retaining enough training observations.",
+    "limitations": "Small district denominators and undated occurrences limit interpretation.",
+    "handoff": "Susceptibility mapping verifies the published landslide estimator, feature order and provenance.",
+    "evidence": [
+      {
+        "id": "06-11-1",
+        "label": "Spatial design feasibility",
+        "cell_id": "landslide-design-audit",
+        "source_sha256": "715b2a58c8e6009c724ce301be3a5206434212a15e2e0e98f15e419543b4b804",
+        "output": 1,
+        "mime": "text/html",
+        "output_sha256": "505b1dc7e20b6e1f9d88a97460dce0cb2fea1a2251d0aa14bfbee84bc00be33e",
+        "cell_number": 11
+      },
+      {
+        "id": "06-12-0",
+        "label": "Landslide spatial fold maps",
+        "cell_id": "landslide-design-map",
+        "source_sha256": "1f0a47eac99d6ac5fbe35ba7bce291d7ac4fdb3c6833841d05df61e462dbc229",
+        "output": 0,
+        "mime": "image/png",
+        "output_sha256": "ae17e8ce6d6dd4b7eddc705c7957e55fec55760f49651222a9a31e22a8123aa8",
+        "cell_number": 12
+      },
+      {
+        "id": "06-19-7",
+        "label": "HAND comparison figure",
+        "cell_id": "landslide-07a",
+        "source_sha256": "f1506b65ff2cce7fb0bd6d2c7589fe9f758daa5fe9592bd54d8935ef62d09c75",
+        "output": 7,
+        "mime": "image/png",
+        "output_sha256": "bf4dc5e3fdbec03df57ae6c7328226bfe9ba9194a93a1585307450c7e53ff10c",
+        "cell_number": 19
+      },
+      {
+        "id": "06-23-1",
+        "label": "Guard sensitivity results",
+        "cell_id": "landslide-08c",
+        "source_sha256": "888b7aafccb3bef4045c5677616b72f51ec294e929c31abd633e0b52f56683d2",
+        "output": 1,
+        "mime": "text/html",
+        "output_sha256": "914c1c2ce1fa4dc484c92fbe44679ff56a0297a69d02464ecffc8aea29d0c560",
+        "cell_number": 23
+      },
+      {
+        "id": "06-25-1",
+        "label": "Primary comparison summary",
+        "cell_id": "landslide-09a",
+        "source_sha256": "6d13797059d517accf0ffe17a24b93a72d170013241aae2f0d16c10b924c2a34",
+        "output": 1,
+        "mime": "text/html",
+        "output_sha256": "dcad72dfe9385bbfb941a3c25fb5344500f5138e14e0dfa4cd8e9c85f7cc9257",
+        "cell_number": 25
+      },
+      {
+        "id": "06-25-4",
+        "label": "Selected model confusion matrix",
+        "cell_id": "landslide-09a",
+        "source_sha256": "6d13797059d517accf0ffe17a24b93a72d170013241aae2f0d16c10b924c2a34",
+        "output": 4,
+        "mime": "image/png",
+        "output_sha256": "a47bdd06af7acb8b736b28f6a22cdd9347c2f235178b59d4ef2593017d72002d",
+        "cell_number": 25
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "title": "Susceptibility Mapping",
+    "notebook": "07_susceptibility_mapping.ipynb",
+    "objective": "Generate comparable continuous relative susceptibility surfaces and a combined screening map.",
+    "inputs": [
+      "Published flood and landslide estimators",
+      "Aligned predictor rasters",
+      "Study boundary and common valid mask"
+    ],
+    "steps": [
+      "Verify estimator input order, grid alignment and window consistency.",
+      "Generate continuous maps and compare classification on the valid domain.",
+      "Fuse the continuous scores cell by cell using the maximum and validate the export."
+    ],
+    "justification": "Window checks verify numerical consistency. Jenks compares within-class score homogeneity, while the maximum retains the larger model score.",
+    "limitations": "Classes and scores do not establish event probability or comparable physical severity. Unknown cells remain unknown.",
+    "handoff": "Road assessment uses the two published continuous hazard rasters and checks against the combined raster.",
+    "evidence": [
+      {
+        "id": "07-8-1",
+        "label": "Common mapping domain",
+        "cell_id": "domain-mask",
+        "source_sha256": "069d03e4c669a87f6a46b67e47b0d5e424c2f776072264b9aebfc4f9fbaaa416",
+        "output": 1,
+        "mime": "text/html",
+        "output_sha256": "6e657684ca3430c4c62f7bc5fea38efdc77cd82b9162800c01df379c6dbc8d7d",
+        "cell_number": 8
+      },
+      {
+        "id": "07-11-1",
+        "label": "Window consistency",
+        "cell_id": "window-consistency",
+        "source_sha256": "006381808e8b060f2039ef98fe9191871494bc535ea4744cade8de061dfe4a38",
+        "output": 1,
+        "mime": "text/html",
+        "output_sha256": "bd88d83732c1ececc0506d43cfec0386ec12aa7f2648615c2b6eb3398d7d4bfb",
+        "cell_number": 11
+      },
+      {
+        "id": "07-24-2",
+        "label": "Approximate Jenks sensitivity",
+        "cell_id": "approximate-jenks-boundaries",
+        "source_sha256": "c8581d76098f440219bee69696a2d9362a31e4eae99a488dd508bb17f12aa763",
+        "output": 2,
+        "mime": "text/html",
+        "output_sha256": "46919621833f38e7e6477d482074280a1dd94123a7d6782c012c043ac29f2469",
+        "cell_number": 24
+      },
+      {
+        "id": "07-26-1",
+        "label": "Classification and occurrence capture",
+        "cell_id": "classification-comparison",
+        "source_sha256": "468b88763a6fe9bf590bebe79eff8beab1f053d313bdd034190c9db590411d16",
+        "output": 1,
+        "mime": "text/html",
+        "output_sha256": "422dd32845092958baaac41840cd0a47ecef7fdba853c2980e61bfe6bfa5eed1",
+        "cell_number": 26
+      },
+      {
+        "id": "07-28-2",
+        "label": "Final individual classifications",
+        "cell_id": "final-individual-classification",
+        "source_sha256": "3a2ac7f631c9ab247fb23682bc4dc41ce7bbeac811d373445a44d41122ae915b",
+        "output": 2,
+        "mime": "image/png",
+        "output_sha256": "b1bf16f4e98bf1cd75a51d53d9d147956a5500d12715ce817b9648924f23016c",
+        "cell_number": 28
+      },
+      {
+        "id": "07-30-1",
+        "label": "Continuous maximum fusion",
+        "cell_id": "multi-hazard-fusion",
+        "source_sha256": "4926b9830c40c30cce0402ee61edd6a01036ff719bc56f8ab83e0291d1e368b0",
+        "output": 1,
+        "mime": "image/png",
+        "output_sha256": "7213f550d7f379969c43fef723df92b012feb1f5d4dac0a476502b5d735f8220",
+        "cell_number": 30
+      },
+      {
+        "id": "07-34-1",
+        "label": "Verified raster publication",
+        "cell_id": "controlled-map-export",
+        "source_sha256": "8ebe5d6e0ddd60470832af81b198143e85e3123a02620e7825f1c702897e1a8f",
+        "output": 1,
+        "mime": "text/html",
+        "output_sha256": "f65a5fe826c949880a18ecb31de151b69d0bce32dafd9b649e6586ed799ef4a2",
+        "cell_number": 34
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "title": "Road Hazard Assessment",
+    "notebook": "08_road_hazard_assessment.ipynb",
+    "objective": "Measure relative susceptibility and data coverage along each V1 directed road edge.",
+    "inputs": [
+      "Component 02 V1 geometry and stable IDs",
+      "Published continuous susceptibility rasters",
+      "Authoritative study polygon"
+    ],
+    "steps": [
+      "Verify the road identity and mapping grid.",
+      "Clip roads to the study area and traverse every positive-length raster intersection.",
+      "Aggregate valid scores and reconcile valid, unknown and outside-study lengths before export."
+    ],
+    "justification": "Exact intersections between road lines and raster cells capture short crossings. Coverage length and edge counts answer different questions.",
+    "limitations": "Partial scores describe only the valid portion of an edge. Unknown scores stay null. Scores do not establish closures or safe routes.",
+    "handoff": "Component 03 receives the versioned directed-edge CSV, GeoPackage and reproducibility manifest.",
+    "evidence": [
+      {
+        "id": "08-4-0",
+        "label": "V1 source attribute schema",
+        "cell_id": "road-hazard-04",
+        "source_sha256": "20838d221d3d2bc2fbcde8cd6de3f6f495f87cc4408a2600bf60d07503ceb52a",
+        "output": 0,
+        "mime": "text/html",
+        "output_sha256": "e9f86c508c55efdd69b385e56fe74cd4b88787820a2acbc0f12cd0a7a0218cce",
+        "cell_number": 4
+      },
+      {
+        "id": "08-9-0",
+        "label": "Directed edge and length coverage",
+        "cell_id": "road-hazard-09",
+        "source_sha256": "fa1bfeb3d2551493e54f5e6e972e0eb6398451c30b40630b4922555b2689e983",
+        "output": 0,
+        "mime": "text/html",
+        "output_sha256": "81e14cdc2e53004cc591c4f5763ff2c6d00119e3d77c9c4c4d737d07c2d39ab6",
+        "cell_number": 9
+      },
+      {
+        "id": "08-9-3",
+        "label": "Road score statistics",
+        "cell_id": "road-hazard-09",
+        "source_sha256": "fa1bfeb3d2551493e54f5e6e972e0eb6398451c30b40630b4922555b2689e983",
+        "output": 3,
+        "mime": "text/html",
+        "output_sha256": "c8686bc10d82875eb83e5d10d33709f94b038d0fdf6a6a9291ebc9911590e8b5",
+        "cell_number": 9
+      },
+      {
+        "id": "08-10-0",
+        "label": "Full-network coverage map",
+        "cell_id": "road-hazard-10",
+        "source_sha256": "6cc345266efe1520867b5ae04b2a66d25d8d299ae32833fad8425d8809c791ce",
+        "output": 0,
+        "mime": "image/png",
+        "output_sha256": "d5aad66b942c6d035361df375cbc073f67ff18b37da634ad55ac1fbcd12c9801",
+        "cell_number": 10
+      },
+      {
+        "id": "08-10-3",
+        "label": "Full-network combined score map",
+        "cell_id": "road-hazard-10",
+        "source_sha256": "6cc345266efe1520867b5ae04b2a66d25d8d299ae32833fad8425d8809c791ce",
+        "output": 3,
+        "mime": "image/png",
+        "output_sha256": "60e54ebd0bc6eb5a0b4609ae472654b165b27a6651f5965ab4a2b16523c4413b",
+        "cell_number": 10
+      },
+      {
+        "id": "08-12-0",
+        "label": "Verified V1 publication",
+        "cell_id": "road-hazard-12",
+        "source_sha256": "b9449d755bb8e5c65389c1a18cd2e43969a022295e94fdb8827391bc0b8a4883",
+        "output": 0,
+        "mime": "text/html",
+        "output_sha256": "d4b3ec33403e3d3818185716d2472df38d479a3887d731e77dd180556666b8d6",
+        "cell_number": 12
+      }
+    ]
+  }
+]
