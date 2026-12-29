@@ -1,9 +1,9 @@
-﻿"""Calculate live susceptibility along a published directed V1 edge."""
+"""Calculate live susceptibility along a published directed V1 edge."""
 
 from contextlib import ExitStack
 from functools import lru_cache
 from hashlib import sha256
-from pathlib import Path
+from backend import artifact_paths as artifacts
 from threading import Event, Lock
 import asyncio
 from time import perf_counter
@@ -38,9 +38,8 @@ class RoadAssessmentRequest(BaseModel):
 
 @lru_cache(maxsize=1)
 def verify_assessment_inputs(road_manifest_signature, map_signatures, map_hash, mask_hash):
-    raw = road_manifest_signature[0].read_bytes()
+    raw = artifacts.verified_bytes(road_manifest_signature)
     manifest = json.loads(raw)
-    sources = {Path(name).resolve(): digest for name, digest in manifest["input_sha256"].items()}
     require(manifest["common_mask_sha256"] == mask_hash
             and manifest["scoring_crs"] == "EPSG:32644"
             and manifest["absolute_length_tolerance_m"] == kernel.absolute_tol_m
@@ -48,7 +47,7 @@ def verify_assessment_inputs(road_manifest_signature, map_signatures, map_hash, 
             and manifest["corner_parameter_tolerance_epsilons"] == 8,
             "Notebook 08 provenance or numerical tolerances differ.")
     for signature, digest in zip(map_signatures, map_hash, strict=True):
-        require(sources.get(signature[0].resolve()) == digest,
+        require(artifacts.provenance(manifest, signature[0]) == digest,
                 "Notebook 08 does not reference the current susceptibility inputs.")
     roads.stable((road_manifest_signature,))
     return sha256(raw).hexdigest()
@@ -124,7 +123,7 @@ def calculate(geometry, bundle, disconnected):
     study = bundle["study"]
     clipped = line if sh.covers(study, line) else sh.intersection(line, study)
     checkpoint(disconnected)
-    with rasterio.Env(GDAL_PAM_ENABLED="NO"), ExitStack() as stack:
+    with rasterio.Env(GDAL_PAM_ENABLED="NO", GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR"), ExitStack() as stack:
         readers = [stack.enter_context(rasterio.open(bundle["paths"][name]["path"])) for name in maps.LAYERS]
         windows = RasterWindows(readers, disconnected)
         try:

@@ -3,7 +3,7 @@
 from contextlib import closing, contextmanager
 from functools import lru_cache
 from backend.artifact_hash import checksum
-from pathlib import Path
+from backend import artifact_paths as artifacts
 from threading import RLock
 from typing import Annotated
 import json
@@ -15,7 +15,7 @@ from fastapi import APIRouter, HTTPException, Query
 from pyproj import Transformer
 
 router = APIRouter(prefix="/roads/network", tags=["V1 road selection"])
-BUNDLE = Path(__file__).resolve().parents[1] / "outputs/original_research/road_hazard_assessment/component02_v1"
+BUNDLE = artifacts.PATHS["roads.manifest"].parent
 FILENAME = "road_susceptibility_v1.gpkg"
 LAYER = "road_hazard_v1"
 INDEX = "rtree_road_hazard_v1_geom"
@@ -47,9 +47,7 @@ def require(condition, message):
         raise RoadBundleError(message)
 
 
-def stamp(path):
-    stat = path.stat()
-    return path, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns, stat.st_ino
+stamp = artifacts.signature
 
 
 def stable(signatures):
@@ -66,8 +64,8 @@ def connection(path):
 
 @lru_cache(maxsize=1)
 def verify_bundle(signatures):
-    manifest_path, gpkg_path = (signature[0] for signature in signatures)
-    raw = manifest_path.read_bytes()
+    gpkg_path = signatures[1][0]
+    raw = artifacts.verified_bytes(signatures[0])
     manifest = json.loads(raw)
     entries = [entry for entry in manifest["outputs"] if entry["filename"] == FILENAME]
     require(len(entries) == 1 and entries[0]["size_bytes"] == signatures[1][1],

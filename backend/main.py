@@ -1,5 +1,6 @@
+from io import BytesIO
 from functools import lru_cache
-from pathlib import Path
+from backend import artifact_paths as artifacts
 from typing import Literal
 import json
 import logging
@@ -30,14 +31,10 @@ app.add_middleware(
     allow_headers=["Content-Type"],
 )
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-OUTPUTS_DIR = PROJECT_ROOT / "outputs"
-MODEL_RUNS = {
-    "flood": PROJECT_ROOT / "models/original_research/flood/step_13_15_2_seed42",
-    "landslide": PROJECT_ROOT / "models/original_research/landslide/step_14_2_seed42",
-}
-MAP_RUN = OUTPUTS_DIR / "original_research/susceptibility/step_15_final_seed42"
-ROAD_RUN = OUTPUTS_DIR / "original_research/road_hazard_assessment/component02_v1"
+MODEL_RUNS = {hazard: artifacts.PATHS[hazard + ".manifest"].parent
+              for hazard in ("flood", "landslide")}
+MAP_RUN = artifacts.PATHS["maps.manifest"].parent
+ROAD_RUN = artifacts.PATHS["roads.manifest"].parent
 METRICS = ("Accuracy", "Precision", "Recall", "F1", "ROC_AUC")
 ID_FIELDS = ("road_id", "segment_id", "source", "target", "edge_key")
 LENGTH_FIELDS = ("length_geodesic_m", "length_projected_m", "valid_in_study_m",
@@ -58,17 +55,11 @@ def require(condition, message):
         raise ArtifactError(message)
 
 
-def file_signature(path):
-    try:
-        stat = path.stat()
-    except FileNotFoundError as exc:
-        raise ArtifactError(f"Missing artifact: {path.name}.") from exc
-    require(path.is_file(), f"Expected an artifact file: {path.name}.")
-    return path, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns, stat.st_ino
+file_signature = artifacts.inspect_path
 
 
 def unchanged(signatures):
-    require(all(file_signature(sig[0]) == sig for sig in signatures),
+    require(all(artifacts.signature(sig[0]) == sig for sig in signatures),
             "The research bundle changed during verification. Retry the request.")
 
 
@@ -83,7 +74,7 @@ def manifest(signature):
         require(math.isfinite(value), f"Nonfinite number in {signature[0].name}.")
         return value
 
-    return json.loads(signature[0].read_text(encoding="utf-8"), parse_float=finite_number,
+    return json.loads(artifacts.verified_bytes(signature), parse_float=finite_number,
                       parse_constant=finite_number)
 
 
@@ -99,9 +90,9 @@ def artifact_request(loader, *args):
 
 def model_files(hazard):
     run = MODEL_RUNS[hazard]
-    return tuple(file_signature(run / name) for name in (
+    return tuple(artifacts.signature(run / name) for name in (
         "reproducibility.json", "spatial_cv_fold_metrics.csv", "outer_folds.csv",
-        f"{hazard}_model.joblib")) + (file_signature(MAP_RUN / "reproducibility.json"),)
+        f"{hazard}_model.joblib")) + (artifacts.signature(MAP_RUN / "reproducibility.json"),)
 
 
 def selected_configuration(record):
@@ -123,8 +114,8 @@ def read_model_summary(hazard, signatures):
     # Notebook 07 records both primary CSVs, including the flood file for
     # which the original training manifest has no per-file digest.
     mapping = manifest(mapping_sig)
-    sources = {Path(k).resolve(): v for k, v in mapping["input_sha256"].items()}
-    verify_digest(metrics_sig, sources[metrics_sig[0].resolve()])
+    for stamp in (record_sig, metrics_sig, folds_sig, estimator_sig):
+        verify_digest(stamp, artifacts.provenance(mapping, stamp[0]))
     reference = mapping["models"][hazard]
     verify_digest(record_sig, reference["reproducibility_record_sha256"])
     verify_digest(estimator_sig, reference["model_sha256"])
@@ -197,7 +188,7 @@ def read_importance(hazard, signatures):
     summary = read_model_summary(hazard, signatures)
     verify_digest(model_sig, record["model_sha256"])
     # Load only the fixed, trusted local publication after verifying its digest.
-    estimator = joblib.load(model_sig[0])
+    estimator = joblib.load(BytesIO(artifacts.verified_bytes(model_sig)))
     order = summary["ordered_predictors"]
     family = summary["selected_model"]
     native_order = order
@@ -260,7 +251,7 @@ def landslide_feature_importance():
 
 
 def road_files():
-    return tuple(file_signature(ROAD_RUN / name) for name in (
+    return tuple(artifacts.signature(ROAD_RUN / name) for name in (
         "reproducibility.json", "component03_road_susceptibility_v1.csv",
         "road_susceptibility_v1.gpkg"))
 
@@ -373,33 +364,36 @@ def get_road_example(coverage_status: Literal["full", "partial", "unknown"] = "f
 
 def verify_mapping_handoff():
     path = MAP_RUN / "reproducibility.json"
-    signature = file_signature(path)
+    signature = artifacts.signature(path)
     record = manifest(signature)
     entries = {entry["filename"]: entry for entry in record["outputs"]}
     expected = {f"{hazard}_{kind}.tif" for hazard in ("flood", "landslide", "multi_hazard")
                 for kind in ("continuous", "classified")}
     require(set(entries) == expected and len(record["outputs"]) == len(expected),
             "The mapping bundle does not describe all six published rasters.")
+    checked = [signature]
     for name in expected:
         entry = entries[name]
-        verify_digest(file_signature(MAP_RUN / name), entry["sha256"], entry["size_bytes"])
+        checked.append(artifacts.signature(MAP_RUN / name))
+        verify_digest(checked[-1], entry["sha256"], entry["size_bytes"])
     for hazard in MODEL_RUNS:
         record_sig, _, _, model_sig, _ = model_files(hazard)
+        checked.extend((model_sig, record_sig))
         reference = record["models"][hazard]
-        require((PROJECT_ROOT / reference["model"]).resolve() == model_sig[0].resolve()
-                and (PROJECT_ROOT / reference["reproducibility_record"]).resolve() == record_sig[0].resolve(),
+        require(reference["model"] == artifacts.FILES[hazard + ".model"]["path"]
+                and reference["reproducibility_record"] == artifacts.FILES[hazard + ".manifest"]["path"],
                 f"The mapping manifest references a different {hazard} bundle.")
         verify_digest(model_sig, reference["model_sha256"])
         verify_digest(record_sig, reference["reproducibility_record_sha256"])
-    road = manifest(road_files()[0])
-    sources = {Path(source).resolve(): digest for source, digest in road["input_sha256"].items()}
-    require(sources.get(path.resolve()) == checksum(signature)
+    checked.append(road_files()[0])
+    road = manifest(checked[-1])
+    require(artifacts.provenance(road, path) == checksum(signature)
             and road["common_mask_sha256"] == record["validity"]["common_mask_sha256"],
             "The road bundle does not reference the current mapping manifest and valid mask.")
     for name in record["notebook_08_primary_inputs"] + ["multi_hazard_continuous.tif"]:
-        require(sources.get((MAP_RUN / name).resolve()) == entries[name]["sha256"],
+        require(artifacts.provenance(road, MAP_RUN / name) == entries[name]["sha256"],
                 f"Road raster provenance mismatch: {name}.")
-    unchanged((signature,))
+    unchanged(checked)
 
 
 def verify_live_dependencies():
@@ -409,7 +403,7 @@ def verify_live_dependencies():
                 "Road services use different publications.")
         with road_assessment.INITIALIZE_MAPS:
             bundle = hazard_map.current_bundle()
-        require(bundle["stamps"][0] == file_signature(MAP_RUN / "reproducibility.json"),
+        require(bundle["stamps"][0] == artifacts.signature(MAP_RUN / "reproducibility.json"),
                 "Map services use different publications.")
         road_assessment.verify_inputs(signatures[0], bundle)
         with road_network.INDEX_LOCK:
@@ -420,11 +414,12 @@ def verify_live_dependencies():
 @lru_cache(maxsize=1)
 def verify_evidence_files(signatures):
     evidence = research_evidence
-    require(manifest(signatures[0]) == evidence.CATALOGUE and bool(evidence.EVIDENCE),
+    require(json.loads(signatures[0][0].read_bytes()) == evidence.CATALOGUE and bool(evidence.EVIDENCE),
             "The research catalogue differs from the loaded version.")
     for item in evidence.EVIDENCE:
         evidence.research_evidence(item)
-    unchanged(signatures)
+    require(all(file_signature(sig[0]) == sig for sig in signatures),
+            "Saved evidence changed during verification.")
 
 
 def verify_evidence():

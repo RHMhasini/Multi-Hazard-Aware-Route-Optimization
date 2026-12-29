@@ -1,4 +1,4 @@
-﻿"""Offline map tiles and native-grid location assessment for Notebook 07."""
+"""Offline map tiles and native-grid location assessment for Notebook 07."""
 
 from collections import OrderedDict
 from contextlib import ExitStack
@@ -6,7 +6,7 @@ from functools import lru_cache
 from hashlib import sha256
 from backend.artifact_hash import checksum as file_checksum
 from io import BytesIO
-from pathlib import Path
+from backend import artifact_paths as artifacts
 from threading import RLock
 from typing import Annotated, Literal
 import json
@@ -23,9 +23,8 @@ from pyproj import Transformer
 from rasterio.windows import Window
 
 router = APIRouter(prefix="/hazards", tags=["hazard assessment"])
-ROOT = Path(__file__).resolve().parents[1]
-BUNDLE = ROOT / "outputs/original_research/susceptibility/step_15_final_seed42"
-BOUNDARY = ROOT.parent / "dataset/ratnapura_kegalle_boundary_utm.gpkg"
+BUNDLE = artifacts.PATHS["maps.manifest"].parent
+BOUNDARY = artifacts.PATHS["boundary"]
 LAYERS = ("flood", "landslide", "multi_hazard")
 Layer = Literal["flood", "landslide", "multi_hazard"]
 TILE_SIZE = 256
@@ -49,10 +48,7 @@ def require(condition, message):
         raise BundleError(message)
 
 
-def file_stamp(path):
-    stat = path.stat()
-    require(path.is_file(), f"Expected a regular file: {path.name}.")
-    return path, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns, stat.st_ino
+file_stamp = artifacts.signature
 
 
 def stamps_match(stamps):
@@ -62,13 +58,12 @@ def stamps_match(stamps):
 
 @lru_cache(maxsize=2)
 def load_bundle(stamps):
-    manifest_path, boundary_path, *raster_paths = [stamp[0] for stamp in stamps]
+    _, boundary_path, *raster_paths = [stamp[0] for stamp in stamps]
     manifest_hash = file_checksum(stamps[0])
-    record = json.loads(manifest_path.read_text(encoding="utf-8"))
+    record = json.loads(artifacts.verified_bytes(stamps[0]))
     entries = {item["filename"]: item for item in record["outputs"]}
-    recorded_inputs = {Path(path).resolve(): value for path, value in record["input_sha256"].items()}
     boundary_hash = file_checksum(stamps[1])
-    require(recorded_inputs.get(boundary_path.resolve()) == boundary_hash,
+    require(artifacts.provenance(record, boundary_path) == boundary_hash,
             "The study boundary SHA-256 differs from the mapping manifest.")
     boundary = gpd.read_file(boundary_path, engine="pyogrio")
     require(boundary.crs is not None and boundary.crs.to_epsg() == 32644
@@ -89,7 +84,7 @@ def load_bundle(stamps):
         checksum = file_checksum(stamp)
         require(checksum == entry["sha256"] and stamp[1] == entry["size_bytes"],
                 f"Size or SHA-256 mismatch: {path.name}.")
-        with rasterio.Env(GDAL_PAM_ENABLED="NO"), rasterio.open(path) as src:
+        with rasterio.Env(GDAL_PAM_ENABLED="NO", GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR"), rasterio.open(path) as src:
             require(src.crs is not None and src.crs.to_epsg() == 32644
                     and grid["crs"] == "EPSG:32644" and src.shape == shape
                     and src.res == tuple(grid["resolution_m"]) == (30, 30)
@@ -147,8 +142,7 @@ def current_bundle():
         stamps = tuple(file_stamp(path) for path in paths)
         return load_bundle(stamps)
     except FileNotFoundError as exc:
-        filename = Path(exc.filename).name if exc.filename else "required source"
-        raise HTTPException(503, f"Missing hazard artifact: {filename}.") from exc
+        raise HTTPException(503, "Missing hazard artifact.") from exc
     except BundleError as exc:
         raise HTTPException(503, str(exc)) from exc
     except (OSError, ValueError, KeyError, TypeError, RuntimeError, rasterio.errors.RasterioError) as exc:
@@ -219,7 +213,7 @@ def make_tile(bundle, layer, z, x, y):
         rr, cc = row[eligible], col[eligible]
         r0, c0 = int(rr.min()), int(cc.min())
         window = Window(c0, r0, int(cc.max()) - c0 + 1, int(rr.max()) - r0 + 1)
-        with rasterio.Env(GDAL_PAM_ENABLED="NO"), rasterio.open(bundle["paths"][layer]["path"]) as src:
+        with rasterio.Env(GDAL_PAM_ENABLED="NO", GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR"), rasterio.open(bundle["paths"][layer]["path"]) as src:
             values, mask = valid_cells(src, window)
         samples = values[rr - r0, cc - c0]
         valid = mask[rr - r0, cc - c0]
@@ -250,7 +244,7 @@ def locate(bundle, lon, lat):
                       "centre_easting_m": float(centre_x), "centre_northing_m": float(centre_y),
                       "centre_lon": centre_lon, "centre_lat": centre_lat}
     picked, masks = {}, []
-    with rasterio.Env(GDAL_PAM_ENABLED="NO"), ExitStack() as stack:
+    with rasterio.Env(GDAL_PAM_ENABLED="NO", GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR"), ExitStack() as stack:
         for layer in LAYERS:
             src = stack.enter_context(rasterio.open(bundle["paths"][layer]["path"]))
             values, mask = valid_cells(src, Window(col, row, 1, 1))
