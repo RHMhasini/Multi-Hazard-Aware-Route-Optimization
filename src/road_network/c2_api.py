@@ -509,6 +509,27 @@ class Component2RequestHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
         try:
+            if parsed.path.startswith("/api/district-map/"):
+                from src.road_network.c2_map import map_cache, SCOPES
+                import shutil
+                scope = parsed.path.removeprefix("/api/district-map/")
+                if scope not in SCOPES:
+                    raise ApiError("Unknown district", HTTPStatus.NOT_FOUND)
+                try:
+                    path = map_cache(scope)
+                    stream = path.open("rb")
+                except (OSError, ValueError) as exc:
+                    raise ApiError("District map unavailable. Run scripts/c2_v2.py --scope all",
+                                   HTTPStatus.SERVICE_UNAVAILABLE) from exc
+                with stream:
+                    self.send_response(HTTPStatus.OK)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Encoding", "gzip")
+                    self.send_header("Content-Length", str(path.stat().st_size))
+                    self.send_header("Cache-Control", "no-cache")
+                    self.end_headers()
+                    shutil.copyfileobj(stream,self.wfile)
+                return
             if parsed.path.startswith("/api/v2/"):
                 return self._v2(parsed.path.removeprefix("/api/v2/"))
             if parsed.path.startswith("/api/experiment/"):

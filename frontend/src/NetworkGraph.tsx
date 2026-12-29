@@ -1,314 +1,197 @@
-import { useState, useMemo, useEffect } from 'react'
-import { MapContainer, GeoJSON, CircleMarker, useMapEvents } from 'react-leaflet'
-import type { FeatureCollection, GeoJsonObject } from 'geojson'
-import type { PathOptions } from 'leaflet'
+import { useEffect, useRef, useState } from 'react'
+import L from 'leaflet'
+import type { FeatureCollection } from 'geojson'
 
-// ── Highway classification ──────────────────────────────────────────────────
-
-const HW_TYPES = [
-  { key: 'motorway',    label: 'Motorway / Trunk',           color: '#ef4444', width: 4,   match: (h: string) => h.startsWith('motorway') || h.startsWith('trunk') },
-  { key: 'primary',     label: 'Primary',                    color: '#3b82f6', width: 3,   match: (h: string) => h.startsWith('primary') },
-  { key: 'secondary',   label: 'Secondary',                  color: '#a855f7', width: 2.5, match: (h: string) => h.startsWith('secondary') },
-  { key: 'tertiary',    label: 'Tertiary',                   color: '#22c55e', width: 2,   match: (h: string) => h.startsWith('tertiary') },
-  { key: 'residential', label: 'Residential / Unclassified', color: '#94a3b8', width: 1.5, match: (h: string) => h.startsWith('residential') || h.startsWith('unclassified') || h.startsWith('living_street') || h === 'road' },
-  { key: 'service',     label: 'Service roads',              color: '#475569', width: 1,   match: (h: string) => h.startsWith('service') || h.startsWith('mini_roundabout') || h.startsWith('turning') },
-]
-
-// Roads NOT in any HW_TYPES bucket (footway, path, cycleway, etc.) are
-// excluded entirely — the export script already filters them out.
-function hwGroup(hw: string | undefined): string {
-  if (!hw) return 'service'
-  const h = hw.toLowerCase()
-  for (const t of HW_TYPES) if (t.match(h)) return t.key
-  return 'service'
+type Vertex = [string, number, number, number]
+type Road = [number, number, string, string, string, number, string, string, string, string, string, string|null]
+type Dataset = {nodes:Vertex[],edges:Road[],stats:{nodes:number,edges:number},candidates:number,repairs:number}
+const classes = [
+  ['Motorway / Trunk','#fb524d',2.6],['Primary','#408cff',2.1],
+  ['Secondary','#bc6bff',1.8],['Tertiary','#24cf82',1.35],
+  ['Residential / Unclassified','#9aadc6',0.73],['Service roads','#586e87',0.6],
+] as const
+const amber = '#ffb630'
+const layers = ['Road segments','Junctions (zoom ≥ 14)','Boundaries','Automatic repairs']
+const fmt = (n:number)=>n.toLocaleString('en-US')
+function group(r:Road){
+  const h=r[2].split('_')[0]
+  return ['motorway','trunk'].includes(h)?0:h==='primary'?1:h==='secondary'?2:h==='tertiary'?3:h==='service'?5:4
 }
-function hwMeta(hw: string | undefined) {
-  return HW_TYPES.find(t => t.key === hwGroup(hw)) ?? HW_TYPES[HW_TYPES.length - 1]
+function prepare(data:Dataset, bounds:FeatureCollection, scope:string){
+  const boundary=bounds.features.filter(f=>scope==='province'?f.properties?.district:f.properties?.district===scope)
+  if(!boundary.length) throw Error('District boundary unavailable')
+  const groups=classes.map(()=>[] as Road[])
+  const counts=classes.map(()=>0 as number)
+  const repairs:Road[]=[]
+  for(const r of data.edges){
+    const i=group(r)
+    groups[i].push(r)
+    counts[i]+=r[11]?2:1
+    if(r[9]) repairs.push(r)
+  }
+  const points=data.nodes.map(([,lon,lat])=>L.CRS.EPSG3857.latLngToPoint(L.latLng(lat,lon),0))
+  return {data,boundary,groups,counts,repairs,points}
 }
+type Graph=ReturnType<typeof prepare>
 
-// ── Types ───────────────────────────────────────────────────────────────────
-
-type RoadProps = {
-  source?: string; target?: string
-  highway?: string; name?: string; length?: number; maxspeed?: string
-  oneway_normalized?: string
-  source_lon?: number; source_lat?: number
-  target_lon?: number; target_lat?: number
-}
-
-type Summary = {
-  graph: Record<string, number>
-  candidate_count: number
-  repairs: { accepted: number }
-}
-
-// ── Zoom tracker ─────────────────────────────────────────────────────────────
-
-function ZoomTracker({ onZoom }: { onZoom: (z: number) => void }) {
-  useMapEvents({ zoomend: e => onZoom((e.target as { getZoom(): number }).getZoom()) })
-  return null
-}
-
-// ── Main component ──────────────────────────────────────────────────────────
-
-type Props = {
-  summary: Summary | null
-  boundaries: { features: Array<{ properties?: Record<string, unknown>; type: string }> } | null
-  mask: object | null
-}
-
-export function NetworkGraph({ summary, boundaries, mask }: Props) {
-  const [roads, setRoads]               = useState<FeatureCollection | null>(null)
-  const [loading, setLoading]           = useState(true)
-  const [loadError, setLoadError]       = useState<string | null>(null)
-  const [zoom, setZoom]                 = useState(10)
-  const [selectedRoad, setSelectedRoad] = useState<RoadProps | null>(null)
-  const [showNodes, setShowNodes]       = useState(true)
-  const [showRoads, setShowRoads]       = useState(true)
-  const [showBoundary, setShowBoundary] = useState(true)
-  const [enabledTypes, setEnabledTypes] = useState<Set<string>>(new Set(HW_TYPES.map(t => t.key)))
-
-  // Load the pre-exported static GeoJSON once — no API splitting needed
-  useEffect(() => {
-    fetch('/roads.geojson')
-      .then(r => {
-        if (!r.ok) throw new Error(`Failed to load roads.geojson (HTTP ${r.status})`)
-        return r.json() as Promise<FeatureCollection>
+function CanvasMap({graph,visible,selected,select,onZoom}:{graph:Graph,visible:boolean[],selected:Road|null,select:(r:Road|null)=>void,onZoom:(z:number)=>void}){
+  const container=useRef<HTMLDivElement>(null)
+  const mapRef=useRef<L.Map|null>(null)
+  const fit=useRef(()=>{})
+  useEffect(()=>{
+    const el=container.current!
+    const map=L.map(el,{zoomSnap:0.05,zoomAnimation:false, minZoom:5,maxZoom:21,attributionControl:false})
+    mapRef.current=map
+    L.control.attribution({prefix:false}).addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>').addTo(map)
+    const bounds=L.geoJSON(graph.boundary).getBounds()
+    let fitted=true
+    map.on('dragstart zoomstart',()=>{fitted=false})
+    fit.current=()=>{map.fitBounds(bounds,{paddingTopLeft:[54,20],paddingBottomRight:[20,20],animate:false});fitted=true}
+    fit.current()
+    const resize=new ResizeObserver(()=>{map.invalidateSize();if(fitted) fit.current()})
+    resize.observe(el)
+    return ()=>{resize.disconnect();map.remove();mapRef.current=null}
+  },[graph])
+  useEffect(()=>{
+    const map=mapRef.current!
+    const outline=L.geoJSON(graph.boundary,{interactive:false,style:{color:'#ecf4ff',weight:1.65,fillColor:'#101b30',fillOpacity:1}})
+    if(visible[2]) outline.addTo(map)
+    const canvas=L.DomUtil.create('canvas','',map.getContainer())
+    canvas.style.cssText='position:absolute;inset:0;z-index:410;pointer-events:none'
+    const ctx=canvas.getContext('2d')!
+    const {points,groups,data,repairs}=graph
+    const xs=new Float64Array(points.length),ys=new Float64Array(points.length)
+    let frame=0
+    function draw(){
+      frame=0
+      const z=map.getZoom(),scale=map.getZoomScale(z,0)
+      onZoom(z)
+      const {x:w,y:h}=map.getSize(),dpr=Math.min(devicePixelRatio,2)
+      if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
+        canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)
+      }
+      canvas.style.width=w+'px';canvas.style.height=h+'px'
+      ctx.setTransform(dpr,0,0,dpr,0,0)
+      ctx.clearRect(0,0,w,h)
+      const origin=map.getPixelBounds().min!
+      for(let i=0;i<points.length;i++){
+        xs[i]=points[i].x*scale-origin.x
+        ys[i]=points[i].y*scale-origin.y
+      }
+      const factor=Math.max(.7,Math.min(2.8,1+(z-10)*.22))
+      ctx.lineCap='round'
+      function stroke(list:Road[],color:string,width:number){
+        ctx.strokeStyle=color;ctx.lineWidth=width
+        ctx.beginPath()
+        let n=0
+        for(const r of list){
+          const a=r[0],b=r[1],x=xs[a],y=ys[a],u=xs[b],v=ys[b]
+          if((x<0&&u<0)||(x>w&&u>w)||(y<0&&v<0)||(y>h&&v>h)) continue
+          ctx.moveTo(x,y);ctx.lineTo(u,v)
+          if(++n%4000===0){ctx.stroke();ctx.beginPath()}
+        }
+        ctx.stroke()
+      }
+      if(visible[0]) for(let i=groups.length-1;i>=0;i--){
+        if(visible[i+4]) stroke(groups[i],classes[i][1],classes[i][2]*factor)
+      }
+      function dot(i:number,color:string,radius:number){
+        ctx.fillStyle=color
+        ctx.beginPath();ctx.arc(xs[i],ys[i],radius,0,2*Math.PI);ctx.fill()
+      }
+      if(visible[1]&&z>=14) data.nodes.forEach((n,i)=>{
+        if(n[3]>=3&&xs[i]>=0&&xs[i]<=w&&ys[i]>=0&&ys[i]<=h) dot(i,'#f8fafc',3)
       })
-      .then(fc => { setRoads(fc); setLoading(false) })
-      .catch((e: unknown) => {
-        setLoadError(e instanceof Error ? e.message : 'Failed to load road data')
-        setLoading(false)
-      })
-  }, [])
-
-  const filteredRoads = useMemo(() => {
-    if (!roads) return null
-    return {
-      type: 'FeatureCollection' as const,
-      features: roads.features.filter(f =>
-        enabledTypes.has(hwGroup((f.properties as RoadProps).highway))
-      ),
+      if(visible[3]){
+        stroke(repairs,amber,5)
+        for(const r of repairs){dot(r[0],amber,4);dot(r[1],amber,4)}
+      }
+      if(selected){stroke([selected],'#07101f',8);stroke([selected],'#ffed70',5)}
     }
-  }, [roads, enabledTypes])
-
-  const junctionNodes = useMemo(() => {
-    if (!roads || !showNodes || zoom < 14) return []
-    const seen = new Map<string, [number, number]>()
-    for (const f of roads.features) {
-      const p = f.properties as RoadProps
-      if (p.source && p.source_lat != null && p.source_lon != null)
-        seen.set(p.source, [p.source_lat as number, p.source_lon as number])
-      if (p.target && p.target_lat != null && p.target_lon != null)
-        seen.set(p.target, [p.target_lat as number, p.target_lon as number])
+    function drawNow(){cancelAnimationFrame(frame);draw()}
+    function redraw(){if(!frame) frame=requestAnimationFrame(draw)}
+    function click(e:L.LeafletMouseEvent){
+      const {x,y}=e.containerPoint
+      let nearest:Road|null=null,best=81
+      for(let i=0;i<groups.length;i++) for(const r of groups[i]){
+        if(!(visible[0]&&visible[i+4])&&!(visible[3]&&r[9])) continue
+        const a=r[0],b=r[1],dx=xs[b]-xs[a],dy=ys[b]-ys[a],px=x-xs[a],py=y-ys[a]
+        const t=Math.max(0,Math.min(1,(px*dx+py*dy)/(dx*dx+dy*dy||1)))
+        const distance=(px-t*dx)**2+(py-t*dy)**2
+        if(distance<best){best=distance;nearest=r}
+      }
+      select(nearest)
     }
-    return Array.from(seen.values())
-  }, [roads, zoom, showNodes])
-
-  const hwCounts = useMemo(() => {
-    if (!roads) return {} as Record<string, number>
-    const c: Record<string, number> = {}
-    for (const f of roads.features) {
-      const g = hwGroup((f.properties as RoadProps).highway)
-      c[g] = (c[g] ?? 0) + 1
+    draw()
+    map.on('move',redraw).on('moveend resize zoomend',drawNow).on('click',click)
+    return ()=>{
+      cancelAnimationFrame(frame)
+      map.off('move',redraw).off('moveend resize zoomend',drawNow).off('click',click)
+      outline.remove();canvas.remove()
     }
-    return c
-  }, [roads])
+  },[graph,visible,selected,select,onZoom])
+  return <div className="rn-view">
+    <div ref={container} className="rn-map"/>
+    <button className="rn-fit" onClick={()=>fit.current()} title="Fit entire area" aria-label="Fit entire area">⛶</button>
+  </div>
+}
 
-  const province  = boundaries?.features.find(f => f.properties?.boundary_type === 'province')
-  const districts = boundaries?.features.filter(f => f.properties?.boundary_type === 'district') ?? []
-  const nodeRadius = zoom >= 16 ? 5 : zoom >= 15 ? 4 : 3
+function Details({road:r,nodes,close}:{road:Road,nodes:Vertex[],close:()=>void}){
+  return <aside className="rn-details">
+    <header>Road Segment<button onClick={close} aria-label="Close road details">×</button></header>
+    <section>
+      <strong><i style={{background:r[9]?amber:classes[group(r)][1]}}/>{r[2].replaceAll('_',' ')}</strong>
+      <dl>{[['Name',r[3]||r[4]||'Unnamed road'],['Ref',r[4]||'—'],['Length',r[5].toFixed(1)+' m'],['Max speed',r[6]||'—'],['Direction',r[7]],['OSM way',r[10]||'—'],['Repair',r[9]||'—']].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      {[r[0],r[1]].map((id,i)=><p key={i}>{i?'Target':'Source'} node <b>{nodes[id][0]}</b>{nodes[id][2].toFixed(6)}, {nodes[id][1].toFixed(6)}</p>)}
+      <p>Road ID<b>{r[8]}</b>{r[11]&&<>Reverse ID<b>{r[11]}</b></>}</p>
+    </section>
+  </aside>
+}
 
-  return (
-    <div className="flex overflow-hidden rounded-2xl border border-slate-700 shadow-xl"
-      style={{ height: 'calc(100vh - 88px)' }}>
+function District({scope,change}:{scope:string,change:(v:string)=>void}){
+  const [graph,setGraph]=useState<Graph|null>(null)
+  const [error,setError]=useState('')
+  const [selected,select]=useState<Road|null>(null)
+  const [zoom,setZoom]=useState(0)
+  const [visible,setVisible]=useState<boolean[]>(()=>Array(10).fill(true))
+  useEffect(()=>{
+    const controller=new AbortController()
+    async function get(path:string){
+      const res=await fetch('/api/'+path,{signal:controller.signal})
+      if(!res.ok) throw Error('Cannot load '+path+' ('+res.status+')')
+      return res.json()
+    }
+    Promise.all([get('district-map/'+scope),get('boundaries')])
+      .then(([data,bounds])=>{if(!controller.signal.aborted)setGraph(prepare(data,bounds,scope))})
+      .catch(e=>{if(!controller.signal.aborted)setError(e.message)})
+    return ()=>controller.abort()
+  },[scope])
+  const d=graph?.data
+  const check=(i:number)=><input type="checkbox" checked={visible[i]} onChange={()=>{
+    setVisible(visible.map((v,j)=>i===j?!v:v));select(null)
+  }}/>
+  return <div className="rn">
+    <aside className="rn-tools">
+      <section>
+        <h2>Sabaragamuwa Province</h2>
+        <small>OSM directed graph · V2</small>
+        <select aria-label="District" value={scope} onChange={e=>change(e.target.value)}>
+          <option value="Ratnapura">Ratnapura District</option>
+          <option value="Kegalle">Kegalle District</option>
+          <option value="province">Both districts</option>
+        </select>
+        <div className="rn-stats">{Object.entries({Nodes:d?.stats.nodes,Edges:d?.stats.edges,Candidates:d?.candidates,Repairs:d?.repairs}).map(([label,n])=><div key={label}>{label}<b>{n==null?'…':fmt(n)}</b></div>)}</div>
+      </section>
+      <section><h3>Layers</h3>{layers.map((label,i)=><label key={label}>{check(i)}{i===3&&<i style={{background:amber}}/>}{label}</label>)}</section>
+      <section><h3>Road types</h3>{classes.map(([label,color],i)=><label key={label}>{check(i+4)}<i style={{background:color}}/>{label}<small>{graph&&fmt(graph.counts[i])}</small></label>)}</section>
+      <footer>{graph?fmt(graph.data.edges.length)+' segments · Zoom '+zoom.toFixed(1):'V2 road network'}</footer>
+    </aside>
+    {graph?<CanvasMap graph={graph} visible={visible} selected={selected} select={select} onZoom={setZoom}/>:<div className="rn-status" role="status">{error||'Loading road network…'}</div>}
+    {graph&&selected&&<Details road={selected} nodes={graph.data.nodes} close={()=>select(null)}/>}
+  </div>
+}
 
-      {/* ── Sidebar ── */}
-      <aside className="flex w-60 flex-shrink-0 flex-col overflow-hidden bg-slate-900 text-slate-100">
-        <div className="border-b border-slate-700 p-4">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-blue-400">Sabaragamuwa Province</p>
-          <p className="mt-0.5 text-[11px] text-slate-400">Road Network Graph</p>
-          {summary ? (
-            <div className="mt-3 grid grid-cols-2 gap-1.5">
-              {([
-                ['Nodes',      summary.graph.nodes],
-                ['Edges',      summary.graph.directed_edges],
-                ['Candidates', summary.candidate_count],
-                ['Repairs',    summary.repairs.accepted],
-              ] as [string, number][]).map(([label, value]) => (
-                <div key={label} className="rounded-lg bg-slate-800 px-2 py-2 text-center">
-                  <p className="text-[9px] uppercase tracking-wider text-slate-500">{label}</p>
-                  <p className="mt-0.5 text-sm font-bold text-white">{Number(value ?? 0).toLocaleString()}</p>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <p className="mt-3 text-xs text-slate-500">Loading stats…</p>
-          )}
-        </div>
-
-        <div className="border-b border-slate-700 px-4 py-3">
-          <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">Layers</p>
-          <div className="space-y-2">
-            {([
-              ['Road segments', showRoads, () => setShowRoads(v => !v)],
-              [zoom < 14
-                ? 'Junctions (zoom ≥ 14)'
-                : `Junctions (${junctionNodes.length.toLocaleString()})`,
-               showNodes, () => setShowNodes(v => !v)],
-              ['Boundaries', showBoundary, () => setShowBoundary(v => !v)],
-            ] as [string, boolean, () => void][]).map(([label, on, toggle]) => (
-              <label key={label} className="flex cursor-pointer items-center gap-2">
-                <input type="checkbox" checked={on} onChange={toggle} className="h-3.5 w-3.5 accent-blue-500" />
-                <span className="text-xs text-slate-300">{label}</span>
-              </label>
-            ))}
-          </div>
-        </div>
-
-        <div className="flex-1 overflow-y-auto px-4 py-3">
-          <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">Road Types</p>
-          <div className="space-y-2.5">
-            {HW_TYPES.map(({ key, label, color }) => (
-              <label key={key} className="flex cursor-pointer items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={enabledTypes.has(key)}
-                  onChange={() => setEnabledTypes(prev => {
-                    const next = new Set(prev)
-                    if (next.has(key)) next.delete(key)
-                    else next.add(key)
-                    return next
-                  })}
-                  className="h-3.5 w-3.5 accent-blue-500"
-                />
-                <span className="inline-block h-1.5 w-7 flex-shrink-0 rounded-full" style={{ backgroundColor: color }} />
-                <span className="flex-1 text-xs text-slate-300">{label}</span>
-                {hwCounts[key] != null && (
-                  <span className="font-mono text-[10px] text-slate-500">{hwCounts[key].toLocaleString()}</span>
-                )}
-              </label>
-            ))}
-          </div>
-        </div>
-
-        <div className="border-t border-slate-700 px-4 py-2 text-[10px] text-slate-600">
-          {loading
-            ? 'Loading road network…'
-            : roads
-              ? `${roads.features.length.toLocaleString()} segments loaded`
-              : 'No data'}
-          {' · '}Zoom {zoom}
-        </div>
-      </aside>
-
-      {/* ── Map ── */}
-      <div className="relative flex-1">
-        {loading && (
-          <div className="absolute inset-0 z-[1000] flex items-center justify-center bg-slate-900/80">
-            <div className="text-center">
-              <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-2 border-slate-600 border-t-blue-500" />
-              <p className="text-sm text-slate-300">Loading road network…</p>
-            </div>
-          </div>
-        )}
-        {loadError && (
-          <div className="absolute bottom-3 left-3 right-3 z-[1000] rounded bg-red-900/80 px-3 py-2 text-xs text-red-200 shadow">
-            {loadError}
-          </div>
-        )}
-
-        <MapContainer center={[7.225, 80.625]} zoom={10} preferCanvas className="h-full w-full"
-          style={{ background: '#0f172a' }}>
-          <ZoomTracker onZoom={setZoom} />
-
-          {mask && (
-            <GeoJSON key="mask" data={mask as GeoJsonObject} interactive={false}
-              style={{ color: 'transparent', weight: 0, fillColor: '#000', fillOpacity: 0.55 }} />
-          )}
-
-          {showBoundary && province && (
-            <GeoJSON key="province" data={province as GeoJsonObject}
-              style={{ color: '#f8fafc', weight: 2, fill: false } as PathOptions} />
-          )}
-
-          {showBoundary && districts.length > 0 && (
-            <GeoJSON key="districts"
-              data={{ type: 'FeatureCollection', features: districts } as GeoJsonObject}
-              style={{ color: '#60a5fa', weight: 1.5, fill: false, dashArray: '6 3' } as PathOptions} />
-          )}
-
-          {showRoads && filteredRoads && (
-            <GeoJSON
-              key={`roads-${filteredRoads.features.length}-${Array.from(enabledTypes).sort().join()}`}
-              data={filteredRoads as GeoJsonObject}
-              style={feature => {
-                const meta = hwMeta((feature?.properties as RoadProps | undefined)?.highway)
-                return { color: meta.color, weight: meta.width, opacity: 0.9 }
-              }}
-              onEachFeature={(feature, layer) => {
-                layer.on('click', e => {
-                  (e as { originalEvent?: { stopPropagation?: () => void } }).originalEvent?.stopPropagation?.()
-                  setSelectedRoad(feature.properties as RoadProps)
-                })
-              }}
-            />
-          )}
-
-          {showNodes && zoom >= 14 && junctionNodes.map(([lat, lon], i) => (
-            <CircleMarker key={i} center={[lat, lon]} radius={nodeRadius}
-              pathOptions={{ color: '#0f172a', weight: 1, fillColor: '#fff', fillOpacity: 1 }} />
-          ))}
-        </MapContainer>
-      </div>
-
-      {/* ── Detail panel ── */}
-      {selectedRoad && (
-        <div className="flex w-64 flex-shrink-0 flex-col overflow-hidden border-l border-slate-700 bg-slate-900 text-slate-100">
-          <div className="flex items-center justify-between border-b border-slate-700 px-4 py-3">
-            <h3 className="text-sm font-semibold">Road Segment</h3>
-            <button type="button" className="text-xl leading-none text-slate-500 hover:text-white"
-              onClick={() => setSelectedRoad(null)}>×</button>
-          </div>
-          <div className="flex-1 overflow-y-auto p-4">
-            {selectedRoad.highway && (
-              <div className="mb-4 flex items-center gap-2">
-                <span className="inline-block h-1.5 w-8 flex-shrink-0 rounded-full"
-                  style={{ backgroundColor: hwMeta(selectedRoad.highway).color }} />
-                <span className="font-semibold capitalize">
-                  {selectedRoad.highway.replace(/_/g, ' ')}
-                </span>
-              </div>
-            )}
-            <dl className="space-y-2.5 text-sm">
-              {([
-                ['Name',      selectedRoad.name],
-                ['Length',    selectedRoad.length != null ? `${Number(selectedRoad.length).toFixed(1)} m` : null],
-                ['Max speed', selectedRoad.maxspeed],
-                ['Direction', selectedRoad.oneway_normalized?.replace(/_/g, ' ')],
-              ] as [string, string | null | undefined][]).filter(([, v]) => v != null).map(([label, value]) => (
-                <div key={label} className="flex justify-between gap-3">
-                  <dt className="text-slate-400">{label}</dt>
-                  <dd className="text-right font-medium text-white">{value}</dd>
-                </div>
-              ))}
-              <div className="border-t border-slate-700 pt-3 text-xs">
-                <p className="mb-1 font-semibold text-slate-400">Source node</p>
-                <p className="break-all font-mono text-slate-300">{selectedRoad.source ?? '—'}</p>
-                <p className="my-1.5 text-center text-slate-600">↓ edge</p>
-                <p className="mb-1 font-semibold text-slate-400">Target node</p>
-                <p className="break-all font-mono text-slate-300">{selectedRoad.target ?? '—'}</p>
-              </div>
-              {selectedRoad.source_lat != null && (
-                <div className="rounded bg-slate-800 p-2 text-[11px] leading-5 text-slate-400">
-                  <p>src {Number(selectedRoad.source_lat).toFixed(6)}, {Number(selectedRoad.source_lon).toFixed(6)}</p>
-                  <p>tgt {Number(selectedRoad.target_lat).toFixed(6)}, {Number(selectedRoad.target_lon).toFixed(6)}</p>
-                </div>
-              )}
-            </dl>
-          </div>
-        </div>
-      )}
-    </div>
-  )
+export function NetworkGraph(){
+  const [scope,setScope]=useState('Ratnapura')
+  return <District key={scope} scope={scope} change={setScope}/>
 }
