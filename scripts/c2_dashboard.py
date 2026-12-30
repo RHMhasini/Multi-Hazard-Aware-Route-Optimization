@@ -7,21 +7,29 @@ from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from src.road_network.c2_api import Component2RequestHandler
-from src.road_network.c2_experiment import SNAPSHOT,build_snapshot,ROADS
+from src.road_network.c2_map import SCOPES
 
 DIST=ROOT/'frontend/dist'
+
+
+MAP_ROUTES={'/api/boundaries'} | {
+    f'/api/{resource}/{scope}' for scope in SCOPES
+    for resource in ('v2','v3','v4','district-map','v3-map','v4-map')
+}
 
 
 class Dashboard(Component2RequestHandler):
     def do_GET(self):
         name=urlsplit(self.path).path
         if name.startswith('/api/'):
+            if name not in MAP_ROUTES:
+                return self.send_error(404)
             return super().do_GET()
         allowed={'/':('index.html','text/html; charset=utf-8'),
-                 '/roads.geojson':('roads.geojson','application/geo+json'),
                  '/favicon.svg':('favicon.svg','image/svg+xml')}
+        html=(DIST/'index.html').read_text(encoding='utf8')
         for f in (DIST/'assets').glob('index-*'):
-            if f.suffix in ('.css','.js'):
+            if f.suffix in ('.css','.js') and '/assets/'+f.name in html:
                 allowed['/assets/'+f.name]=('assets/'+f.name,'text/css' if f.suffix=='.css' else 'text/javascript')
         if name not in allowed:
             return self.send_error(404)
@@ -40,14 +48,7 @@ class Dashboard(Component2RequestHandler):
 if __name__=='__main__':
     if not (DIST/'index.html').exists():
         sys.exit('Build frontend first with npm run build')
-    if not SNAPSHOT.exists() or ROADS.stat().st_mtime>SNAPSHOT.stat().st_mtime:
-        build_snapshot()
-    required=('summary.json','events.json','network.graphml','network.geojson','ends.json')
-    for scope in ('fixture','province','Kegalle','Ratnapura'):
-        target=SNAPSHOT.parent/'v2'/scope
-        if not all((target/name).is_file() for name in required):
-            import subprocess
-            subprocess.run([sys.executable,str(ROOT/'scripts/c2_v2.py'),'--scope',scope],check=True)
+    # Only serve precomputed map layers. Research pipelines run independently.
     with ThreadingHTTPServer(('127.0.0.1',8187),Dashboard) as server:
         print('http://127.0.0.1:8187',flush=True)
         try:

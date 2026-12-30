@@ -417,6 +417,23 @@ class Component2Data:
         return {"type": "FeatureCollection", "features": features}
 
 
+def screening_counts(events):
+    """Count candidate decisions and restored OSM ways in separate units."""
+    from collections import Counter
+    candidates = [r for r in events if r['kind'] != 'access_filter']
+    decisions = Counter(r['decision'] for r in candidates)
+    restored = {str(r['way']) for r in events
+                if r['kind'] == 'access_filter' and r['decision'] == 'repaired'}
+    edges = {edge for r in events if r['kind'] == 'access_filter' and r['decision'] == 'repaired'
+             for edge in r['edge_ids']}
+    overlap = sum(r['decision'] == 'repaired' and str(r.get('way')) in restored
+                  for r in candidates)
+    return dict(candidates=len(candidates), repaired_gaps=decisions['repaired'],
+                rejected=decisions['rejected'], uncertain=decisions['uncertain'],
+                protected=decisions['marked_dead_end'], restored_ways=len(restored),
+                restored_edges=len(edges), gaps_on_restored_ways=overlap)
+
+
 class Component2RequestHandler(BaseHTTPRequestHandler):
     data = Component2Data()
 
@@ -449,26 +466,43 @@ class Component2RequestHandler(BaseHTTPRequestHandler):
             while chunk := stream.read(1024 * 1024):
                 self.wfile.write(chunk)
 
-    def _v2(self,path):
+    def _v2(self,path,version='v2'):
         from src.road_network.c2_experiment import CACHE
         scope,_,file = path.partition("/")
         if scope not in {"province","Kegalle","Ratnapura","fixture"}:
             raise ApiError("Unknown V2 scope", HTTPStatus.NOT_FOUND)
-        base = CACHE / "v2" / scope
+        if version=="v5" and scope!="province":
+            raise ApiError("Unknown V5 scope", HTTPStatus.NOT_FOUND)
+        if version in ("v3","v4") and scope=="fixture":
+            raise ApiError("Unknown V3 scope", HTTPStatus.NOT_FOUND)
+        base = CACHE / version / scope
+        if version=="v2" and scope=="province" and file=="recovery.json":
+            from src.road_network.c2_map import recovery_examples
+            try:
+                samples = recovery_examples()
+            except (OSError, ValueError, KeyError) as exc:
+                raise ApiError("Rebuild the V2 province recovery results.", HTTPStatus.SERVICE_UNAVAILABLE) from exc
+            return self._send({"samples": samples})
         if not file:
             result = _read_json(base / "summary.json")
             try:
                 result["events"] = json.loads((base / "events.json").read_text(encoding="utf8"))
+                if scope != 'fixture' and version in ('v2','v3','v4'):
+                    result['screening'] = screening_counts(result['events'])
             except (OSError, ValueError) as exc:
-                raise ApiError("Run scripts/c2_v2.py --scope all", HTTPStatus.SERVICE_UNAVAILABLE) from exc
+                raise ApiError("Run the selected network pipeline", HTTPStatus.SERVICE_UNAVAILABLE) from exc
             return self._send(result)
         formats = {"network.graphml":"application/graphml+xml","network.geojson":"application/geo+json",
                    "ends.json":"application/json"}
+        if version in ("v3","v4","v5"):
+            formats["audit.json"]="application/json"
+        if version=="v5":
+            formats["trials.geojson"]="application/geo+json"
         if scope=="fixture":
             formats.update({"input.graphml":"application/graphml+xml","input.geojson":"application/geo+json"})
         if file not in formats:
             raise ApiError("Unknown V2 artifact", HTTPStatus.NOT_FOUND)
-        return self._send_artifact(base/file,"v2-"+scope+"-"+file,formats[file])
+        return self._send_artifact(base/file,version+"-"+scope+"-"+file,formats[file])
 
     def _experiment(self, path, query):
         from src.road_network import c2_experiment as lab
@@ -509,17 +543,21 @@ class Component2RequestHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
         try:
-            if parsed.path.startswith("/api/district-map/"):
+            if parsed.path.startswith(("/api/district-map/","/api/v3-map/","/api/v4-map/")):
                 from src.road_network.c2_map import map_cache, SCOPES
                 import shutil
-                scope = parsed.path.removeprefix("/api/district-map/")
+                scope = parsed.path.split("/",3)[3]
                 if scope not in SCOPES:
                     raise ApiError("Unknown district", HTTPStatus.NOT_FOUND)
                 try:
-                    path = map_cache(scope)
+                    if parsed.path.startswith("/api/v4-map/"):
+                        from src.road_network.c2_experiment import CACHE
+                        path = CACHE/"v4"/scope/"district_map.json.gz"
+                    else:
+                        path = map_cache(scope,"v3" if parsed.path.startswith("/api/v3-map/") else "v2")
                     stream = path.open("rb")
                 except (OSError, ValueError) as exc:
-                    raise ApiError("District map unavailable. Run scripts/c2_v2.py --scope all",
+                    raise ApiError("District map unavailable. Run the selected network pipeline",
                                    HTTPStatus.SERVICE_UNAVAILABLE) from exc
                 with stream:
                     self.send_response(HTTPStatus.OK)
@@ -530,6 +568,12 @@ class Component2RequestHandler(BaseHTTPRequestHandler):
                     self.end_headers()
                     shutil.copyfileobj(stream,self.wfile)
                 return
+            if parsed.path.startswith("/api/v5/"):
+                return self._v2(parsed.path.removeprefix("/api/v5/"),"v5")
+            if parsed.path.startswith("/api/v4/"):
+                return self._v2(parsed.path.removeprefix("/api/v4/"),"v4")
+            if parsed.path.startswith("/api/v3/"):
+                return self._v2(parsed.path.removeprefix("/api/v3/"),"v3")
             if parsed.path.startswith("/api/v2/"):
                 return self._v2(parsed.path.removeprefix("/api/v2/"))
             if parsed.path.startswith("/api/experiment/"):

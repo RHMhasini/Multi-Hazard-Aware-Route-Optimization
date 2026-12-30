@@ -61,6 +61,8 @@ def end_kind(g,n):
         return 'marked_dead_end'
     if p.get('barrier') or any(val(e.get('service')) in ('driveway','parking_aisle') for e in incident(g,n)):
         return 'restricted_or_access_end'
+    if p.get('excluded_way'):
+        return 'excluded_way_end'
     return 'unresolved'
 
 def guard(edges):
@@ -85,7 +87,74 @@ def guard(edges):
 def physical_edges(g,a,b):
     return list(g.get_edge_data(a,b,default={}).values())+list(g.get_edge_data(b,a,default={}).values())
 
-def repair(g,snap=5.,bridge=30.,angle=60.):
+def grade_check(g, u, v, gap):
+    # OSM ele is in metres. Terrain alone cannot establish an at-grade junction.
+    values = [g.nodes[n].get('ele') for n in (u,v)]
+    if any(x is None for x in values):
+        return 'unknown'
+    try:
+        a,b = map(float,values)
+    except (ValueError,TypeError):
+        return 'invalid'
+    if not isfinite(a) or not isfinite(b):
+        return 'invalid'
+    return 'conflict' if abs(a-b)>max(1.,gap*0.15) else 'consistent'
+
+
+def same_way_gap(g, edges, u, v, gap, turn, elevation, smooth):
+    # Strict inference for interrupted internal spans only. No inferred intersections.
+    if not (0 < gap <= 20 and (turn <= 15 or smooth) and len(edges)==4 and
+            elevation not in ('conflict','invalid') and g.graph.get('pbf_end_tags')):
+        return False
+    way = edges[0].get('osmid')
+    if not str(way).isdigit() or not all(e.get('osmid')==way and
+            e.get('oneway_normalized')=='bidirectional' and
+            e['highway'] in ('residential','living_street','unclassified','tertiary')
+            for e in edges):
+        return False
+    for key in ('access','vehicle','motor_vehicle'):
+        if any(key in e and val(e[key]) not in PUBLIC for e in edges):
+            return False
+    if any(len({e.get(k) for e in edges})>1 for k in
+           ('name','ref','surface','layer','bridge','tunnel','access','vehicle','motor_vehicle')):
+        return False
+    if any(g.nodes[n].get('excluded_way') for n in (u,v)):
+        return False
+    # Never close a loop merely because the ends have the same way ID.
+    return not nx.has_path(g,u,v) and not nx.has_path(g,v,u)
+
+
+def classify(row):
+    reason=row['reason']
+    if row['status']=='repaired':
+        return 'repaired'
+    if reason in ('review_uncertain','missing_elevation','unverified_access','no_common_identity',
+                  'near_vertex','competing_repairs','invalid_elevation','boundary'):
+        return 'uncertain'
+    if reason=='marked_dead_end':
+        return 'marked_dead_end'
+    return 'rejected'
+
+
+def validate_changes(g, actions, review):
+    ids=set()
+    for u,v,rid in actions:
+        edge=next((e for e in g.get_edge_data(u,v,default={}).values() if e['road_id']==rid),None)
+        if (u==v or rid in ids or not edge or not drivable(edge) or
+                not isfinite(edge['length']) or edge['length']<=0):
+            raise ValueError('Invalid repaired edge')
+        ids.add(rid)
+    for row in review:
+        row['decision']=classify(row)
+        if row['status']=='repaired' and not row.get('updated'):
+            raise ValueError('Missing repair geometry')
+        if row['status']=='pending':
+            raise ValueError('Unresolved edit')
+        row['confidence']=('high' if row['status']=='repaired' else
+                           'insufficient' if row['decision']=='uncertain' else 'excluded')
+
+
+def repair(g,snap=5.,bridge=30.,angle=60.,*,veto=None):
     if not all(map(isfinite,[snap,bridge,angle])) or not 0<snap<=bridge<=100 or not 0<=angle<=90:
         raise ValueError('Invalid distance or angle')
     xy={n:TO_METRES.transform(p['x'],p['y']) for n,p in g.nodes(data=True)}
@@ -122,25 +191,45 @@ def repair(g,snap=5.,bridge=30.,angle=60.):
         edges=incident(g,u)+incident(g,v)
         reason=guard(edges)
         directions=[(s,t) for s,t in [(u,v),(v,u)] if g.has_edge(neighbors[s],s) and g.has_edge(t,neighbors[t])]
+        turn=max(bend(xy[a],p,(p[0]+xy[b][0]-q[0],p[1]+xy[b][1]-q[1])),
+                 bend(xy[a],p,q) if d>0.01 else 0,bend(p,q,xy[b]) if d>0.01 else 0)
+        # On a smooth bend, the missing chord bisects the two tangent headings.
+        left,right=bend(xy[a],p,q),bend(p,q,xy[b])
+        smooth=(turn<=45 and abs(left-right)<=10 and abs(left+right-turn)<0.1
+                and d<=min(dist(xy[a],p),dist(q,xy[b])))
+        elevation=grade_check(g,u,v,d)
+        inferred=False
+        manual=g.graph.get('reviews',{}).get(tuple(sorted((str(u),str(v)))))
+        missing=reason=='missing_elevation'
         if ends[u]!='unresolved' or ends[v]!='unresolved':
-            reason='protected_endpoint'
+            reason=next((k for k in ('marked_dead_end','boundary','excluded_way_end') if k in (ends[u],ends[v])),'protected_endpoint')
+        elif manual:
+            reason='review_uncertain' if manual=='uncertain' else 'review_rejected'
+        elif elevation in ('conflict','invalid'):
+            reason='elevation_conflict' if elevation=='conflict' else 'invalid_elevation'
         elif a==b or not directions:
             reason='invalid_continuation'
-        elif not reason:
+        elif reason in ('','missing_elevation','unverified_access'):
             if len({e['highway'] for e in edges})>1:
                 reason='road_class_change'
             elif not any(len({val(e.get(k,'')) for e in edges})==1 and val(edges[0].get(k,'')) not in UNKNOWN for k in ('osmid','name','ref')):
                 reason='no_common_identity'
-            elif (bend(xy[a],p,(p[0]+xy[b][0]-q[0],p[1]+xy[b][1]-q[1]))>angle or
-                  (d>0.01 and max(bend(xy[a],p,q),bend(p,q,xy[b]))>angle)):
+            elif turn>angle:
                 reason='heading'
             elif d>0 and any(not ({u,v}&set(segments[j])) for j in tree.query(sh.LineString([p,q]),predicate='intersects')):
                 reason='obstruction'
+            elif reason and len(directions)==2 and same_way_gap(g,edges,u,v,d,turn,elevation,smooth):
+                # Preserve the two measured vertices, even for a tiny missing span.
+                inferred=True
+                method='bridge'
+                reason=''
         consider(method,[p,q],reason,{u,v},(u,v,directions))
-        review[-1].update(u=str(u),v=str(v),distance=d)
+        review[-1].update(u=str(u),v=str(v),distance=d,turn=round(turn,2),
+                          elevation=elevation,missing_grade_tags=missing,manual=manual,
+                          inferred=inferred,endpoint_types=[ends[u],ends[v]])
     # Detect an endpoint stopping just short of a line. Project onto its interior.
     for n,prev in neighbors.items():
-        if ends[n]!='unresolved':
+        if ends[n] not in ('unresolved','excluded_way_end'):
             continue
         p=sh.Point(xy[n])
         for j in tree.query(p,predicate='dwithin',distance=snap):
@@ -152,10 +241,12 @@ def repair(g,snap=5.,bridge=30.,angle=60.):
                 continue
             foot=lines[j].interpolate(along).coords[0]
             reason=guard(incident(g,n)+physical_edges(g,a,b))
-            if not reason and dist(xy[n],foot)>0.01 and bend(xy[prev],xy[n],foot)>angle:
+            if reason in ('','missing_elevation','unverified_access') and dist(xy[n],foot)>0.01 and bend(xy[prev],xy[n],foot)>angle:
                 reason='heading'
             if not reason and dist(xy[n],foot)>0.01 and any(k!=j and n not in segments[k] for k in tree.query(sh.LineString([xy[n],foot]),predicate='intersects')):
                 reason='obstruction'
+            if ends[n]=='excluded_way_end':
+                reason='excluded_way_end'
             consider('undershoot',[xy[n],foot],reason,{n,a,b},(n,a,b,foot))
             review[-1].update(u=str(n),v=f'{a}/{b}',distance=dist(xy[n],foot))
     # Geometric crossings without a common vertex; ambiguous grade evidence blocks edits.
@@ -190,6 +281,11 @@ def repair(g,snap=5.,bridge=30.,angle=60.):
         row['roads']=[[[g.nodes[n]['y'],g.nodes[n]['x']] for n in segments[j]]
                       for j in tree.query(midpoint,predicate='dwithin',distance=220)]
     for resources,row,details in candidates:
+        if veto is not None:
+            rejection=veto(row)
+            if rejection:
+                row.update(status='blocked',reason=rejection)
+                continue
         first_action=len(actions)
         if any(counts[n]>1 for n in resources):
             row.update(status='blocked',reason='competing_repairs')
@@ -205,6 +301,11 @@ def repair(g,snap=5.,bridge=30.,angle=60.):
         if method=='bridge':
             u,v,directions=details
             for s,t in directions:
+                if row.get('inferred'):
+                    edge=next(e for e in incident(g,s) if not e.get('is_repaired'))
+                    source={k:edge[k] for k in ('osmid','highway','name','ref','maxspeed','oneway_normalized','layer','bridge','tunnel','access','vehicle','motor_vehicle') if k in edge}
+                    add(s,t,dict(source,road_origin='inferred_same_way'),method)
+                    continue
                 add(s,t,dict(highway=incident(g,s)[0]['highway'],layer='0',bridge='no',tunnel='no',
                              oneway_normalized='forward' if len(directions)==1 else 'bidirectional',
                              road_origin='experimental'),method)
@@ -234,6 +335,17 @@ def repair(g,snap=5.,bridge=30.,angle=60.):
                 g.remove_node(v)
             else:
                 split(a,b,n,method)
+        # Check local directed continuity before any export can be published.
+        if method=='bridge':
+            if any(not g.has_edge(s,t) for s,t in directions):
+                raise ValueError('Missing directed connector')
+        elif method=='snap':
+            if v in g or len(set(g.pred[n])|set(g.succ[n]))!=2:
+                raise ValueError('Invalid snap')
+        else:
+            center=m if method=='junction' else n
+            if len(set(g.pred[center])|set(g.succ[center]))!=(4 if method=='junction' else 3):
+                raise ValueError('Invalid split')
         row['status']='repaired'
         row['updated']=[[[g.nodes[n]['y'],g.nodes[n]['x']] for n in (a,b)] for a,b,_ in actions[first_action:]]
 
@@ -241,4 +353,5 @@ def repair(g,snap=5.,bridge=30.,angle=60.):
         for n in affected:
             if n in ends:
                 ends[n]='repaired'
+    validate_changes(g,actions,review)
     return review,ends,actions

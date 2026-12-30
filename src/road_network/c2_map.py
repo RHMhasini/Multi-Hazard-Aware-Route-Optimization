@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import gzip
+from functools import lru_cache
 import os
 import threading
 from tempfile import NamedTemporaryFile
@@ -46,14 +47,15 @@ def pack(folder):
     if len(nodes)!=summary["after"]["nodes"] or sum(1+int(e[-1] is not None) for e in edges)!=summary["after"]["edges"]:
         raise ValueError("Road map does not match V2 export")
     events=json.loads((folder/"events.json").read_text())
-    return dict(nodes=nodes,edges=edges,stats=summary["after"],candidates=len(events),
-                repairs=sum(e["status"]=="repaired" for e in events))
+    return dict(nodes=nodes,edges=edges,stats=summary["after"],candidates=summary.get("previous_candidates",len(events)),decisions=summary.get("decisions"),
+                marked_ends=summary.get("classification",{}).get("marked_dead_end",0),
+                repairs=summary.get("new_gap_repairs",sum(e["status"]=="repaired" for e in events)))
 
 
-def map_cache(scope):
-    if scope not in SCOPES:
+def map_cache(scope,version="v2"):
+    if scope not in SCOPES or version not in ("v2","v3"):
         raise ValueError("Unknown district")
-    folder=V2/scope
+    folder=V2.parent/version/scope
     target=folder/"district_map.json.gz"
     with _lock:
         inputs=[Path(__file__),*(folder/name for name in ("network.geojson","events.json","summary.json"))]
@@ -68,3 +70,42 @@ def map_cache(scope):
             finally:
                 temp.unlink(missing_ok=True)
     return target
+
+def recovery_examples():
+    folder = V2 / "province"
+    path = map_cache("province")
+    samples = folder / "recovery.json"
+    summary = folder / "summary.json"
+    return _examples(path, samples, summary, tuple(f.stat().st_mtime_ns for f in (path, samples, summary)))
+
+
+@lru_cache(maxsize=1)
+def _examples(path, samples, summary, version):
+    """Reconstruct the isolated four-node context from the original unedited network."""
+    info = json.loads(summary.read_text(encoding="utf8"))
+    trial = info.get("recovery")
+    rows = json.loads(samples.read_text(encoding="utf8"))
+    if (not trial or info["changed_edges"] or len(rows) != trial["trials"]
+            or sum(r["restored"] for r in rows) != trial["after"]):
+        raise ValueError("Different network or test run")
+    with gzip.open(path, "rt", encoding="utf8") as stream:
+        data = json.load(stream)
+    nodes = data["nodes"]
+    wanted = {r[k] for r in rows for k in ("u", "v")}
+    adjacent = {i:set() for i in wanted}
+    for a,b,*_ in data["edges"]:
+        u,v = nodes[a][0],nodes[b][0]
+        if u in wanted:
+            adjacent[u].add(v)
+        if v in wanted:
+            adjacent[v].add(u)
+    context = wanted.union(*adjacent.values())
+    coords = {n:[lat,lon] for n,lon,lat,_ in nodes if n in context}
+    for index,row in enumerate(rows,1):
+        u,v = row["u"],row["v"]
+        if v not in adjacent[u] or len(adjacent[u])!=2 or len(adjacent[v])!=2:
+            raise ValueError("Unexpected recovery geometry")
+        a, = adjacent[u]-{v}
+        b, = adjacent[v]-{u}
+        row.update(index=index, points=[coords[k] for k in (a,u,v,b)])
+    return rows

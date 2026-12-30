@@ -18,6 +18,7 @@ import numpy as np
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
+from src.road_network.c2_validation import reviews, recovery, probes, check_paths
 from src.road_network.c2_healing import repair,drivable,road_id,TO_LONLAT
 from src.road_network.c2_experiment import CACHE
 from src.road_network.c2_benchmark import fixture,reference_status,benchmark,as_index,compare
@@ -38,7 +39,7 @@ def add(g,u,v,k,r):
             data={key:sys.intern(str(value)) for key,value in r.items() if key in FIELDS and value and key!='length'}
             data.update(road_id=road_id(u,v,k),length=length,oneway_normalized='forward' if str(r.get('oneway')).lower()=='true' else 'bidirectional')
             if r.get('noexit'):data['noexit']=str(r['noexit'])
-        g.add_edge(u,v,key=k,**data)
+            g.add_edge(u,v,key=k,**data)
 
 def tag_ends(g):
     import osmium
@@ -46,17 +47,23 @@ def tag_ends(g):
     if not path.exists():
         return False
     f=osmium.FileProcessor(str(path),osmium.osm.NODE|osmium.osm.WAY)
-    f.with_filter(osmium.filter.KeyFilter('noexit','barrier','highway'))
+    f.with_filter(osmium.filter.KeyFilter('noexit','barrier','highway','ele'))
+    endpoints={n for n in g if len(set(g.pred[n])|set(g.succ[n]))==1}
     ways=set()
     for obj in f:
         if obj.is_node() and obj.id in g:
             attrs=g.nodes[obj.id]
-            for key in ('barrier','noexit','highway'):
+            for key in ('barrier','noexit','highway','ele'):
                 value=obj.tags.get(key)
                 if value:
                     attrs[key]=value
-        elif obj.is_way() and obj.tags.get('noexit')=='yes':
-            ways.add(str(obj.id))
+        elif obj.is_way():
+            if obj.tags.get('noexit')=='yes':
+                ways.add(str(obj.id))
+            if obj.tags.get('highway') and not drivable(obj.tags):
+                for ref in obj.nodes:
+                    if ref.ref in endpoints:
+                        g.nodes[ref.ref]['excluded_way']=True
     for n in g:
         if len(set(g.pred[n])|set(g.succ[n]))==1:
             if any(e.get('osmid') in ways for *_,e in list(g.in_edges(n,data=True))+list(g.out_edges(n,data=True))):
@@ -110,6 +117,7 @@ def ingest(scope,live):
     g.remove_nodes_from(list(nx.isolates(g)))
     if not live:
         g.graph['pbf_end_tags']=tag_ends(g)
+    g.graph['reviews']=reviews(ROOT/'data/qgis/v1/ground_truth/c2_ground_truth_v1.gpkg')
     if not g:
         raise ValueError('Empty graph')
     return g
@@ -182,7 +190,10 @@ def main(scope,live,snap,bridge,angle):
     before=counts(g)
     checks=reference_status() if scope=='province' else []
     original=g.copy() if test or any(c['ready'] for c in checks) else None
+    trials=recovery(g) if scope=='province' and not live else None
+    paths=probes(g)
     rows,ends,actions=repair(g,snap,bridge,angle)
+    reachability=check_paths(g,paths,rows)
     healed=time.perf_counter()
     print('screened',scope,len(rows),len(actions),healed-start,flush=True)
     after=counts(g)
@@ -204,7 +215,11 @@ def main(scope,live,snap,bridge,angle):
             r['id']=f"{r['kind']}-{i+1}"
         (folder/'events.json').write_text(json.dumps(rows),encoding='utf8')
         (folder/'ends.json').write_text(json.dumps(ends),encoding='utf8')
-        summary=dict(pbf_end_tags=g.graph.get('pbf_end_tags',False),scope=scope,reference=checks,topo=scores,source='synthetic' if test else 'OSMnx Overpass' if live else 'stored directed raw OSM',
+        if trials:
+            (folder/'recovery.json').write_text(json.dumps(trials.pop('samples')),encoding='utf8')
+            os.replace(folder/'recovery.json',out/'recovery.json')
+        summary=dict(reachability=reachability,recovery=trials,decisions=Counter(r['decision'] for r in rows),
+                     pbf_end_tags=g.graph.get('pbf_end_tags',False),scope=scope,reference=checks,topo=scores,source='synthetic' if test else 'OSMnx Overpass' if live else 'stored directed raw OSM',
                      snap=snap,bridge=bridge,angle=angle,before=before,after=after,
                      classification=Counter(ends.values()),repairs=Counter(r['kind'] for r in rows if r['status']=='repaired'),
                      blocked=Counter(r['reason'] for r in rows if r['status']=='blocked'),
